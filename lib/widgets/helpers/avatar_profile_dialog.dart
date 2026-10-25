@@ -8,6 +8,7 @@ import 'package:cards/models/game/leaderboard_service.dart';
 import 'package:cards/widgets/buttons/my_button_rectangle.dart';
 import 'package:cards/widgets/helpers/player_avatar.dart';
 import 'package:cards/widgets/tables/table_summary.dart';
+import 'package:cards/widgets/text/app_text.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widget_previews.dart';
@@ -51,6 +52,7 @@ class AvatarProfileDialog extends StatefulWidget {
     required this.onSignOutTap,
     required this.onEditInitialsTap,
     this.onCorrectionsTap,
+    this.onHigTap,
     this.onLeaderboardTap,
     this.standings,
     super.key,
@@ -68,6 +70,10 @@ class AvatarProfileDialog extends StatefulWidget {
 
   /// Callback when edit initials button is tapped.
   final VoidCallback onEditInitialsTap;
+
+  /// Opens the text and button style reference; the entry is hidden when
+  /// null, which it is outside debug builds.
+  final VoidCallback? onHigTap;
 
   /// Callback when initials are changed.
   final ValueChanged<String> onInitialsChanged;
@@ -176,6 +182,19 @@ class _AvatarProfileDialogState extends State<AvatarProfileDialog> {
                     ),
                   ),
 
+                // Debug-only style reference
+                if (widget.onHigTap != null)
+                  MyButtonRectangle.secondary(
+                    width: double.infinity,
+                    height: _AvatarProfileDialogConstants.buttonHeight,
+                    onTap: widget.onHigTap,
+                    child: _buildButtonLabel(
+                      colorScheme,
+                      icon: Icons.style,
+                      label: localizations.higTitle,
+                    ),
+                  ),
+
                 // Sign in/out button
                 MyButtonRectangle.secondary(
                   width: double.infinity,
@@ -216,17 +235,7 @@ class _AvatarProfileDialogState extends State<AvatarProfileDialog> {
           color: colorScheme.onPrimaryContainer,
           size: ConstLayout.iconXS,
         ),
-        Flexible(
-          child: Text(
-            label,
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              fontSize: ConstLayout.textS,
-              fontWeight: FontWeight.bold,
-              color: colorScheme.onPrimaryContainer,
-            ),
-          ),
-        ),
+        Flexible(child: TextLabel(label, align: TextAlign.center)),
       ],
     );
   }
@@ -252,10 +261,7 @@ class _AvatarProfileDialogState extends State<AvatarProfileDialog> {
                 radius: _AvatarProfileDialogConstants.avatarRadius,
                 photoUrl: widget.user.photoURL,
                 initials: _displayInitials,
-                initialsStyle: TextStyle(
-                  fontSize: ConstLayout.textL,
-                  fontWeight: FontWeight.bold,
-                ),
+                initialsShape: TextShape.hero,
                 backgroundColor: colorScheme.primary,
                 foregroundColor: colorScheme.onPrimary,
               ),
@@ -298,20 +304,9 @@ class _AvatarProfileDialogState extends State<AvatarProfileDialog> {
             crossAxisAlignment: CrossAxisAlignment.start,
             spacing: ConstLayout.sizeXS,
             children: [
-              Text(
-                label,
-                style: TextStyle(
-                  fontSize: ConstLayout.textS,
-                  color: colorScheme.secondary,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-              Text(
+              TextLabel(label, color: TextColor.accent),
+              TextBody(
                 value,
-                style: TextStyle(
-                  fontSize: ConstLayout.textS,
-                  color: colorScheme.onSurface,
-                ),
                 maxLines: _AvatarProfileDialogConstants.infoValueMaxLines,
                 overflow: TextOverflow.ellipsis,
               ),
@@ -350,14 +345,7 @@ class _AvatarProfileDialogState extends State<AvatarProfileDialog> {
               color: colorScheme.secondary,
               size: ConstLayout.iconXS,
             ),
-            Text(
-              localizations.language,
-              style: TextStyle(
-                fontSize: ConstLayout.textS,
-                fontWeight: FontWeight.bold,
-                color: colorScheme.secondary,
-              ),
-            ),
+            TextLabel(localizations.language, color: TextColor.accent),
           ],
         ),
         SegmentedButton<String>(
@@ -370,15 +358,13 @@ class _AvatarProfileDialogState extends State<AvatarProfileDialog> {
               .map(
                 (MapEntry<String, String> entry) => ButtonSegment<String>(
                   value: entry.key,
+                  // Shape comes from the button's textStyle so the segment
+                  // keeps its selected and unselected colors.
                   label: Text(
                     entry.value,
                     textAlign: TextAlign.center,
                     maxLines: _AvatarProfileDialogConstants.infoValueMaxLines,
                     overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontSize: ConstLayout.textS,
-                      fontWeight: FontWeight.bold,
-                    ),
                   ),
                 ),
               )
@@ -388,6 +374,9 @@ class _AvatarProfileDialogState extends State<AvatarProfileDialog> {
             _changeLocale(value.first);
           },
           style: ButtonStyle(
+            textStyle: WidgetStatePropertyAll<TextStyle>(
+              appTextStyle(context, TextShape.label),
+            ),
             padding: const WidgetStatePropertyAll<EdgeInsetsGeometry>(
               EdgeInsets.symmetric(
                 horizontal: ConstLayout.paddingM,
@@ -460,7 +449,6 @@ class _AvatarProfileDialogState extends State<AvatarProfileDialog> {
   /// Builds one game type's wins, rank, games played, and win rate.
   Widget _buildStandingRow(
     LeaderboardStanding standing,
-    ColorScheme colorScheme,
     AppLocalizations localizations,
   ) {
     final int? rank = standing.rank;
@@ -471,21 +459,8 @@ class _AvatarProfileDialogState extends State<AvatarProfileDialog> {
       children: [
         Column(
           children: [
-            Text(
-              '${entry.wins}',
-              style: TextStyle(
-                fontSize: ConstLayout.textL,
-                fontWeight: FontWeight.bold,
-                color: colorScheme.primary,
-              ),
-            ),
-            Text(
-              localizations.leaderboardWins,
-              style: TextStyle(
-                fontSize: ConstLayout.textS,
-                color: colorScheme.onSurface,
-              ),
-            ),
+            TextHero('${entry.wins}', color: TextColor.accent),
+            TextBody(localizations.leaderboardWins),
           ],
         ),
         Flexible(
@@ -493,25 +468,16 @@ class _AvatarProfileDialogState extends State<AvatarProfileDialog> {
             crossAxisAlignment: CrossAxisAlignment.start,
             spacing: ConstLayout.sizeXS,
             children: [
-              Text(
+              TextTitle(
                 rank == null
                     ? gameTypeLabel(standing.gameType, localizations)
                     : '${gameTypeLabel(standing.gameType, localizations)}'
                           '$_statsSeparator${localizations.leaderboardRank(rank)}',
-                style: TextStyle(
-                  fontSize: ConstLayout.textM,
-                  fontWeight: FontWeight.bold,
-                  color: colorScheme.onSurface,
-                ),
               ),
-              Text(
+              TextBody(
                 '${localizations.leaderboardGamesPlayed(entry.gamesPlayed)}'
                 '$_statsSeparator'
                 '${localizations.leaderboardWinRate((entry.winRate * _AvatarProfileDialogConstants.percentScale).round())}',
-                style: TextStyle(
-                  fontSize: ConstLayout.textS,
-                  color: colorScheme.onSurface,
-                ),
               ),
             ],
           ),
@@ -538,13 +504,9 @@ class _AvatarProfileDialogState extends State<AvatarProfileDialog> {
               color: colorScheme.secondary,
               size: ConstLayout.iconXS,
             ),
-            Text(
+            TextLabel(
               localizations.leaderboardMyStats,
-              style: TextStyle(
-                fontSize: ConstLayout.textS,
-                fontWeight: FontWeight.bold,
-                color: colorScheme.secondary,
-              ),
+              color: TextColor.accent,
             ),
           ],
         ),
@@ -566,20 +528,16 @@ class _AvatarProfileDialogState extends State<AvatarProfileDialog> {
                         )
                         .toList();
                 if (standings.isEmpty) {
-                  return Text(
+                  return TextBody(
                     localizations.leaderboardNoStats,
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: ConstLayout.textS,
-                      color: colorScheme.onSurface,
-                    ),
+                    align: TextAlign.center,
                   );
                 }
                 return Column(
                   spacing: ConstLayout.sizeM,
                   children: [
                     for (final LeaderboardStanding standing in standings)
-                      _buildStandingRow(standing, colorScheme, localizations),
+                      _buildStandingRow(standing, localizations),
                   ],
                 );
               },

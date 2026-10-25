@@ -1,10 +1,10 @@
 import 'package:cards/models/app/constants_layout.dart';
 import 'package:flutter/material.dart';
 
-/// A widget for displaying text with custom font size, color, alignment, and weight.
+/// Text drawn on a card face, such as a rank or a value.
 ///
-/// This widget provides a convenient way to display text with consistent styling
-/// across your application. It wraps Flutter's Text widget with simplified parameters.
+/// Card faces are artwork on white cards, so they keep their own sizes and
+/// colors; all other UI text uses the semantic widgets in `app_text.dart`.
 ///
 /// The [text] parameter specifies the text to be displayed.
 ///
@@ -19,7 +19,7 @@ import 'package:flutter/material.dart';
 ///
 /// Example:
 /// ```dart
-/// MyText(
+/// CardFaceText(
 ///   "Hello, world!",
 ///   fontSize: ConstLayout.textM,
 ///   color: Colors.blue,
@@ -27,9 +27,9 @@ import 'package:flutter/material.dart';
 ///   bold: true
 /// )
 /// ```
-class MyText extends StatelessWidget {
-  /// Creates a MyText widget.
-  const MyText(
+class CardFaceText extends StatelessWidget {
+  /// Creates a CardFaceText widget.
+  const CardFaceText(
     this.text, {
     super.key,
     required this.fontSize,

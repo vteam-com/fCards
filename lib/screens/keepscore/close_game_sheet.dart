@@ -3,6 +3,7 @@ import 'package:cards/models/app/constants_layout.dart';
 import 'package:cards/widgets/buttons/my_button_rectangle.dart';
 import 'package:cards/widgets/helpers/app_bottom_sheet.dart';
 import 'package:cards/widgets/helpers/dialog.dart';
+import 'package:cards/widgets/text/app_text.dart';
 import 'package:flutter/material.dart';
 
 /// Opacity of the Close Game button until a winner is picked.
@@ -41,13 +42,9 @@ void showGameClosedDialog(BuildContext context, String winnerName) {
           size: ConstLayout.iconL,
           color: Theme.of(context).colorScheme.primary,
         ),
-        Text(
+        TextHero(
           localizations.gameClosedWinner(winnerName),
-          textAlign: TextAlign.center,
-          style: const TextStyle(
-            fontSize: ConstLayout.textL,
-            fontWeight: FontWeight.bold,
-          ),
+          align: TextAlign.center,
         ),
       ],
     ),
@@ -105,19 +102,12 @@ class _CloseGameSheetState extends State<CloseGameSheet> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: ConstLayout.sizeM,
         children: [
-          Text(
-            localizations.closeGameTitle,
-            textAlign: TextAlign.center,
-            style: const TextStyle(
-              fontSize: ConstLayout.textL,
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-          Text(
+          TextHero(localizations.closeGameTitle, align: TextAlign.center),
+          TextBody(
             isTie
                 ? localizations.closeGamePickWinner
                 : localizations.closeGameHint,
-            textAlign: TextAlign.center,
+            align: TextAlign.center,
           ),
           ...standings.map(
             (int index) => _buildStanding(index, isTie && _isLeader(index)),
@@ -130,7 +120,7 @@ class _CloseGameSheetState extends State<CloseGameSheet> {
                   width: double.infinity,
                   height: ConstLayout.dialogButtonHeight,
                   onTap: () => Navigator.of(context).pop(),
-                  child: Text(localizations.cancel),
+                  child: TextLabel(localizations.cancel),
                 ),
               ),
               Expanded(
@@ -142,10 +132,7 @@ class _CloseGameSheetState extends State<CloseGameSheet> {
                     onTap: winner == null
                         ? null
                         : () => Navigator.of(context).pop(winner),
-                    child: Text(
-                      localizations.closeGame,
-                      style: const TextStyle(fontWeight: FontWeight.bold),
-                    ),
+                    child: TextLabel(localizations.closeGame),
                   ),
                 ),
               ),
@@ -176,22 +163,19 @@ class _CloseGameSheetState extends State<CloseGameSheet> {
                 : null,
           ),
           Expanded(
-            child: Text(
-              widget.names[index],
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                fontSize: ConstLayout.textM,
-                fontWeight: isWinner ? FontWeight.bold : FontWeight.normal,
-              ),
-            ),
+            child: isWinner
+                ? TextTitle(
+                    widget.names[index],
+                    overflow: TextOverflow.ellipsis,
+                  )
+                : TextSubtitle(
+                    widget.names[index],
+                    overflow: TextOverflow.ellipsis,
+                  ),
           ),
-          Text(
+          TextTitle(
             '${widget.totals[index]}',
-            style: TextStyle(
-              fontSize: ConstLayout.textM,
-              fontWeight: FontWeight.bold,
-              color: isWinner ? colorScheme.primary : colorScheme.onSurface,
-            ),
+            color: isWinner ? TextColor.accent : TextColor.normal,
           ),
         ],
       ),

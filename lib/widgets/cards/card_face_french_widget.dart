@@ -1,7 +1,7 @@
 import 'package:cards/models/app/constants_card_value.dart';
 import 'package:cards/models/app/constants_layout.dart';
 import 'package:cards/models/card/card_model.dart';
-import 'package:cards/widgets/helpers/my_text.dart';
+import 'package:cards/widgets/cards/card_face_text.dart';
 import 'package:flutter/material.dart';
 
 const String _frenchCardRankKing = 'K';
@@ -58,7 +58,7 @@ class CardFaceFrenchWidget extends StatelessWidget {
       case '§':
         return FittedBox(
           fit: BoxFit.scaleDown,
-          child: MyText(
+          child: CardFaceText(
             _frenchCardJokerLabel,
             fontSize: ConstLayout.textL,
             align: TextAlign.center,
@@ -72,13 +72,13 @@ class CardFaceFrenchWidget extends StatelessWidget {
         return Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            MyText(
+            CardFaceText(
               card.rank,
               fontSize: ConstLayout.textL,
               bold: true,
               color: color,
             ),
-            MyText(
+            CardFaceText(
               card.suit,
               fontSize: ConstLayout.textS,
               bold: true,
@@ -90,7 +90,7 @@ class CardFaceFrenchWidget extends StatelessWidget {
         return Row(
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
-            MyText(
+            CardFaceText(
               card.rank,
               fontSize: ConstLayout.textL,
               bold: true,
@@ -298,7 +298,7 @@ class CardFaceFrenchWidget extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.end,
       children: [
-        MyText(
+        CardFaceText(
           card.value.toString(),
           fontSize: ConstLayout.textM,
           align: TextAlign.right,

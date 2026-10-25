@@ -2,6 +2,7 @@ import 'package:cards/gen/l10n/app_localizations.dart';
 import 'package:cards/models/app/constants_layout.dart';
 import 'package:cards/models/game/game_model.dart';
 import 'package:cards/widgets/cards/card_pile_widget.dart';
+import 'package:cards/widgets/text/app_text.dart';
 import 'package:flutter/material.dart';
 
 ///
@@ -37,7 +38,7 @@ class PlayerZoneCtaWidget extends StatelessWidget {
       switch (gameModel.gameState) {
         //
         case GameStates.notStarted:
-          return Text(localizations.starting);
+          return TextBody(localizations.starting);
 
         /// Player has to choose to Reveal the Top Deck card or Take the Discarded Card
         /// if chose to reveal deck card >>> [swapWithAnyCardsInHandOrDiscard]
@@ -62,7 +63,7 @@ class PlayerZoneCtaWidget extends StatelessWidget {
 
         //
         case GameStates.gameOver:
-          return Text(localizations.gameOverTitle);
+          return TextBody(localizations.gameOverTitle);
       }
     } else {
       return buildWaitingForTurnContent(context);
@@ -264,12 +265,9 @@ Widget buildMiniInstructions(
   String text,
   TextAlign align,
 ) {
-  final TextStyle style = TextStyle(
-    fontSize: ConstLayout.textS,
-    color: Colors.white.withAlpha(
-      isActivePlayer ? ConstLayout.alphaFull : ConstLayout.alphaL,
-    ),
+  return TextBody(
+    text,
+    align: align,
+    color: isActivePlayer ? TextColor.normal : TextColor.muted,
   );
-
-  return Text(text, textAlign: align, style: style);
 }

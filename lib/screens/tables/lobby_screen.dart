@@ -20,6 +20,7 @@ import 'package:cards/widgets/helpers/screen.dart';
 import 'package:cards/widgets/player/players_in_room_widget.dart';
 import 'package:cards/widgets/tables/rename_table_dialog.dart';
 import 'package:cards/widgets/tables/table_summary.dart';
+import 'package:cards/widgets/text/app_text.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
@@ -78,7 +79,7 @@ class _LobbyScreenState extends State<LobbyScreen> {
           ? () => '${getWindowOrigin()}?$lobbyLinkParameter=${widget.lobbyId}'
           : null,
       child: lobby == null
-          ? Center(child: Text(localizations.tableNotFound))
+          ? Center(child: TextBody(localizations.tableNotFound))
           : SingleChildScrollView(
               padding: const EdgeInsets.all(ConstLayout.paddingM),
               child: Center(
@@ -102,10 +103,7 @@ class _LobbyScreenState extends State<LobbyScreen> {
                         onPlayerSelected: (String _) {},
                         onRemovePlayer: _removePlayer,
                       ),
-                      Text(
-                        localizations.lobbyAddPlayer,
-                        style: const TextStyle(fontSize: ConstLayout.textS),
-                      ),
+                      TextBody(localizations.lobbyAddPlayer),
                       EditBox(
                         prefixIcon: const Icon(Icons.person_add),
                         controller: _nameController,
@@ -144,7 +142,6 @@ class _LobbyScreenState extends State<LobbyScreen> {
 
   /// Table name with its rename button, the game, and the group's table.
   Widget _buildHeader(GameLobby lobby, AppLocalizations localizations) {
-    final ColorScheme colorScheme = Theme.of(context).colorScheme;
     final GameTable? table = _groupTable;
     return Column(
       spacing: ConstLayout.sizeXS,
@@ -154,15 +151,10 @@ class _LobbyScreenState extends State<LobbyScreen> {
           spacing: ConstLayout.sizeS,
           children: [
             Flexible(
-              child: Text(
+              child: TextHero(
                 table?.name ?? lobby.name,
                 key: const Key('lobby.tableName'),
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: ConstLayout.textL,
-                  fontWeight: FontWeight.bold,
-                  color: colorScheme.onSurface,
-                ),
+                align: TextAlign.center,
               ),
             ),
             MyButtonRound(
@@ -172,22 +164,16 @@ class _LobbyScreenState extends State<LobbyScreen> {
             ),
           ],
         ),
-        Text(
+        TextSubtitle(
           gameTypeLabel(lobby.gameType, localizations),
-          style: TextStyle(
-            fontSize: ConstLayout.textM,
-            color: colorScheme.tertiary,
-          ),
+          color: TextColor.accent,
         ),
-        Text(
+        TextBody(
           table != null
               ? localizations.tableForThisGroup
               : localizations.newTableForThisGroup,
-          textAlign: TextAlign.center,
-          style: TextStyle(
-            fontSize: ConstLayout.textS,
-            color: colorScheme.onSurface.withAlpha(ConstLayout.alphaL),
-          ),
+          align: TextAlign.center,
+          color: TextColor.muted,
         ),
       ],
     );
@@ -199,21 +185,17 @@ class _LobbyScreenState extends State<LobbyScreen> {
     return Column(
       spacing: ConstLayout.sizeS,
       children: [
-        Text(
+        TextBody(
           ready
               ? localizations.readyToPlayPlayersAtTable(_players.length)
               : localizations.waitingForMorePlayers,
-          style: const TextStyle(fontSize: ConstLayout.textS),
         ),
         MyButtonRectangle.primary(
           key: const Key('lobby.startGame'),
           width: double.infinity,
           height: ConstLayout.dialogButtonHeight,
           onTap: ready && !_starting ? _startGame : null,
-          child: Text(
-            localizations.startGame,
-            style: const TextStyle(fontWeight: FontWeight.bold),
-          ),
+          child: TextLabel(localizations.startGame),
         ),
       ],
     );

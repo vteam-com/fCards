@@ -6,6 +6,7 @@ import 'package:cards/models/app/locale_controller.dart';
 import 'package:cards/models/game/backend_model.dart';
 import 'package:cards/models/game/card_medium.dart';
 import 'package:cards/models/game/score_sheet_setup.dart';
+import 'package:cards/screens/debug/hig_screen.dart';
 import 'package:cards/screens/game/card_scan_screen.dart';
 import 'package:cards/screens/game/corrections_review_screen.dart';
 import 'package:cards/screens/keepscore/golf_score_screen.dart';
@@ -111,6 +112,7 @@ class MyApp extends StatelessWidget {
               );
             },
             '/corrections': (BuildContext _) => const CorrectionsReviewScreen(),
+            '/hig': (BuildContext _) => const HigScreen(),
             '/leaderboard': (BuildContext context) => LeaderboardScreen(
               initialTableKey:
                   ModalRoute.of(context)?.settings.arguments as String?,

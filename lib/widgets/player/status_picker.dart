@@ -1,7 +1,7 @@
 import 'package:cards/gen/l10n/app_localizations.dart';
 import 'package:cards/models/app/constants_layout.dart';
 import 'package:cards/models/player/player_status.dart';
-import 'package:cards/widgets/helpers/my_text.dart';
+import 'package:cards/widgets/text/app_text.dart';
 import 'package:flutter/material.dart';
 
 ///
@@ -34,7 +34,7 @@ class _StatusPickerState extends State<StatusPicker> {
     final AppLocalizations localizations = AppLocalizations.of(context);
     return DropdownButton<PlayerStatus>(
       value: selectedStatus,
-      hint: Text(localizations.selectAStatus),
+      hint: TextBody(localizations.selectAStatus, color: TextColor.muted),
       onChanged: (PlayerStatus? newValue) {
         setState(() {
           selectedStatus = newValue!;
@@ -57,19 +57,9 @@ class _StatusPickerState extends State<StatusPicker> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             spacing: ConstLayout.sizeS,
             children: [
-              MyText(
-                status.emoji,
-                fontSize: ConstLayout.textS,
-                color: Colors.yellow,
-                bold: true,
-              ),
+              TextLabel(status.emoji, color: TextColor.accent),
 
-              MyText(
-                label,
-                fontSize: ConstLayout.textS,
-                color: Colors.yellow,
-                bold: true,
-              ),
+              TextLabel(label, color: TextColor.accent),
             ],
           ),
         );

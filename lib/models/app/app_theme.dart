@@ -1,4 +1,5 @@
 import 'package:cards/models/app/constants_layout.dart';
+import 'package:cards/models/app/text_shape.dart';
 import 'package:flutter/material.dart';
 
 /// Centralized app theme configuration and shared theme colors.
@@ -23,7 +24,7 @@ class AppTheme {
     seedColor: seedColor,
     brightness: Brightness.dark,
   );
-  static String fontFamily = 'GameFont';
+  static const String fontFamily = TextShape.fontFamily;
   static final onSurface = colorScheme.onSurface;
   static final surfaceBackground = colorScheme.surface;
   static final onSurfaceHint = onSurface.withAlpha(ConstLayout.alphaH);
@@ -64,68 +65,29 @@ class AppTheme {
     ).copyWith(secondary: Colors.yellow, tertiary: Colors.teal.shade300);
 
     final baseTextTheme = baseTheme.textTheme;
+    // Every Material text role maps onto one of the app's five text shapes.
+    final TextStyle hero = TextShape.hero.styleWith(onSurface);
+    final TextStyle title = TextShape.title.styleWith(onSurface);
+    final TextStyle subtitle = TextShape.subtitle.styleWith(onSurface);
+    final TextStyle label = TextShape.label.styleWith(onSurface);
+    final TextStyle body = TextShape.body.styleWith(onSurface);
     final sizedTextTheme = baseTextTheme
         .copyWith(
-          displayLarge: baseTextTheme.displayLarge?.copyWith(
-            fontSize: ConstLayout.textL,
-            color: onSurface,
-          ),
-          displayMedium: baseTextTheme.displayMedium?.copyWith(
-            fontSize: ConstLayout.textL,
-            color: onSurface,
-          ),
-          displaySmall: baseTextTheme.displaySmall?.copyWith(
-            fontSize: ConstLayout.textL,
-            color: onSurface,
-          ),
-          headlineLarge: baseTextTheme.headlineLarge?.copyWith(
-            fontSize: ConstLayout.textL,
-            color: onSurface,
-          ),
-          headlineMedium: baseTextTheme.headlineMedium?.copyWith(
-            fontSize: ConstLayout.textM,
-            color: onSurface,
-          ),
-          headlineSmall: baseTextTheme.headlineSmall?.copyWith(
-            fontSize: ConstLayout.textM,
-            color: onSurface,
-          ),
-          titleLarge: baseTextTheme.titleLarge?.copyWith(
-            fontSize: ConstLayout.textM,
-            color: onSurface,
-          ),
-          titleMedium: baseTextTheme.titleMedium?.copyWith(
-            fontSize: ConstLayout.textS,
-            color: onSurface,
-          ),
-          titleSmall: baseTextTheme.titleSmall?.copyWith(
-            fontSize: ConstLayout.textS,
-            color: onSurface,
-          ),
-          bodyLarge: baseTextTheme.bodyLarge?.copyWith(
-            fontSize: ConstLayout.textS,
-            color: onSurface,
-          ),
-          bodyMedium: baseTextTheme.bodyMedium?.copyWith(
-            fontSize: ConstLayout.textS,
-            color: onSurface,
-          ),
-          bodySmall: baseTextTheme.bodySmall?.copyWith(
-            fontSize: ConstLayout.textS,
-            color: onSurface,
-          ),
-          labelLarge: baseTextTheme.labelLarge?.copyWith(
-            fontSize: ConstLayout.textS,
-            color: onSurface,
-          ),
-          labelMedium: baseTextTheme.labelMedium?.copyWith(
-            fontSize: ConstLayout.textS,
-            color: onSurface,
-          ),
-          labelSmall: baseTextTheme.labelSmall?.copyWith(
-            fontSize: ConstLayout.textS,
-            color: onSurface,
-          ),
+          displayLarge: hero,
+          displayMedium: hero,
+          displaySmall: hero,
+          headlineLarge: title,
+          headlineMedium: title,
+          headlineSmall: title,
+          titleLarge: subtitle,
+          titleMedium: label,
+          titleSmall: label,
+          bodyLarge: body,
+          bodyMedium: body,
+          bodySmall: body,
+          labelLarge: label,
+          labelMedium: label,
+          labelSmall: label,
         )
         .apply(
           fontFamily: fontFamily,
@@ -148,8 +110,10 @@ class AppTheme {
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: onSurface.withAlpha(ConstLayout.alphaH),
-        hintStyle: TextStyle(color: onSurfaceHint, fontSize: ConstLayout.textS),
-        labelStyle: TextStyle(color: onSurface, fontSize: ConstLayout.textS),
+        hintStyle: TextShape.body.styleWith(
+          onSurface.withAlpha(ConstLayout.alphaL),
+        ),
+        labelStyle: body,
         enabledBorder: OutlineInputBorder(
           borderSide: BorderSide(
             color: colorScheme.primary.withAlpha(ConstLayout.alphaM),
@@ -198,11 +162,7 @@ class AppTheme {
       ),
       appBarTheme: AppBarTheme(
         backgroundColor: surfaceBackground,
-        titleTextStyle: TextStyle(
-          color: onSurface,
-          fontSize: ConstLayout.textM,
-          fontWeight: FontWeight.bold,
-        ),
+        titleTextStyle: TextShape.title.styleWith(colorScheme.secondary),
         iconTheme: IconThemeData(color: onSurface),
       ),
       iconTheme: IconThemeData(color: onSurface),

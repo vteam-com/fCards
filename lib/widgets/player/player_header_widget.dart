@@ -1,11 +1,9 @@
 import 'package:cards/gen/l10n/app_localizations.dart';
-import 'package:cards/models/app/constants_card_value.dart';
-import 'package:cards/models/app/constants_layout.dart';
 import 'package:cards/models/game/game_model.dart';
 import 'package:cards/widgets/helpers/date_importance.dart';
 import 'package:cards/widgets/helpers/dialog.dart';
-import 'package:cards/widgets/helpers/my_text.dart';
 import 'package:cards/widgets/player/status_picker.dart';
+import 'package:cards/widgets/text/app_text.dart';
 import 'package:flutter/material.dart';
 
 ///
@@ -50,12 +48,7 @@ class PlayerHeaderWidget extends StatelessWidget {
                 onPressed: () {
                   showHistory(context, listOfWinsForThisPlayer);
                 },
-                child: MyText(
-                  player.name,
-                  fontSize: ConstLayout.textM,
-                  color: Colors.white,
-                  bold: true,
-                ),
+                child: TextTitle(player.name),
               ),
             ),
           ),
@@ -71,12 +64,10 @@ class PlayerHeaderWidget extends StatelessWidget {
           ),
         ),
 
-        MyText(
+        TextTitle(
           sumOfRevealedCards.toString(),
-          fontSize: ConstLayout.textM,
           align: TextAlign.end,
-          color: Colors.white.withAlpha(ConstCardValue.cardValueJoker),
-          bold: true,
+          color: TextColor.muted,
         ),
       ],
     );

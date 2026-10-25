@@ -15,6 +15,7 @@ import 'package:cards/widgets/helpers/screen.dart';
 import 'package:cards/widgets/helpers/wizard_footer.dart';
 import 'package:cards/widgets/tables/game_type_option.dart';
 import 'package:cards/widgets/tables/rename_table_dialog.dart';
+import 'package:cards/widgets/text/app_text.dart';
 import 'package:flutter/material.dart';
 
 /// Starts a game: pick the game type, then
@@ -119,20 +120,11 @@ class _StartTableScreenState extends State<StartTableScreen> {
 
   /// Builds step 1: the game type.
   Widget _buildGameTypeStep(AppLocalizations localizations) {
-    final ColorScheme colorScheme = Theme.of(context).colorScheme;
     return Column(
       spacing: ConstLayout.sizeM,
       children: [
         _buildStepLabel(localizations.wizardStepOneOfTwo),
-        Text(
-          localizations.whatTypeOfGame,
-          textAlign: TextAlign.center,
-          style: TextStyle(
-            fontSize: ConstLayout.textL,
-            fontWeight: FontWeight.bold,
-            color: colorScheme.onSurface,
-          ),
-        ),
+        TextHero(localizations.whatTypeOfGame, align: TextAlign.center),
         if (_hasSheetInProgress)
           MyButtonRectangle.menu(
             key: const Key('startTable.continueSheet'),
@@ -151,42 +143,19 @@ class _StartTableScreenState extends State<StartTableScreen> {
   }
 
   /// Builds the small "Step n of 2" caption.
-  Widget _buildStepLabel(String label) => Text(
-    label,
-    textAlign: TextAlign.center,
-    style: TextStyle(
-      fontSize: ConstLayout.textS,
-      fontWeight: FontWeight.bold,
-      color: Theme.of(context).colorScheme.tertiary,
-    ),
-  );
+  Widget _buildStepLabel(String label) =>
+      TextLabel(label, align: TextAlign.center, color: TextColor.accent);
 
   /// Builds virtual-card step 2: a new table, or one of the player's tables
   /// of this game type.
   Widget _buildTableStep(AppLocalizations localizations) {
-    final ColorScheme colorScheme = Theme.of(context).colorScheme;
     final List<GameTable>? tables = _tables;
     return Column(
       spacing: ConstLayout.sizeM,
       children: [
         _buildStepLabel(localizations.wizardStepTwoOfTwo),
-        Text(
-          localizations.chooseTableTitle,
-          textAlign: TextAlign.center,
-          style: TextStyle(
-            fontSize: ConstLayout.textL,
-            fontWeight: FontWeight.bold,
-            color: colorScheme.onSurface,
-          ),
-        ),
-        Text(
-          localizations.chooseTableHint,
-          textAlign: TextAlign.center,
-          style: TextStyle(
-            fontSize: ConstLayout.textS,
-            color: colorScheme.onSurface,
-          ),
-        ),
+        TextHero(localizations.chooseTableTitle, align: TextAlign.center),
+        TextBody(localizations.chooseTableHint, align: TextAlign.center),
         Row(
           spacing: ConstLayout.sizeS,
           children: [
@@ -209,13 +178,10 @@ class _StartTableScreenState extends State<StartTableScreen> {
         if (tables == null)
           const CircularProgressIndicator()
         else if (tables.isEmpty)
-          Text(
+          TextBody(
             localizations.noTablesYet,
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              fontSize: ConstLayout.textS,
-              color: colorScheme.onSurface.withAlpha(ConstLayout.alphaL),
-            ),
+            align: TextAlign.center,
+            color: TextColor.muted,
           )
         else
           for (final GameTable table in tables)

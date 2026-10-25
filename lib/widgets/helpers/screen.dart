@@ -20,6 +20,7 @@ import 'package:cards/widgets/helpers/google_mark_icon.dart';
 import 'package:cards/widgets/helpers/initials_dialog.dart';
 import 'package:cards/widgets/helpers/player_avatar.dart';
 import 'package:cards/widgets/helpers/responsive_layout.dart';
+import 'package:cards/widgets/text/app_text.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/cupertino.dart';
@@ -204,16 +205,13 @@ class _ScreenState extends State<Screen> with SingleTickerProviderStateMixin {
           ),
           title: FittedBox(
             fit: BoxFit.scaleDown,
-            child: Text(
-              widget.title,
-              style: TextStyle(color: Theme.of(context).colorScheme.secondary),
-            ),
+            child: TextTitle(widget.title, color: TextColor.accent),
           ),
           actions: [
             ...widget.toolbarActions,
             if (widget.showVersion)
               TextButton(
-                child: Text(packageVersion),
+                child: const TextBody(packageVersion, color: TextColor.muted),
                 onPressed: () async {
                   if (context.mounted) {
                     final AppLocalizations localizations = AppLocalizations.of(
@@ -272,12 +270,7 @@ class _ScreenState extends State<Screen> with SingleTickerProviderStateMixin {
             if (widget.rightText.isNotEmpty)
               Padding(
                 padding: const EdgeInsets.all(ConstLayout.paddingS),
-                child: Text(
-                  widget.rightText,
-                  style: TextStyle(
-                    color: Theme.of(context).colorScheme.secondary,
-                  ),
-                ),
+                child: TextBody(widget.rightText, color: TextColor.accent),
               ),
 
             //
@@ -434,13 +427,9 @@ class _ScreenState extends State<Screen> with SingleTickerProviderStateMixin {
                         color: colorScheme.error,
                       ),
                       Expanded(
-                        child: Text(
+                        child: TextBody(
                           localizations.backendUnreachable,
                           key: const Key('screen.backendBanner'),
-                          style: TextStyle(
-                            fontSize: ConstLayout.textS,
-                            color: colorScheme.onSurface,
-                          ),
                         ),
                       ),
                       MyButtonRectangle.secondary(
@@ -448,13 +437,7 @@ class _ScreenState extends State<Screen> with SingleTickerProviderStateMixin {
                         width: ConstLayout.iconXL,
                         height: ConstLayout.sizeXL,
                         onTap: _retryBackend,
-                        child: Text(
-                          localizations.retry,
-                          style: const TextStyle(
-                            fontSize: ConstLayout.textS,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
+                        child: TextLabel(localizations.retry),
                       ),
                     ],
                   ),
@@ -702,6 +685,12 @@ class _ScreenState extends State<Screen> with SingleTickerProviderStateMixin {
                 Navigator.of(bottomSheetContext).pop();
                 Navigator.pushNamed(context, '/leaderboard');
               },
+              onHigTap: kDebugMode
+                  ? () {
+                      Navigator.of(bottomSheetContext).pop();
+                      Navigator.pushNamed(context, '/hig');
+                    }
+                  : null,
               onCorrectionsTap: reviewerSnapshot.data == true
                   ? () {
                       Navigator.of(bottomSheetContext).pop();

@@ -1,6 +1,7 @@
 import 'package:cards/models/app/constants_layout.dart';
 import 'package:cards/widgets/buttons/my_button_rectangle.dart';
 import 'package:cards/widgets/buttons/my_button_round.dart';
+import 'package:cards/widgets/text/app_text.dart';
 import 'package:flutter/material.dart';
 
 /// Key label for the sign-toggle button on the numeric keyboard.
@@ -110,11 +111,7 @@ class InputKeyboard extends StatelessWidget {
         onTap: () => onKeyPressed(text),
         child: text == keyBackspace
             ? const Icon(Icons.backspace, size: ConstLayout.iconS)
-            : Text(
-                text,
-                textAlign: TextAlign.center,
-                style: TextStyle(fontSize: ConstLayout.textM),
-              ),
+            : TextSubtitle(text, align: TextAlign.center),
       ),
     );
   }
@@ -160,11 +157,7 @@ class InputKeyboard extends StatelessWidget {
         width: ConstLayout.iconXL,
         height: ConstLayout.iconL,
         onTap: () => onKeyPressed(keySpace),
-        child: const Text(
-          keySpaceLabel,
-          textAlign: TextAlign.center,
-          style: TextStyle(fontSize: ConstLayout.textS),
-        ),
+        child: const TextLabel(keySpaceLabel, align: TextAlign.center),
       ),
     );
   }

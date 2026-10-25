@@ -19,6 +19,15 @@ The visual identity of this app relies heavily on a classic casino table top car
     - White border opacity: `ConstAnimation.borderOpacity`
     - Blur sigma: `ConstAnimation.blurSigma`
 
+### Text: 5 Shapes × 4 Colors
+
+- All UI text uses one of five semantic widgets from `lib/widgets/text/app_text.dart`:
+  `TextHero` (30 bold), `TextTitle` (26 bold), `TextSubtitle` (22 regular), `TextLabel` (18 bold), `TextBody` (14 regular).
+- Each takes one of four colors: `TextColor.normal` (default), `muted`, `accent`, `alert`.
+- Where a widget needs a `TextStyle` (text fields, rich text, dropdowns), use `appTextStyle(context, TextShape.x, color: TextColor.y)`.
+- Do **NOT** write `TextStyle(`, `fontSize:` or `fontWeight:`; `tool/check_font_sizes.sh` fails the build. Only `lib/models/app/text_shape.dart` and the card artwork in `lib/widgets/cards/` are exempt.
+- The debug-only **HIG Styles** screen (avatar sheet, debug builds) shows every shape, color and button style.
+
 ### Layout & Spacing
 
 - **Consistency is King**: Use predefined constants for all spacing, sizing, and fonts.

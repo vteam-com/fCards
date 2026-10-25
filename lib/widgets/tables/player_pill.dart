@@ -1,5 +1,6 @@
 import 'package:cards/models/app/constants_animation.dart';
 import 'package:cards/models/app/constants_layout.dart';
+import 'package:cards/widgets/text/app_text.dart';
 import 'package:flutter/material.dart';
 
 /// Compact player name with an optional remove button.
@@ -47,13 +48,7 @@ class PlayerPill extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           spacing: ConstLayout.sizeXS,
           children: [
-            Text(
-              name,
-              style: const TextStyle(
-                fontSize: ConstLayout.textS,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
+            TextLabel(name),
             if (onRemove != null)
               InkWell(
                 key: Key('playerPill.remove.$name'),

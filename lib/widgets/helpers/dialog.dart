@@ -1,6 +1,7 @@
 import 'package:cards/gen/l10n/app_localizations.dart';
 import 'package:cards/models/app/constants_layout.dart';
 import 'package:cards/widgets/buttons/my_button_rectangle.dart';
+import 'package:cards/widgets/text/app_text.dart';
 import 'package:flutter/material.dart';
 
 /// Displays a custom dialog with a title, content, and optional buttons.
@@ -48,13 +49,8 @@ void myDialog({
         onTap: () {
           Navigator.of(context).pop();
         },
-        child: Text(
-          localizations.confirm, // Use "Confirm" as default OK button
-          style: TextStyle(
-            fontWeight: FontWeight.bold,
-            color: Theme.of(context).colorScheme.onPrimaryContainer,
-          ),
-        ),
+        // Use "Confirm" as default OK button
+        child: TextLabel(localizations.confirm),
       ),
     ];
   }
@@ -62,11 +58,7 @@ void myDialog({
     context: context,
     builder: (BuildContext _) {
       return AlertDialog(
-        title: Text(
-          title,
-          style: TextStyle(fontSize: ConstLayout.textL),
-          textAlign: TextAlign.center,
-        ),
+        title: TextTitle(title, align: TextAlign.center),
         content: content,
         actions: buttons,
       );

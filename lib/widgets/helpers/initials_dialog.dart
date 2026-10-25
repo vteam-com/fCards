@@ -3,6 +3,7 @@
 import 'package:cards/gen/l10n/app_localizations.dart';
 import 'package:cards/models/app/constants_layout.dart';
 import 'package:cards/widgets/helpers/input_keyboard.dart';
+import 'package:cards/widgets/text/app_text.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -63,13 +64,7 @@ class _InitialsDialogState extends State<InitialsDialog> {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(
-                  localizations.player,
-                  style: TextStyle(
-                    fontSize: ConstLayout.textL,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
+                TextHero(localizations.player),
                 IconButton(
                   tooltip: localizations.done,
                   icon: const Icon(Icons.close),
@@ -240,12 +235,11 @@ class _InitialsDialogState extends State<InitialsDialog> {
             child: Text(
               value,
               textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: ConstLayout.textL,
-                height: ConstLayout.strokeXS,
-                fontWeight: FontWeight.bold,
-                color: colorScheme.onSurface,
-              ),
+              // A line height of one keeps the letter box tight to the glyph.
+              style: appTextStyle(
+                context,
+                TextShape.hero,
+              ).copyWith(height: ConstLayout.strokeXS),
             ),
           ),
         ),

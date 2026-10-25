@@ -1,7 +1,7 @@
 import 'package:cards/gen/l10n/app_localizations.dart';
 import 'package:cards/models/app/app_theme.dart';
 import 'package:cards/models/app/constants_layout.dart';
-import 'package:cards/widgets/helpers/my_text.dart';
+import 'package:cards/widgets/text/app_text.dart';
 import 'package:flutter/material.dart';
 
 ///
@@ -62,15 +62,14 @@ class PlayersInRoomWidget extends StatelessWidget {
                   return ListTile(
                     title: TextButton(
                       onPressed: () => onPlayerSelected(playerNames[index]),
-                      child: MyText(nameToDisplay, fontSize: ConstLayout.textM),
+                      child: TextSubtitle(nameToDisplay),
                     ),
                     leading: SizedBox(
                       width: ConstLayout.sizeXL,
-                      child: MyText(
+                      child: TextBody(
                         nameToDisplay == activePlayerName
                             ? localizations.youIndicator
                             : '',
-                        fontSize: ConstLayout.textS,
                       ),
                     ),
                     trailing: IconButton(

@@ -8,6 +8,7 @@ import 'package:cards/models/game/backend_model.dart';
 import 'package:cards/utils/logger.dart';
 import 'package:cards/widgets/buttons/my_button_rectangle.dart';
 import 'package:cards/widgets/helpers/screen.dart';
+import 'package:cards/widgets/text/app_text.dart';
 import 'package:firebase_database/firebase_database.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -93,21 +94,16 @@ class _CorrectionsReviewScreenState extends State<CorrectionsReviewScreen> {
   Widget _buildBody(AppLocalizations l10n) {
     if (isRunningOffLine) {
       return Center(
-        child: Text(
+        child: TextBody(
           l10n.correctionsBackendRequired,
-          textAlign: TextAlign.center,
-          style: const TextStyle(fontSize: ConstLayout.textS),
+          align: TextAlign.center,
         ),
       );
     }
 
     if (!kIsWeb) {
       return Center(
-        child: Text(
-          l10n.correctionsWebOnly,
-          textAlign: TextAlign.center,
-          style: const TextStyle(fontSize: ConstLayout.textS),
-        ),
+        child: TextBody(l10n.correctionsWebOnly, align: TextAlign.center),
       );
     }
 
@@ -121,10 +117,9 @@ class _CorrectionsReviewScreenState extends State<CorrectionsReviewScreen> {
         final bool isReviewer = reviewerSnapshot.data ?? false;
         if (!isReviewer) {
           return Center(
-            child: Text(
+            child: TextBody(
               l10n.correctionsReviewerOnly,
-              textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: ConstLayout.textS),
+              align: TextAlign.center,
             ),
           );
         }
@@ -144,10 +139,9 @@ class _CorrectionsReviewScreenState extends State<CorrectionsReviewScreen> {
               return Center(
                 child: Padding(
                   padding: const EdgeInsets.all(ConstLayout.paddingL),
-                  child: Text(
+                  child: TextBody(
                     '${l10n.errorLoadingScores}: ${snapshot.error}',
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(fontSize: ConstLayout.textS),
+                    align: TextAlign.center,
                   ),
                 ),
               );
@@ -167,12 +161,9 @@ class _CorrectionsReviewScreenState extends State<CorrectionsReviewScreen> {
                   Expanded(
                     child: visibleRecords.isEmpty
                         ? Center(
-                            child: Text(
+                            child: TextBody(
                               _emptyStateText(l10n),
-                              textAlign: TextAlign.center,
-                              style: const TextStyle(
-                                fontSize: ConstLayout.textS,
-                              ),
+                              align: TextAlign.center,
                             ),
                           )
                         : ListView.separated(
@@ -214,14 +205,9 @@ class _CorrectionsReviewScreenState extends State<CorrectionsReviewScreen> {
                 _activeFilter = filter;
               });
             },
-            child: Text(
+            child: TextLabel(
               _filterLabel(filter, l10n),
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                color: Theme.of(context).colorScheme.onPrimaryContainer,
-                fontWeight: FontWeight.bold,
-                fontSize: ConstLayout.textS,
-              ),
+              align: TextAlign.center,
             ),
           ),
         );
@@ -293,45 +279,30 @@ class _CorrectionsReviewScreenState extends State<CorrectionsReviewScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
+                    TextLabel(
                       '${l10n.correctionsSubmittedBy}: ${record.ownerUid}',
-                      style: const TextStyle(
-                        fontWeight: FontWeight.bold,
-                        fontSize: ConstLayout.textS,
-                      ),
                     ),
                     SizedBox(height: ConstLayout.sizeS),
-                    Text(
+                    TextBody(
                       '${l10n.correctionsSubmittedAt}: ${_formatDateTime(record.submittedAt)}',
-                      style: const TextStyle(fontSize: ConstLayout.textS),
                     ),
                     SizedBox(height: ConstLayout.sizeS),
-                    Text(
+                    TextBody(
                       '${l10n.correctionsDetectedValue}: ${record.wrongValue}',
-                      style: const TextStyle(fontSize: ConstLayout.textS),
                     ),
-                    Text(
+                    TextBody(
                       '${l10n.correctionsCorrectedValue}: ${record.correctedValue}',
-                      style: const TextStyle(fontSize: ConstLayout.textS),
                     ),
                     SizedBox(height: ConstLayout.sizeS),
-                    Text(
+                    TextLabel(
                       '${l10n.correctionsReviewStatus}: ${_statusLabel(record.reviewStatus, l10n)}',
-                      style: TextStyle(
-                        fontSize: ConstLayout.textS,
-                        color: _statusColor(record.reviewStatus, colorScheme),
-                        fontWeight: FontWeight.bold,
-                      ),
+                      color: _statusColor(record.reviewStatus),
                     ),
                     if (record.reviewerEmail.isNotEmpty)
-                      Text(
-                        '${l10n.account}: ${record.reviewerEmail}',
-                        style: const TextStyle(fontSize: ConstLayout.textS),
-                      ),
+                      TextBody('${l10n.account}: ${record.reviewerEmail}'),
                     if (record.reviewedAt != null)
-                      Text(
+                      TextBody(
                         '${l10n.done}: ${_formatDateTime(record.reviewedAt)}',
-                        style: const TextStyle(fontSize: ConstLayout.textS),
                       ),
                   ],
                 ),
@@ -359,7 +330,7 @@ class _CorrectionsReviewScreenState extends State<CorrectionsReviewScreen> {
                             color: Colors.white,
                           ),
                         )
-                      : Text(l10n.correctionsApprove),
+                      : TextLabel(l10n.correctionsApprove),
                 ),
               ),
               SizedBox(width: ConstLayout.sizeS),
@@ -372,7 +343,7 @@ class _CorrectionsReviewScreenState extends State<CorrectionsReviewScreen> {
                           record: record,
                           status: TrainingCorrectionReviewStatus.rejected,
                         ),
-                  child: Text(l10n.correctionsReject),
+                  child: TextLabel(l10n.correctionsReject),
                 ),
               ),
             ],
@@ -452,14 +423,11 @@ class _CorrectionsReviewScreenState extends State<CorrectionsReviewScreen> {
     ).showSnackBar(SnackBar(content: Text(message)));
   }
 
-  Color _statusColor(
-    TrainingCorrectionReviewStatus status,
-    ColorScheme colorScheme,
-  ) {
+  TextColor _statusColor(TrainingCorrectionReviewStatus status) {
     return switch (status) {
-      TrainingCorrectionReviewStatus.pending => colorScheme.secondary,
-      TrainingCorrectionReviewStatus.approved => colorScheme.primary,
-      TrainingCorrectionReviewStatus.rejected => colorScheme.error,
+      TrainingCorrectionReviewStatus.pending => TextColor.accent,
+      TrainingCorrectionReviewStatus.approved => TextColor.normal,
+      TrainingCorrectionReviewStatus.rejected => TextColor.alert,
     };
   }
 

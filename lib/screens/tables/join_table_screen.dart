@@ -6,6 +6,7 @@ import 'package:cards/widgets/buttons/my_button_rectangle.dart';
 import 'package:cards/widgets/helpers/edit_box.dart';
 import 'package:cards/widgets/helpers/screen.dart';
 import 'package:cards/widgets/tables/table_summary.dart';
+import 'package:cards/widgets/text/app_text.dart';
 import 'package:flutter/material.dart';
 
 /// Finds a virtual-card table to join, by its name or among the open ones.
@@ -35,7 +36,6 @@ class _JoinTableScreenState extends State<JoinTableScreen> {
   @override
   Widget build(BuildContext context) {
     final AppLocalizations localizations = AppLocalizations.of(context);
-    final ColorScheme colorScheme = Theme.of(context).colorScheme;
     return Screen(
       isWaiting: false,
       title: localizations.joinGameTitle,
@@ -54,14 +54,9 @@ class _JoinTableScreenState extends State<JoinTableScreen> {
             child: Column(
               spacing: ConstLayout.sizeM,
               children: [
-                Text(
+                TextHero(
                   localizations.selectTableToJoin,
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: ConstLayout.textL,
-                    fontWeight: FontWeight.bold,
-                    color: colorScheme.onSurface,
-                  ),
+                  align: TextAlign.center,
                 ),
                 EditBox(
                   label: localizations.findTableByName,
@@ -83,10 +78,7 @@ class _JoinTableScreenState extends State<JoinTableScreen> {
                         final List<GameLobby> lobbies =
                             snap.data ?? <GameLobby>[];
                         if (lobbies.isEmpty) {
-                          return Text(
-                            localizations.noOpenTables,
-                            style: const TextStyle(fontSize: ConstLayout.textS),
-                          );
+                          return TextBody(localizations.noOpenTables);
                         }
                         return Column(
                           spacing: ConstLayout.sizeS,

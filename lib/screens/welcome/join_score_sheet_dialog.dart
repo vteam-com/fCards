@@ -2,6 +2,7 @@ import 'package:cards/gen/l10n/app_localizations.dart';
 import 'package:cards/models/app/app_theme.dart';
 import 'package:cards/models/app/constants_layout.dart';
 import 'package:cards/widgets/buttons/my_button_rectangle.dart';
+import 'package:cards/widgets/text/app_text.dart';
 import 'package:flutter/material.dart';
 
 /// Asks an in-person player for the table name of a shared score sheet.
@@ -27,7 +28,6 @@ class _JoinScoreSheetDialogState extends State<JoinScoreSheetDialog> {
   @override
   Widget build(BuildContext context) {
     final AppLocalizations localizations = AppLocalizations.of(context);
-    final ColorScheme colorScheme = Theme.of(context).colorScheme;
     return Dialog(
       child: ConstrainedBox(
         constraints: const BoxConstraints(
@@ -38,23 +38,11 @@ class _JoinScoreSheetDialogState extends State<JoinScoreSheetDialog> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(
-                localizations.joinScoreSheet,
-                style: TextStyle(
-                  fontSize: ConstLayout.textM,
-                  fontWeight: FontWeight.bold,
-                  color: colorScheme.onSurface,
-                ),
-                textAlign: TextAlign.center,
-              ),
+              TextTitle(localizations.joinScoreSheet, align: TextAlign.center),
               const SizedBox(height: ConstLayout.sizeM),
-              Text(
+              TextBody(
                 localizations.joinScoreSheetPrompt,
-                style: TextStyle(
-                  fontSize: ConstLayout.textS,
-                  color: colorScheme.onSurface,
-                ),
-                textAlign: TextAlign.center,
+                align: TextAlign.center,
               ),
               const SizedBox(height: ConstLayout.sizeM),
               Container(
@@ -72,10 +60,10 @@ class _JoinScoreSheetDialogState extends State<JoinScoreSheetDialog> {
                   textCapitalization: TextCapitalization.characters,
                   textAlign: TextAlign.center,
                   onSubmitted: (_) => _submit(),
-                  style: const TextStyle(
-                    color: Colors.yellow,
-                    fontSize: ConstLayout.textM,
-                    fontWeight: FontWeight.bold,
+                  style: appTextStyle(
+                    context,
+                    TextShape.title,
+                    color: TextColor.accent,
                   ),
                   decoration: InputDecoration(
                     border: InputBorder.none,
@@ -92,13 +80,13 @@ class _JoinScoreSheetDialogState extends State<JoinScoreSheetDialog> {
                     width: ConstLayout.dialogButtonWidth,
                     height: ConstLayout.dialogButtonHeight,
                     onTap: () => Navigator.of(context).pop(),
-                    child: Text(localizations.cancel),
+                    child: TextLabel(localizations.cancel),
                   ),
                   MyButtonRectangle.primary(
                     width: ConstLayout.dialogButtonWidth,
                     height: ConstLayout.dialogButtonHeight,
                     onTap: _submit,
-                    child: Text(localizations.join),
+                    child: TextLabel(localizations.join),
                   ),
                 ],
               ),

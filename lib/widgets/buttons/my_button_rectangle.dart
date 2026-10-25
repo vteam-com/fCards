@@ -3,6 +3,7 @@
 import 'package:cards/models/app/app_theme.dart';
 import 'package:cards/models/app/constants_layout.dart';
 import 'package:cards/widgets/buttons/my_button.dart';
+import 'package:cards/widgets/text/app_text.dart';
 import 'package:flutter/material.dart';
 
 /// A custom rounded rectangular glass-like button with blur and ripple effects.
@@ -119,25 +120,12 @@ class MyButtonRectangle extends MyButton {
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      label,
-                      textAlign: TextAlign.start,
-                      style: TextStyle(
-                        fontSize: ConstLayout.textM,
-                        fontWeight: FontWeight.bold,
-                        color: colorScheme.onPrimaryContainer,
-                      ),
-                    ),
+                    TextTitle(label, align: TextAlign.start),
                     if (subLabel != null)
-                      Text(
+                      TextBody(
                         subLabel,
-                        textAlign: TextAlign.start,
-                        style: TextStyle(
-                          fontSize: ConstLayout.textS,
-                          color: colorScheme.onPrimaryContainer.withAlpha(
-                            ConstLayout.alphaM,
-                          ),
-                        ),
+                        color: TextColor.muted,
+                        align: TextAlign.start,
                       ),
                   ],
                 ),

@@ -4,7 +4,7 @@ import 'package:cards/models/app/constants_card_value.dart';
 import 'package:cards/models/app/constants_layout.dart';
 import 'package:cards/models/card/card_model.dart';
 import 'package:cards/widgets/cards/card_face_french_widget.dart';
-import 'package:cards/widgets/helpers/my_text.dart';
+import 'package:cards/widgets/cards/card_face_text.dart';
 import 'package:flutter/material.dart';
 
 const String _skyjoCardFontFamily = 'Comic Sans MS';
@@ -68,7 +68,7 @@ class CardFaceSkyjoWidget extends CardFaceFrenchWidget {
   Widget _buildSmallText() {
     return Stack(
       children: [
-        MyText(
+        CardFaceText(
           card.rank,
           fontSize: ConstLayout.textM,
           align: TextAlign.center,

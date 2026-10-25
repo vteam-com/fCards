@@ -511,6 +511,12 @@ abstract class AppLocalizations {
   /// **'Google sign-in failed.'**
   String get googleSignInFailed;
 
+  /// Debug-only screen listing the app text and button styles.
+  ///
+  /// In en, this message translates to:
+  /// **'HIG Styles'**
+  String get higTitle;
+
   /// No description provided for @identityChangeableLater.
   ///
   /// In en, this message translates to:
@@ -876,12 +882,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Real cards, the app keeps score'**
   String get playInPersonHint;
-
-  /// No description provided for @playModeHint.
-  ///
-  /// In en, this message translates to:
-  /// **'One player starts, everyone else joins.'**
-  String get playModeHint;
 
   /// No description provided for @playModeTitle.
   ///

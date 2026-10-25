@@ -1,3 +1,4 @@
+import 'package:cards/widgets/text/app_text.dart';
 import 'package:flutter/material.dart';
 
 /// Circular avatar showing a profile photo, falling back to initials or icon.
@@ -12,13 +13,10 @@ class PlayerAvatar extends StatelessWidget {
     this.photoUrl,
     this.initials,
     this.fallbackIcon,
-    this.initialsStyle = _defaultInitialsStyle,
+    this.initialsShape = TextShape.label,
     this.backgroundColor,
     this.foregroundColor,
   });
-  static const TextStyle _defaultInitialsStyle = TextStyle(
-    fontWeight: FontWeight.bold,
-  );
 
   /// Circle fill color; defaults to the [CircleAvatar] theme color.
   final Color? backgroundColor;
@@ -32,8 +30,9 @@ class PlayerAvatar extends StatelessWidget {
   /// Text shown when no photo is available or while it loads.
   final String? initials;
 
-  /// Style for [initials]; the text is always scaled down to fit the circle.
-  final TextStyle initialsStyle;
+  /// Shape of [initials], drawn in [foregroundColor]; the text is always
+  /// scaled down to fit the circle.
+  final TextShape initialsShape;
 
   /// Profile photo URL; ignored when null or empty.
   final String? photoUrl;
@@ -55,7 +54,18 @@ class PlayerAvatar extends StatelessWidget {
       child: text != null && text.isNotEmpty
           ? FittedBox(
               fit: BoxFit.scaleDown,
-              child: Text(text, style: initialsStyle),
+              // Inherits the avatar's foreground color, which sits on the
+              // avatar fill rather than on the table top.
+              child: Builder(
+                builder: (BuildContext context) => Text(
+                  text,
+                  style: initialsShape.styleWith(
+                    foregroundColor ??
+                        DefaultTextStyle.of(context).style.color ??
+                        Theme.of(context).colorScheme.onSurface,
+                  ),
+                ),
+              ),
             )
           : fallbackIcon == null
           ? null

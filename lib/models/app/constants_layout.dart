@@ -8,6 +8,15 @@ class ConstLayout {
   static const double textM = 3.0 * 8.0; // Medium
   static const double textL = 5.0 * 8.0; // Large
 
+  // Semantic text shape sizes (see TextShape): an even 4-point scale.
+  // [NOTE] Deliberate exceptions to the Fibonacci rule, chosen for type
+  // hierarchy.
+  static const double textHero = 30.0;
+  static const double textTitle = 26.0;
+  static const double textSubtitle = 22.0;
+  static const double textLabel = 18.0;
+  static const double textBody = 14.0;
+
   // Size (XS/S/M/L/XL approach)
   static const double sizeXS = 2.0; // Extra Small
   static const double sizeS = 5.0; // Small

@@ -10,6 +10,7 @@ import 'package:cards/utils/logger.dart';
 import 'package:cards/widgets/buttons/my_button_rectangle.dart';
 import 'package:cards/widgets/helpers/google_mark_icon.dart';
 import 'package:cards/widgets/helpers/screen.dart';
+import 'package:cards/widgets/text/app_text.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -131,13 +132,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
             size: ConstLayout.iconS,
             color: colorScheme.onSurface,
           ),
-          Text(
-            localizations.changePlayMode,
-            style: TextStyle(
-              fontSize: ConstLayout.textS,
-              color: colorScheme.onSurface,
-            ),
-          ),
+          TextLabel(localizations.changePlayMode),
         ],
       ),
     );
@@ -188,13 +183,10 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
           ),
         ],
         SizedBox(height: ConstLayout.sizeL),
-        Text(
+        TextBody(
           localizations.identityChangeableLater,
-          style: TextStyle(
-            fontSize: ConstLayout.textS,
-            color: colorScheme.onSurface.withAlpha(ConstLayout.alphaM),
-          ),
-          textAlign: TextAlign.center,
+          align: TextAlign.center,
+          color: TextColor.muted,
         ),
       ],
     );
@@ -206,7 +198,6 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
     required String label,
     required VoidCallback onTap,
   }) {
-    final ColorScheme colorScheme = Theme.of(context).colorScheme;
     return MyButtonRectangle(
       onTap: onTap,
       width: double.infinity,
@@ -220,16 +211,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
               child: Center(child: leading),
             ),
             SizedBox(width: ConstLayout.sizeM),
-            Expanded(
-              child: Text(
-                label,
-                style: TextStyle(
-                  fontSize: ConstLayout.textM,
-                  fontWeight: FontWeight.bold,
-                  color: colorScheme.onPrimaryContainer,
-                ),
-              ),
-            ),
+            Expanded(child: TextTitle(label)),
           ],
         ),
       ),
@@ -277,12 +259,12 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
 
   /// Builds the play-mode step shown once identity is resolved.
   Widget _buildPlayModeStep(AppLocalizations localizations) {
-    final ColorScheme colorScheme = Theme.of(context).colorScheme;
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
+      spacing: ConstLayout.sizeL,
       children: [
         _buildStepHeader(title: localizations.playModeTitle),
-        SizedBox(height: ConstLayout.sizeL),
+
         MyButtonRectangle.menu(
           key: const Key('welcome.playOnline'),
           label: localizations.playOnline,
@@ -290,7 +272,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
           subLabel: localizations.playOnlineHint,
           onTap: () => _showStep(_WelcomeStep.playOnline),
         ),
-        SizedBox(height: ConstLayout.sizeM),
+
         MyButtonRectangle.menu(
           key: const Key('welcome.playInPerson'),
           label: localizations.playInPerson,
@@ -298,22 +280,13 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
           subLabel: localizations.playInPersonHint,
           onTap: () => _showStep(_WelcomeStep.playInPerson),
         ),
-        SizedBox(height: ConstLayout.sizeM),
+        Divider(),
         MyButtonRectangle.menu(
           key: const Key('welcome.leaderboard'),
           label: localizations.leaderboard,
           icon: Icons.emoji_events,
           subLabel: localizations.leaderboardHint,
           onTap: () => Navigator.pushNamed(context, '/leaderboard'),
-        ),
-        SizedBox(height: ConstLayout.sizeL),
-        Text(
-          localizations.playModeHint,
-          style: TextStyle(
-            fontSize: ConstLayout.textS,
-            color: colorScheme.onSurface.withAlpha(ConstLayout.alphaM),
-          ),
-          textAlign: TextAlign.center,
         ),
       ],
     );
@@ -352,30 +325,13 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
 
   /// Builds a centered step title with an optional explanatory subtitle.
   Widget _buildStepHeader({required String title, String? subtitle}) {
-    final ColorScheme colorScheme = Theme.of(context).colorScheme;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: ConstLayout.paddingL),
       child: Column(
         spacing: ConstLayout.sizeM,
         children: [
-          Text(
-            title,
-            style: TextStyle(
-              fontSize: ConstLayout.textL,
-              fontWeight: FontWeight.bold,
-              color: colorScheme.onSurface,
-            ),
-            textAlign: TextAlign.center,
-          ),
-          if (subtitle != null)
-            Text(
-              subtitle,
-              style: TextStyle(
-                fontSize: ConstLayout.textS,
-                color: colorScheme.onSurface,
-              ),
-              textAlign: TextAlign.center,
-            ),
+          TextHero(title, align: TextAlign.center),
+          if (subtitle != null) TextBody(subtitle, align: TextAlign.center),
         ],
       ),
     );

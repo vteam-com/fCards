@@ -9,6 +9,7 @@ import 'package:cards/models/app/constants_layout.dart';
 import 'package:cards/models/app/tflite_rank_parser.dart';
 import 'package:cards/widgets/buttons/my_button_rectangle.dart';
 import 'package:cards/widgets/helpers/responsive_layout.dart';
+import 'package:cards/widgets/text/app_text.dart';
 import 'package:flutter/material.dart';
 
 const double _half = 2.0;
@@ -117,16 +118,14 @@ String _formatCorrectionTitleLabel(int value, AppLocalizations l10n) {
   };
 }
 
-/// Returns the accent color used by a correction card based on rank emphasis.
-Color _correctionAccentColor({
-  required bool isCurrentValue,
-  required ColorScheme colorScheme,
-}) {
+/// Returns the text color of a correction card: the current value is
+/// flagged as the one being corrected.
+TextColor _correctionAccentColor({required bool isCurrentValue}) {
   if (isCurrentValue) {
-    return colorScheme.error;
+    return TextColor.alert;
   }
 
-  return colorScheme.primary;
+  return TextColor.accent;
 }
 
 /// Builds a tappable card-face tile for one correction value.
@@ -141,25 +140,20 @@ Widget _buildCorrectionCard({
 }) {
   final theme = Theme.of(context);
   final colorScheme = theme.colorScheme;
-  final accentColor = _correctionAccentColor(
+  final TextColor accentColor = _correctionAccentColor(
     isCurrentValue: isCurrentValue,
-    colorScheme: colorScheme,
   );
   final scoreLabel = '$value';
   final faceLabel = _formatCardFaceLabel(value, l10n);
   final borderColor = isCurrentValue
       ? colorScheme.error.withAlpha(ConstLayout.alphaFull)
       : Colors.white.withAlpha(ConstLayout.alphaM);
-  final cornerLabelStyle = theme.textTheme.titleLarge?.copyWith(
-    color: accentColor,
-    fontWeight: FontWeight.bold,
-  );
-  final cornerLabel = Text(
+  final cornerLabel = TextTitle(
     faceLabel,
     maxLines: 1,
     softWrap: false,
     overflow: TextOverflow.visible,
-    style: cornerLabelStyle,
+    color: accentColor,
   );
 
   return SizedBox(
@@ -217,13 +211,10 @@ Widget _buildCorrectionCard({
                       widthFactor: _cornerLabelWidthFactor,
                       child: FittedBox(
                         fit: BoxFit.scaleDown,
-                        child: Text(
+                        child: TextHero(
                           scoreLabel,
-                          textAlign: TextAlign.center,
-                          style: theme.textTheme.displaySmall?.copyWith(
-                            color: accentColor,
-                            fontWeight: FontWeight.bold,
-                          ),
+                          align: TextAlign.center,
+                          color: accentColor,
                         ),
                       ),
                     ),
@@ -296,8 +287,6 @@ Widget _buildCorrectionDialogSurface({
 Widget _buildCorrectionDialogContent({
   required BuildContext dialogContext,
   required AppLocalizations l10n,
-  required ThemeData theme,
-  required ColorScheme colorScheme,
   required int currentValue,
   required List<int> correctionValues,
   required Uint8List? selectedCardImageBytes,
@@ -335,20 +324,14 @@ Widget _buildCorrectionDialogContent({
                           cardImageBytes: selectedCardImageBytes,
                         )
                       else
-                        Text(
+                        TextHero(
                           _formatCorrectionTitleLabel(currentValue, l10n),
-                          textAlign: TextAlign.center,
-                          style: theme.textTheme.displaySmall?.copyWith(
-                            color: colorScheme.secondary,
-                            fontWeight: FontWeight.bold,
-                          ),
+                          align: TextAlign.center,
+                          color: TextColor.accent,
                         ),
-                      Text(
+                      TextTitle(
                         l10n.scanCorrectCardValueTitle,
-                        textAlign: TextAlign.center,
-                        style: theme.textTheme.titleLarge?.copyWith(
-                          fontWeight: FontWeight.bold,
-                        ),
+                        align: TextAlign.center,
                       ),
                     ],
                   ),
@@ -392,13 +375,9 @@ Widget _buildCorrectionDialogContent({
                                       Navigator.of(dialogContext).pop(),
                                   child: FittedBox(
                                     fit: BoxFit.scaleDown,
-                                    child: Text(
+                                    child: TextTitle(
                                       l10n.cancel,
-                                      textAlign: TextAlign.center,
-                                      style: theme.textTheme.titleLarge
-                                          ?.copyWith(
-                                            fontWeight: FontWeight.bold,
-                                          ),
+                                      align: TextAlign.center,
                                     ),
                                   ),
                                 ),
@@ -560,18 +539,10 @@ String formatRankLabel(int value, AppLocalizations l10n) {
 }
 
 /// Returns the shared style used for score numbers in overlays and footer.
-TextStyle scoreNumberStyle(BuildContext context, {required double fontSize}) {
-  assert(
-    fontSize == ConstLayout.textS ||
-        fontSize == ConstLayout.textM ||
-        fontSize == ConstLayout.textL,
-  );
-  final colorScheme = Theme.of(context).colorScheme;
-  final scoreFontFamily = Theme.of(context).textTheme.bodyMedium?.fontFamily;
-  final baseStyle = TextStyle(
-    fontFamily: scoreFontFamily,
-    fontWeight: FontWeight.bold,
-    color: Color.alphaBlend(colorScheme.onSurface, Colors.green.shade300),
+///
+/// The shadows keep the numbers readable over the camera image.
+TextStyle scoreNumberStyle(BuildContext context, TextShape shape) {
+  return appTextStyle(context, shape).copyWith(
     shadows: const <Shadow>[
       Shadow(
         color: Colors.white54,
@@ -585,15 +556,6 @@ TextStyle scoreNumberStyle(BuildContext context, {required double fontSize}) {
       ),
     ],
   );
-
-  if (fontSize == ConstLayout.textL) {
-    return baseStyle.copyWith(fontSize: ConstLayout.textL);
-  }
-  if (fontSize == ConstLayout.textM) {
-    return baseStyle.copyWith(fontSize: ConstLayout.textM);
-  }
-
-  return baseStyle.copyWith(fontSize: ConstLayout.textS);
 }
 
 /// Shows card value correction dialog and returns the tapped value.
@@ -617,8 +579,6 @@ Future<int?> showCardCorrectionDialog({
       final content = _buildCorrectionDialogContent(
         dialogContext: dialogContext,
         l10n: l10n,
-        theme: theme,
-        colorScheme: colorScheme,
         currentValue: currentValue,
         correctionValues: correctionValues,
         selectedCardImageBytes: selectedCardImageBytes,

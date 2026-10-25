@@ -234,6 +234,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get googleSignInFailed => 'Google sign-in failed.';
 
   @override
+  String get higTitle => 'HIG Styles';
+
+  @override
   String get identityChangeableLater => 'You can change this later';
 
   @override
@@ -446,9 +449,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get playInPersonHint => 'Real cards, the app keeps score';
-
-  @override
-  String get playModeHint => 'One player starts, everyone else joins.';
 
   @override
   String get playModeTitle => 'How are you playing?';

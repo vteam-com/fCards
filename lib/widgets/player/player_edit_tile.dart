@@ -1,6 +1,7 @@
 import 'package:cards/models/app/app_theme.dart';
 import 'package:cards/models/app/constants_layout.dart';
 import 'package:cards/widgets/helpers/player_avatar.dart';
+import 'package:cards/widgets/text/app_text.dart';
 import 'package:flutter/material.dart';
 
 /// Compact player tile used while editing the Score Keeper player list.
@@ -89,15 +90,11 @@ class PlayerEditTile extends StatelessWidget {
                           if (playerEmail != null && playerEmail.isNotEmpty)
                             Tooltip(
                               message: playerEmail,
-                              child: Text(
+                              child: TextBody(
                                 playerEmail,
                                 maxLines: _emailMaxLines,
                                 overflow: TextOverflow.ellipsis,
-                                textAlign: TextAlign.center,
-                                style: TextStyle(
-                                  color: colorScheme.onSurface,
-                                  fontSize: ConstLayout.textS,
-                                ),
+                                align: TextAlign.center,
                               ),
                             ),
                         ],

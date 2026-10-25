@@ -1,5 +1,5 @@
 import 'package:cards/models/app/constants_layout.dart';
-import 'package:cards/widgets/helpers/my_text.dart';
+import 'package:cards/widgets/text/app_text.dart';
 import 'package:flutter/material.dart';
 
 /// A widget that displays a formatted date and time
@@ -34,19 +34,15 @@ class DateTimeWidget extends StatelessWidget {
 
   /// Builds a zero-padded medium numeric segment for the date/time display.
   Widget _buildMediumText(final num value) {
-    return MyText(
+    return TextTitle(
       value.toString().padLeft(ConstLayout.dateCharacterLeftSpacePadding, '0'),
-      fontSize: ConstLayout.textM,
-      bold: true,
     );
   }
 
   /// Builds a zero-padded small numeric segment for the date display.
   Widget _buildSmallText(final num value) {
-    return MyText(
+    return TextLabel(
       value.toString().padLeft(ConstLayout.dateCharacterLeftSpacePadding, '0'),
-      fontSize: ConstLayout.textS,
-      bold: true,
     );
   }
 }

@@ -1,6 +1,7 @@
 import 'package:cards/models/app/app_theme.dart';
 import 'package:cards/models/app/constants_layout.dart';
 import 'package:cards/widgets/helpers/input_keyboard.dart';
+import 'package:cards/widgets/text/app_text.dart';
 import 'package:flutter/material.dart';
 
 /// A reusable widget for creating a text input field.
@@ -98,13 +99,7 @@ class _EditBoxState extends State<EditBox> {
                 Flexible(
                   child: FittedBox(
                     fit: BoxFit.scaleDown,
-                    child: Text(
-                      widget.label!,
-                      style: TextStyle(
-                        fontSize: ConstLayout.textM,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
+                    child: TextTitle(widget.label!),
                   ),
                 ),
               Expanded(
@@ -127,10 +122,10 @@ class _EditBoxState extends State<EditBox> {
                     );
                     widget.onChanged?.call(uppercaseText);
                   },
-                  style: const TextStyle(
-                    color: Colors.yellow,
-                    fontSize: ConstLayout.textM,
-                    fontWeight: FontWeight.bold,
+                  style: appTextStyle(
+                    context,
+                    TextShape.title,
+                    color: TextColor.accent,
                   ),
                   decoration: InputDecoration(
                     prefixIcon: widget.prefixIcon,

@@ -124,6 +124,10 @@
   "golf9Cards": "9 Cards",
   "golf9CardsFull": "Golf 9 Cards",
   "googleSignInFailed": "Google sign-in failed.",
+  "higTitle": "HIG Styles",
+  "@higTitle": {
+    "description": "Debug-only screen listing the app text and button styles."
+  },
   "identityChangeableLater": "You can change this later",
   "identityFirstSubtitle": "Others see this name at the table.",
   "identityFirstTitle": "Who are you?",
@@ -266,7 +270,6 @@
   "playInPerson": "Play in Person",
   "playInPersonDescription": "Play with real cards. One person keeps score, or everyone updates the same score sheet.",
   "playInPersonHint": "Real cards, the app keeps score",
-  "playModeHint": "One player starts, everyone else joins.",
   "playModeTitle": "How are you playing?",
   "playOnline": "Play Online",
   "playOnlineDescription": "Everyone sees virtual cards on their own device. Scores are counted for you.",

@@ -14,6 +14,7 @@ import 'package:cards/utils/logger.dart';
 import 'package:cards/widgets/buttons/my_button_rectangle.dart';
 import 'package:cards/widgets/buttons/my_button_round.dart';
 import 'package:cards/widgets/helpers/screen.dart';
+import 'package:cards/widgets/text/app_text.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:image/image.dart' as img;
@@ -128,14 +129,8 @@ class _CardScanScreenState extends State<CardScanScreen> {
 
   /// Builds the review layout for a captured image with detection overlay and tap-to-correct.
   Widget _buildCapturedImageReview(Uint8List capturedImageBytes) {
-    final overlayNumberStyle = scoreNumberStyle(
-      context,
-      fontSize: ConstLayout.textS,
-    );
-    final cellNumberStyle = scoreNumberStyle(
-      context,
-      fontSize: ConstLayout.textM,
-    );
+    final overlayNumberStyle = scoreNumberStyle(context, TextShape.label);
+    final cellNumberStyle = scoreNumberStyle(context, TextShape.title);
     return LayoutBuilder(
       builder: (_, constraints) {
         final canvasSize = Size(constraints.maxWidth, constraints.maxHeight);
@@ -177,13 +172,7 @@ class _CardScanScreenState extends State<CardScanScreen> {
         Expanded(child: _buildPreviewWithOverlay()),
         _buildScoreAndScanRow(l10n),
         if (_gridInference != null)
-          Text(
-            l10n.scanTapToCorrect,
-            style: const TextStyle(
-              color: Colors.white70,
-              fontSize: ConstLayout.textS,
-            ),
-          ),
+          TextBody(l10n.scanTapToCorrect, color: TextColor.muted),
         const SizedBox(height: ConstLayout.paddingL),
       ],
     );
@@ -239,13 +228,10 @@ class _CardScanScreenState extends State<CardScanScreen> {
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(ConstLayout.paddingXXL),
-        child: Text(
+        child: TextBody(
           _errorMessage!,
-          style: const TextStyle(
-            color: Colors.redAccent,
-            fontSize: ConstLayout.textS,
-          ),
-          textAlign: TextAlign.center,
+          color: TextColor.alert,
+          align: TextAlign.center,
         ),
       ),
     );
@@ -262,23 +248,13 @@ class _CardScanScreenState extends State<CardScanScreen> {
           size: ConstLayout.iconL,
         ),
         const SizedBox(height: ConstLayout.paddingM),
-        Text(
-          hint,
-          textAlign: TextAlign.center,
-          style: const TextStyle(
-            color: Colors.white,
-            fontSize: ConstLayout.textS,
-          ),
-        ),
+        TextBody(hint, align: TextAlign.center),
         if (_errorMessage != null) ...<Widget>[
           const SizedBox(height: ConstLayout.paddingS),
-          Text(
+          TextBody(
             _errorMessage!,
-            textAlign: TextAlign.center,
-            style: const TextStyle(
-              color: Colors.redAccent,
-              fontSize: ConstLayout.textS,
-            ),
+            align: TextAlign.center,
+            color: TextColor.alert,
           ),
         ],
         const SizedBox(height: ConstLayout.paddingM),
@@ -289,14 +265,8 @@ class _CardScanScreenState extends State<CardScanScreen> {
 
   /// Builds the live camera preview with optional detection overlay.
   Widget _buildLiveCameraStack() {
-    final overlayNumberStyle = scoreNumberStyle(
-      context,
-      fontSize: ConstLayout.textS,
-    );
-    final cellNumberStyle = scoreNumberStyle(
-      context,
-      fontSize: ConstLayout.textM,
-    );
+    final overlayNumberStyle = scoreNumberStyle(context, TextShape.label);
+    final cellNumberStyle = scoreNumberStyle(context, TextShape.title);
     final preview = CameraPreview(_controller!);
     return Stack(
       fit: StackFit.expand,
@@ -384,10 +354,7 @@ class _CardScanScreenState extends State<CardScanScreen> {
                       alignment: Alignment.centerLeft,
                       child: Text(
                         '${_calculateDetectedScore()}',
-                        style: scoreNumberStyle(
-                          context,
-                          fontSize: ConstLayout.textL,
-                        ),
+                        style: scoreNumberStyle(context, TextShape.hero),
                       ),
                     )
                   : const SizedBox.shrink(),

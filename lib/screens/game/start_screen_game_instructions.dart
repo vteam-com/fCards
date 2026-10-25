@@ -2,6 +2,7 @@ import 'package:cards/gen/l10n/app_localizations.dart';
 import 'package:cards/models/app/constants_layout.dart';
 import 'package:cards/models/game/game_styles.dart';
 import 'package:cards/screens/game/game_style.dart';
+import 'package:cards/widgets/text/app_text.dart';
 import 'package:flutter/material.dart';
 
 /// Expandable game rules section.
@@ -26,18 +27,11 @@ class StartScreenGameInstructions extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context);
-    final ColorScheme colorScheme = Theme.of(context).colorScheme;
 
     return ExpansionTile(
       initiallyExpanded: isExpanded,
       onExpansionChanged: onExpansionChanged,
-      title: Text(
-        l10n.gameRules,
-        style: TextStyle(
-          fontSize: ConstLayout.textM,
-          color: colorScheme.primaryContainer,
-        ),
-      ),
+      title: TextSubtitle(l10n.gameRules),
       children: <Widget>[
         SizedBox(
           height: ConstLayout.gameStyleWidgetHeight,

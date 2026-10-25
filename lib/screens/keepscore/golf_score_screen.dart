@@ -21,6 +21,7 @@ import 'package:cards/screens/keepscore/close_game_sheet.dart';
 import 'package:cards/widgets/buttons/my_button_rectangle.dart';
 import 'package:cards/widgets/buttons/my_button_round.dart';
 import 'package:cards/widgets/helpers/app_bottom_sheet.dart';
+import 'package:cards/widgets/text/app_text.dart';
 import 'package:cards/widgets/helpers/initials_dialog.dart';
 import 'package:cards/widgets/helpers/input_keyboard.dart';
 import 'package:cards/widgets/helpers/responsive_layout.dart';
@@ -147,20 +148,20 @@ class _GolfScoreScreenState extends State<GolfScoreScreen> {
     final bool? confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: Text(localizations.deleteLastRow),
-        content: Text(localizations.confirmDeleteRound(i + 1)),
+        title: TextTitle(localizations.deleteLastRow),
+        content: TextBody(localizations.confirmDeleteRound(i + 1)),
         actions: [
           MyButtonRectangle.secondary(
             width: ConstLayout.dialogButtonWidth,
             height: ConstLayout.dialogButtonHeight,
             onTap: () => Navigator.of(ctx).pop(false),
-            child: Text(localizations.cancel),
+            child: TextLabel(localizations.cancel),
           ),
           MyButtonRectangle.danger(
             width: ConstLayout.dialogButtonWidth,
             height: ConstLayout.dialogButtonHeight,
             onTap: () => Navigator.of(ctx).pop(true),
-            child: Text(localizations.confirm),
+            child: TextLabel(localizations.confirm),
           ),
         ],
       ),
@@ -192,15 +193,8 @@ class _GolfScoreScreenState extends State<GolfScoreScreen> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           spacing: ConstLayout.sizeM,
           children: [
-            Text(
-              localizations.newGame,
-              style: TextStyle(
-                fontSize: ConstLayout.textL,
-                fontWeight: FontWeight.bold,
-              ),
-              textAlign: TextAlign.center,
-            ),
-            Text(localizations.confirmNewGame, textAlign: TextAlign.center),
+            TextHero(localizations.newGame, align: TextAlign.center),
+            TextBody(localizations.confirmNewGame, align: TextAlign.center),
             if (model.playerNames.isNotEmpty)
               MyButtonRectangle.menu(
                 label: localizations.saveResultAndNewGame,
@@ -274,8 +268,8 @@ class _GolfScoreScreenState extends State<GolfScoreScreen> {
     final bool? confirmed = await showDialog<bool>(
       context: context,
       builder: (BuildContext dialogContext) => AlertDialog(
-        title: Text(localizations.removePlayer),
-        content: Text(
+        title: TextTitle(localizations.removePlayer),
+        content: TextBody(
           localizations.removePlayerConfirmation(
             model.playerNames[playerIndex],
           ),
@@ -285,13 +279,13 @@ class _GolfScoreScreenState extends State<GolfScoreScreen> {
             width: ConstLayout.dialogButtonWidth,
             height: ConstLayout.dialogButtonHeight,
             onTap: () => Navigator.of(dialogContext).pop(false),
-            child: Text(localizations.cancel),
+            child: TextLabel(localizations.cancel),
           ),
           MyButtonRectangle.danger(
             width: ConstLayout.dialogButtonWidth,
             height: ConstLayout.dialogButtonHeight,
             onTap: () => Navigator.of(dialogContext).pop(true),
-            child: Text(localizations.remove),
+            child: TextLabel(localizations.remove),
           ),
         ],
       ),
@@ -421,10 +415,7 @@ class _GolfScoreScreenState extends State<GolfScoreScreen> {
               child: Icon(Icons.add),
             ),
 
-            Text(
-              localizations.rounds(scoreModel.scores.length),
-              style: TextStyle(fontSize: ConstLayout.textS),
-            ),
+            TextBody(localizations.rounds(scoreModel.scores.length)),
 
             MyButtonRound(
               onTap: () {
@@ -485,7 +476,10 @@ class _GolfScoreScreenState extends State<GolfScoreScreen> {
       child: Center(
         child: isWaiting
             ? CircularProgressIndicator()
-            : Text(l10n.errorLoadingScores(snapshot.error.toString())),
+            : TextBody(
+                l10n.errorLoadingScores(snapshot.error.toString()),
+                color: TextColor.alert,
+              ),
       ),
     );
   }
@@ -805,7 +799,6 @@ class _GolfScoreScreenState extends State<GolfScoreScreen> {
     final BuildContext _,
     final dynamic scoreModel,
     final dynamic ranks,
-    final ColorScheme colorScheme,
   ) {
     List<Widget> widgets = [
       for (int i = 0; i < scoreModel.scores.length; i++)
@@ -870,18 +863,13 @@ class _GolfScoreScreenState extends State<GolfScoreScreen> {
                         ),
                       ),
                       child: Center(
-                        child: Text(
+                        child: TextTitle(
                           scoreModel.scores[i][j] == 0
                               ? '0'
                               : scoreModel.scores[i][j].toString(),
-                          style: TextStyle(
-                            fontWeight: FontWeight.bold,
-                            fontSize: ConstLayout.textM,
-                            color: _getScoreColor(
-                              colorScheme,
-                              ranks[j],
-                              scoreModel.playerNames.length,
-                            ),
+                          color: _getScoreColor(
+                            ranks[j],
+                            scoreModel.playerNames.length,
                           ),
                         ),
                       ),
@@ -1017,7 +1005,7 @@ class _GolfScoreScreenState extends State<GolfScoreScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          _buildTableHeader(storedModel, l10n, colorScheme),
+          _buildTableHeader(storedModel, l10n),
           if (_editingPlayers)
             _buildPlayersHeader(scoreModel, ranks)
           else
@@ -1030,7 +1018,7 @@ class _GolfScoreScreenState extends State<GolfScoreScreen> {
                     child: FittedBox(
                       child: Column(
                         children: [
-                          _buildRounds(context, scoreModel, ranks, colorScheme),
+                          _buildRounds(context, scoreModel, ranks),
                           if (inlineKeypad && _selectedCell != null)
                             _buildKeyboardAndCameraSection(scoreModel),
                           _buildAddOrRemoveRow(
@@ -1054,13 +1042,13 @@ class _GolfScoreScreenState extends State<GolfScoreScreen> {
                     width: ConstLayout.dialogButtonWidth,
                     height: ConstLayout.dialogButtonHeight,
                     onTap: _cancelPlayerEditing,
-                    child: Text(l10n.cancel),
+                    child: TextLabel(l10n.cancel),
                   ),
                   MyButtonRectangle.primary(
                     width: ConstLayout.dialogButtonWidth,
                     height: ConstLayout.dialogButtonHeight,
                     onTap: () => _applyPlayerEditing(storedModel),
-                    child: Text(l10n.apply),
+                    child: TextLabel(l10n.apply),
                   ),
                 ],
               ),
@@ -1172,11 +1160,7 @@ class _GolfScoreScreenState extends State<GolfScoreScreen> {
 
   /// Table name with a rename button; on a shared sheet, tapping the name
   /// shows the QR invitation again.
-  Widget _buildTableHeader(
-    GolfScoreModel model,
-    AppLocalizations l10n,
-    ColorScheme colorScheme,
-  ) {
+  Widget _buildTableHeader(GolfScoreModel model, AppLocalizations l10n) {
     final ScoreSession? session = _activeScoreSession;
     final String name = _groupTable?.name ?? model.tableName;
     return Padding(
@@ -1192,15 +1176,11 @@ class _GolfScoreScreenState extends State<GolfScoreScreen> {
                   : () => _showScoreSessionQrCode(session),
               child: Padding(
                 padding: const EdgeInsets.all(ConstLayout.paddingS),
-                child: Text(
+                child: TextLabel(
                   name.isEmpty ? l10n.newTable : l10n.tableLabel(name),
                   key: const Key('scoreKeeper.tableName'),
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: ConstLayout.textS,
-                    fontWeight: FontWeight.bold,
-                    color: colorScheme.tertiary,
-                  ),
+                  color: TextColor.accent,
                 ),
               ),
             ),
@@ -1350,13 +1330,9 @@ class _GolfScoreScreenState extends State<GolfScoreScreen> {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text(
+                  TextTitle(
                     localizations.tableLabel(session.tableName),
-                    style: TextStyle(
-                      fontSize: ConstLayout.textM,
-                      fontWeight: FontWeight.bold,
-                    ),
-                    textAlign: TextAlign.center,
+                    align: TextAlign.center,
                   ),
                   const SizedBox(height: ConstLayout.sizeM),
                   QrImageView(
@@ -1365,13 +1341,13 @@ class _GolfScoreScreenState extends State<GolfScoreScreen> {
                     backgroundColor: Colors.white,
                   ),
                   const SizedBox(height: ConstLayout.sizeM),
-                  Text(localizations.scanQrToJoin, textAlign: TextAlign.center),
+                  TextBody(localizations.scanQrToJoin, align: TextAlign.center),
                   const SizedBox(height: ConstLayout.sizeM),
                   MyButtonRectangle.secondary(
                     width: ConstLayout.dialogButtonWidth,
                     height: ConstLayout.dialogButtonHeight,
                     onTap: () => Navigator.of(dialogContext).pop(),
-                    child: Text(localizations.done),
+                    child: TextLabel(localizations.done),
                   ),
                 ],
               ),
@@ -1493,13 +1469,13 @@ class _GolfScoreScreenState extends State<GolfScoreScreen> {
   }
 
   /// Returns a score color based on leaderboard rank and player count.
-  Color _getScoreColor(ColorScheme colorScheme, int rank, int numberOfPlayers) {
+  TextColor _getScoreColor(int rank, int numberOfPlayers) {
     if (rank == 1) {
-      return colorScheme.primary;
+      return TextColor.accent;
     } else if (rank == numberOfPlayers) {
-      return colorScheme.error;
+      return TextColor.alert;
     } else {
-      return colorScheme.secondary;
+      return TextColor.normal;
     }
   }
 

@@ -5,8 +5,8 @@ import 'package:cards/models/game/game_model.dart';
 import 'package:cards/models/game/game_result.dart';
 import 'package:cards/models/game/leaderboard_service.dart';
 import 'package:cards/widgets/buttons/my_button_rectangle.dart';
+import 'package:cards/widgets/text/app_text.dart';
 import 'package:cards/widgets/helpers/dialog.dart';
-import 'package:cards/widgets/helpers/my_text.dart';
 import 'package:flutter/material.dart';
 
 /// Layout values for the game over dialog.
@@ -55,26 +55,20 @@ void showGameOverDialog(
 
   Widget columnHeaders(AppLocalizations localizations) {
     return resultsRow(
-      Text(localizations.players),
-      Text(localizations.gamesWon, textAlign: TextAlign.center),
-      Text(localizations.thisGame, textAlign: TextAlign.end),
+      TextLabel(localizations.players),
+      TextLabel(localizations.gamesWon, align: TextAlign.center),
+      TextLabel(localizations.thisGame, align: TextAlign.end),
     );
   }
 
   Widget playerStats(player) {
     return resultsRow(
-      Text(player.name, style: const TextStyle(fontSize: ConstLayout.textM)),
-      Text(
+      TextSubtitle(player.name),
+      TextBody(
         gameModel.getWinsForPlayerName(player.name).length.toString(),
-        textAlign: TextAlign.center,
-        style: const TextStyle(fontSize: ConstLayout.textS),
+        align: TextAlign.center,
       ),
-      MyText(
-        player.sumOfRevealedCards.toString(),
-        fontSize: ConstLayout.textM,
-        align: TextAlign.end,
-        bold: true,
-      ),
+      TextTitle(player.sumOfRevealedCards.toString(), align: TextAlign.end),
     );
   }
 
@@ -99,7 +93,7 @@ void showGameOverDialog(
             Navigator.of(context).pop();
             gameModel.initializeGame();
           },
-          child: Text(localizations.playAgain),
+          child: TextLabel(localizations.playAgain),
         ),
         MyButtonRectangle.secondary(
           width: ConstLayout.dialogButtonWideWidth,
@@ -107,7 +101,7 @@ void showGameOverDialog(
           onTap: () {
             Navigator.of(context).pop();
           },
-          child: Text(localizations.exit),
+          child: TextLabel(localizations.exit),
         ),
       ],
     );

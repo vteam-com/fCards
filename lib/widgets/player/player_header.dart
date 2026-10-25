@@ -4,6 +4,7 @@ import 'package:cards/widgets/buttons/my_button_rectangle.dart';
 import 'package:cards/widgets/helpers/app_bottom_sheet.dart';
 import 'package:cards/widgets/helpers/input_keyboard.dart';
 import 'package:cards/widgets/helpers/player_avatar.dart';
+import 'package:cards/widgets/text/app_text.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -24,12 +25,6 @@ class PlayerHeaderConstants {
 
   /// Opacity for last place player
   static const double lastPlaceOpacity = 0.5;
-
-  /// Shadow blur radius for score text
-  static const double scoreShadowBlurRadius = 2.0;
-
-  /// Shadow offset for score text
-  static const double scoreShadowOffset = 1.0;
 
   /// Selection color alpha value
   static const int selectionColorAlpha = 150;
@@ -170,11 +165,10 @@ class _PlayerHeaderState extends State<PlayerHeader> {
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onLongPress: widget.onLongPress,
-      child: _buildHeaderContent(context, colorScheme),
+      child: _buildHeaderContent(context),
     );
   }
 
@@ -198,10 +192,7 @@ class _PlayerHeaderState extends State<PlayerHeader> {
       },
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: ConstLayout.sizeM),
-        child: Text(
-          localizations.addAnotherPlayer,
-          style: const TextStyle(fontWeight: FontWeight.bold),
-        ),
+        child: TextLabel(localizations.addAnotherPlayer),
       ),
     );
 
@@ -214,10 +205,7 @@ class _PlayerHeaderState extends State<PlayerHeader> {
       },
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: ConstLayout.sizeM),
-        child: Text(
-          localizations.removeThisPlayer,
-          style: const TextStyle(fontWeight: FontWeight.bold),
-        ),
+        child: TextLabel(localizations.removeThisPlayer),
       ),
     );
 
@@ -242,7 +230,7 @@ class _PlayerHeaderState extends State<PlayerHeader> {
   }
 
   /// Builds the rank, name, score, and remove-action stack.
-  Widget _buildHeaderContent(BuildContext context, ColorScheme colorScheme) {
+  Widget _buildHeaderContent(BuildContext context) {
     return Stack(
       clipBehavior: Clip.none,
       children: [
@@ -282,15 +270,11 @@ class _PlayerHeaderState extends State<PlayerHeader> {
                   width: double.infinity,
                   child: FittedBox(
                     fit: BoxFit.scaleDown,
-                    child: Text(
+                    child: TextTitle(
                       widget.playerName,
-                      textAlign: TextAlign.center,
+                      align: TextAlign.center,
                       maxLines: 1,
                       softWrap: false,
-                      style: TextStyle(
-                        fontWeight: FontWeight.bold,
-                        fontSize: ConstLayout.textM,
-                      ),
                     ),
                   ),
                 ),
@@ -301,38 +285,9 @@ class _PlayerHeaderState extends State<PlayerHeader> {
                 SizedBox(
                   height: PlayerHeaderConstants.scoreHeight,
                   child: FittedBox(
-                    child: Text(
+                    child: TextTitle(
                       widget.totalScore.toString(),
-                      style: TextStyle(
-                        fontWeight: FontWeight.bold,
-                        fontSize: ConstLayout.textM,
-                        // Make the score color brighter by blending with white
-                        color: Color.alphaBlend(
-                          colorScheme.onSurface,
-                          _getScoreColor(widget.rank, widget.numberOfPlayers),
-                        ),
-                        shadows: <Shadow>[
-                          const Shadow(
-                            color: Colors.white54,
-                            offset: Offset(
-                              -PlayerHeaderConstants.scoreShadowOffset,
-                              -PlayerHeaderConstants.scoreShadowOffset,
-                            ),
-                            blurRadius:
-                                PlayerHeaderConstants.scoreShadowBlurRadius,
-                          ),
-                          const Shadow(
-                            color: Colors.black54,
-                            offset: Offset(
-                              PlayerHeaderConstants.scoreShadowOffset,
-                              PlayerHeaderConstants.scoreShadowOffset,
-                            ),
-                            blurRadius:
-                                PlayerHeaderConstants.scoreShadowBlurRadius,
-                          ),
-                        ],
-                      ),
-                      textAlign: TextAlign.center,
+                      align: TextAlign.center,
                     ),
                   ),
                 ),
@@ -388,16 +343,7 @@ class _PlayerHeaderState extends State<PlayerHeader> {
           padding: const EdgeInsets.all(ConstLayout.paddingS),
           child: FittedBox(
             fit: BoxFit.scaleDown,
-            child: Text(
-              value,
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: ConstLayout.textL,
-                height: ConstLayout.strokeXS,
-                fontWeight: FontWeight.bold,
-                color: colorScheme.onSurface,
-              ),
-            ),
+            child: TextHero(value, align: TextAlign.center),
           ),
         ),
       ),
@@ -430,7 +376,7 @@ class _PlayerHeaderState extends State<PlayerHeader> {
         if (showLabel) ...[
           Padding(
             padding: const EdgeInsets.all(ConstLayout.paddingS),
-            child: Text(localizations.playerName),
+            child: TextBody(localizations.playerName),
           ),
           const SizedBox(height: ConstLayout.sizeS),
         ],
@@ -569,28 +515,16 @@ class _PlayerHeaderState extends State<PlayerHeader> {
   Widget _buildWiningPosition(int rank, int numberOfPlayers) {
     final AppLocalizations localizations = AppLocalizations.of(context);
     if (rank == 1) {
-      return Text('👑', style: TextStyle(fontWeight: FontWeight.w900));
+      return const TextLabel('👑');
     } else if (rank == numberOfPlayers) {
       return Opacity(
         opacity: PlayerHeaderConstants.lastPlaceOpacity,
-        child: Text(
-          localizations.last,
-          style: TextStyle(
-            fontWeight: FontWeight.w900,
-            fontSize: ConstLayout.textS,
-          ),
-        ),
+        child: TextLabel(localizations.last),
       );
     } else {
       return Opacity(
         opacity: PlayerHeaderConstants.nonFirstPlaceOpacity,
-        child: Text(
-          '#$rank',
-          style: TextStyle(
-            fontWeight: FontWeight.w900,
-            fontSize: ConstLayout.textS,
-          ),
-        ),
+        child: TextLabel('#$rank'),
       );
     }
   }
@@ -766,12 +700,8 @@ class _PlayerHeaderState extends State<PlayerHeader> {
                       child: FittedBox(
                         alignment: Alignment.centerLeft,
                         fit: BoxFit.scaleDown,
-                        child: Text(
+                        child: TextHero(
                           widget.participantTitle ?? localizations.player,
-                          style: TextStyle(
-                            fontSize: ConstLayout.textL,
-                            fontWeight: FontWeight.bold,
-                          ),
                         ),
                       ),
                     ),
@@ -845,13 +775,7 @@ class _PlayerHeaderState extends State<PlayerHeader> {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(
-                  localizations.info,
-                  style: TextStyle(
-                    fontSize: ConstLayout.textL,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
+                TextHero(localizations.info),
                 IconButton(
                   tooltip: localizations.done,
                   icon: const Icon(Icons.close),
@@ -867,12 +791,12 @@ class _PlayerHeaderState extends State<PlayerHeader> {
                 initials: widget.playerName,
               ),
             ),
-            Text(localizations.email),
+            TextBody(localizations.email, color: TextColor.muted),
             SelectableText(email),
-            Text(localizations.firebaseId),
+            TextBody(localizations.firebaseId, color: TextColor.muted),
             SelectableText(firebaseId),
-            Text(localizations.typeOfOAuthUsed),
-            Text(oAuthType),
+            TextBody(localizations.typeOfOAuthUsed, color: TextColor.muted),
+            TextBody(oAuthType),
           ],
         ),
       ),
@@ -896,8 +820,8 @@ class _PlayerHeaderState extends State<PlayerHeader> {
               width: PlayerHeaderConstants.dialogBorderWidth,
             ),
           ),
-          title: Text(localizations.removePlayer),
-          content: Text(
+          title: TextTitle(localizations.removePlayer),
+          content: TextBody(
             localizations.removePlayerConfirmation(widget.playerName),
           ),
           actions: [
@@ -905,7 +829,7 @@ class _PlayerHeaderState extends State<PlayerHeader> {
               width: ConstLayout.dialogButtonWidth,
               height: ConstLayout.dialogButtonHeight,
               onTap: () => Navigator.of(context).pop(),
-              child: Text(localizations.cancel),
+              child: TextLabel(localizations.cancel),
             ),
             MyButtonRectangle.danger(
               width: ConstLayout.dialogButtonWidth,
@@ -914,7 +838,7 @@ class _PlayerHeaderState extends State<PlayerHeader> {
                 Navigator.of(context).pop();
                 widget.onPlayerRemoved();
               },
-              child: Text(localizations.remove),
+              child: TextLabel(localizations.remove),
             ),
           ],
         );

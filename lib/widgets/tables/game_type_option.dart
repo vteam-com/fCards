@@ -3,6 +3,7 @@ import 'package:cards/models/app/constants_layout.dart';
 import 'package:cards/models/card/card_model.dart';
 import 'package:cards/models/game/game_styles.dart';
 import 'package:cards/widgets/buttons/my_button_rectangle.dart';
+import 'package:cards/widgets/text/app_text.dart';
 import 'package:flutter/material.dart';
 
 const double _miniCardWidth = ConstLayout.sizeM;
@@ -52,26 +53,17 @@ class GameTypeOption extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
+                  TextTitle(
                     gameType == GameStyles.skyjo
                         ? localizations.skyjo
                         : localizations.golf9CardsFull,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontSize: ConstLayout.textM,
-                      fontWeight: FontWeight.bold,
-                      color: colorScheme.onPrimaryContainer,
-                    ),
                   ),
-                  Text(
+                  TextBody(
                     localizations.columnsByRows(_columns, _rows),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontSize: ConstLayout.textS,
-                      color: colorScheme.onSurface,
-                    ),
                   ),
                 ],
               ),

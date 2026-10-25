@@ -12,6 +12,7 @@ import 'package:cards/models/game/score_session_state.dart';
 import 'package:cards/models/game/table_service.dart';
 import 'package:cards/widgets/helpers/edit_box.dart';
 import 'package:cards/widgets/tables/player_pill.dart';
+import 'package:cards/widgets/text/app_text.dart';
 import 'package:flutter/material.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
@@ -70,28 +71,15 @@ class _WhoIsPlayingStepState extends State<WhoIsPlayingStep> {
   @override
   Widget build(BuildContext context) {
     final AppLocalizations localizations = AppLocalizations.of(context);
-    final ColorScheme colorScheme = Theme.of(context).colorScheme;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: ConstLayout.sizeM,
       children: [
-        Text(
-          localizations.whoIsPlayingTitle,
-          textAlign: TextAlign.center,
-          style: TextStyle(
-            fontSize: ConstLayout.textL,
-            fontWeight: FontWeight.bold,
-            color: colorScheme.onSurface,
-          ),
-        ),
-        _buildInvite(localizations, colorScheme),
-        Text(
+        TextHero(localizations.whoIsPlayingTitle, align: TextAlign.center),
+        _buildInvite(localizations),
+        TextLabel(
           localizations.playerCount(_players.length),
-          style: TextStyle(
-            fontSize: ConstLayout.textS,
-            fontWeight: FontWeight.bold,
-            color: colorScheme.tertiary,
-          ),
+          color: TextColor.accent,
         ),
         Wrap(
           spacing: ConstLayout.sizeS,
@@ -147,20 +135,13 @@ class _WhoIsPlayingStepState extends State<WhoIsPlayingStep> {
 
   /// QR code beside its caption; a spinner while the shared sheet opens, and
   /// just the typing hint when it could not be opened.
-  Widget _buildInvite(AppLocalizations localizations, ColorScheme colorScheme) {
+  Widget _buildInvite(AppLocalizations localizations) {
     final ScoreSession? session = _session;
     if (_opening) {
       return const Center(child: CircularProgressIndicator());
     }
     if (session == null) {
-      return Text(
-        localizations.whoIsPlayingHint,
-        textAlign: TextAlign.center,
-        style: TextStyle(
-          fontSize: ConstLayout.textS,
-          color: colorScheme.onSurface,
-        ),
-      );
+      return TextBody(localizations.whoIsPlayingHint, align: TextAlign.center);
     }
     return Row(
       spacing: ConstLayout.sizeM,
@@ -179,28 +160,14 @@ class _WhoIsPlayingStepState extends State<WhoIsPlayingStep> {
             crossAxisAlignment: CrossAxisAlignment.start,
             spacing: ConstLayout.sizeXS,
             children: [
-              Text(
-                localizations.scanQrToJoin,
-                style: TextStyle(
-                  fontSize: ConstLayout.textM,
-                  fontWeight: FontWeight.bold,
-                  color: colorScheme.onSurface,
-                ),
-              ),
-              Text(
+              TextTitle(localizations.scanQrToJoin),
+              TextLabel(
                 localizations.tableLabel(session.tableName),
-                style: TextStyle(
-                  fontSize: ConstLayout.textS,
-                  fontWeight: FontWeight.bold,
-                  color: colorScheme.tertiary,
-                ),
+                color: TextColor.accent,
               ),
-              Text(
+              TextBody(
                 localizations.whoIsPlayingQrHint,
-                style: TextStyle(
-                  fontSize: ConstLayout.textS,
-                  color: colorScheme.onSurface.withAlpha(ConstLayout.alphaL),
-                ),
+                color: TextColor.muted,
               ),
             ],
           ),

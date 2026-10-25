@@ -16,6 +16,7 @@ import 'package:cards/widgets/helpers/player_avatar.dart';
 import 'package:cards/widgets/helpers/screen.dart';
 import 'package:cards/widgets/tables/rename_table_dialog.dart';
 import 'package:cards/widgets/tables/table_summary.dart';
+import 'package:cards/widgets/text/app_text.dart';
 import 'package:flutter/material.dart';
 
 /// Layout values for the leaderboard screen (Fibonacci).
@@ -142,13 +143,7 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
 
   /// Builds a centered empty-state message.
   Widget _buildMessage(String message) {
-    return Center(
-      child: Text(
-        message,
-        textAlign: TextAlign.center,
-        style: const TextStyle(fontSize: ConstLayout.textM),
-      ),
-    );
+    return Center(child: TextSubtitle(message, align: TextAlign.center));
   }
 
   /// Builds one glass row: medal or rank, avatar, name, stats, and wins.
@@ -189,13 +184,9 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
               children: [
                 SizedBox(
                   width: LeaderboardScreenConstants.rankWidth,
-                  child: Text(
+                  child: TextTitle(
                     index < medals.length ? medals[index] : '${index + 1}',
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(
-                      fontSize: ConstLayout.textM,
-                      fontWeight: FontWeight.bold,
-                    ),
+                    align: TextAlign.center,
                   ),
                 ),
                 PlayerAvatar(
@@ -210,23 +201,14 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     spacing: ConstLayout.sizeXS,
                     children: [
-                      Text(
+                      TextTitle(
                         entry.name,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          fontSize: ConstLayout.textM,
-                          fontWeight: FontWeight.bold,
-                        ),
                       ),
-                      Text(
+                      TextBody(
                         _statsLine(entry, localizations),
-                        style: TextStyle(
-                          fontSize: ConstLayout.textS,
-                          color: colorScheme.onSurface.withAlpha(
-                            ConstLayout.alphaL,
-                          ),
-                        ),
+                        color: TextColor.muted,
                       ),
                     ],
                   ),
@@ -235,18 +217,10 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
                   width: LeaderboardScreenConstants.winsWidth,
                   child: Column(
                     children: [
-                      Text(
-                        '${entry.wins}',
-                        style: TextStyle(
-                          fontSize: ConstLayout.textL,
-                          fontWeight: FontWeight.bold,
-                          color: colorScheme.primary,
-                        ),
-                      ),
-                      Text(
+                      TextHero('${entry.wins}', color: TextColor.accent),
+                      TextBody(
                         localizations.leaderboardWins,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(fontSize: ConstLayout.textS),
                       ),
                     ],
                   ),
@@ -348,16 +322,7 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
       spacing: ConstLayout.sizeS,
       children: [
         if (icon != null) Icon(icon, size: ConstLayout.iconXS),
-        Flexible(
-          child: Text(
-            label,
-            overflow: TextOverflow.ellipsis,
-            style: TextStyle(
-              fontSize: ConstLayout.textS,
-              fontWeight: selected ? FontWeight.bold : FontWeight.normal,
-            ),
-          ),
-        ),
+        Flexible(child: TextLabel(label, overflow: TextOverflow.ellipsis)),
       ],
     );
     return selected
@@ -388,13 +353,9 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           spacing: ConstLayout.sizeM,
           children: [
-            Text(
+            TextHero(
               localizations.leaderboardChooseTable,
-              textAlign: TextAlign.center,
-              style: const TextStyle(
-                fontSize: ConstLayout.textL,
-                fontWeight: FontWeight.bold,
-              ),
+              align: TextAlign.center,
             ),
             ..._tables.map(
               (GameTable table) => MyButtonRectangle.menu(
