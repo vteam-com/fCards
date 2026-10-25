@@ -56,26 +56,17 @@ class ConstLayout {
   /// The width for the game over dialog (610.0)
   static const double gameOverDialogWidth = 610.0;
 
-  /// Height of player zone widget in desktop layout (610.0)
-  static const double desktopPlayerZoneHeight = 610.0;
-
-  /// Height of player zone widget in phone layout (610.0)
-  static const double phonePlayerZoneHeight = 610.0;
+  /// Height of a player zone at full scale (610.0)
+  static const double playerZoneHeight = 610.0;
 
   /// Height of CTA (call to action) section in player zone (144.0)
   static const double playerZoneCTAHeight = 144.0;
 
-  /// Height of card grid section in desktop player zone (377.0)
-  static const double desktopCardGridHeight = 377.0;
+  /// Height of the card grid section in a player zone (377.0)
+  static const double playerCardGridHeight = 377.0;
 
-  /// Height of card grid section in phone player zone (377.0)
-  static const double phoneCardGridHeight = 377.0;
-
-  /// Scroll offset adjustment for phone layout (55.0)
-  static const double phoneScrollOffset = 55.0;
-
-  /// Scroll offset adjustment for desktop/tablet layout (89.0)
-  static const double desktopScrollOffset = 89.0;
+  /// Width of the score keypad pane shown beside the score sheet (233.0)
+  static const double keypadPaneWidth = 233.0;
 
   /// Animation duration for scroll to active player
   static const int scrollAnimationDuration = 500;
@@ -116,6 +107,9 @@ class ConstLayout {
   /// Dialog button width (89)
   static const double dialogButtonWidth = 89.0;
 
+  /// Dialog button width for longer labels such as "Play Again" (144)
+  static const double dialogButtonWideWidth = 144.0;
+
   /// Dialog button height (55)
   static const double dialogButtonHeight = 55.0;
 
@@ -127,9 +121,6 @@ class ConstLayout {
 
   /// Breakpoint Tablet (987).
   static const double breakpointTablet = 987.0;
-
-  /// Breakpoint Desktop (1597).
-  static const double breakpointDesktop = 1597.0;
 
   /// Scroll alignment center (0.5).
   static const double scrollAlignmentCenter = 0.5;

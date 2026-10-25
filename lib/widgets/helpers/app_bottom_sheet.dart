@@ -19,8 +19,11 @@ Future<T?> showAppBottomSheet<T>({
     isDismissible: true,
     isScrollControlled: isScrollControlled,
     useSafeArea: false,
+    // The sheet sits flush on the bottom edge; only its content stays above
+    // the home indicator.
     builder: (BuildContext sheetContext) => SafeArea(
       top: false,
+      bottom: false,
       child: Padding(
         padding: EdgeInsets.only(
           left: ConstLayout.paddingL,
@@ -57,6 +60,7 @@ Future<T?> showAppBottomSheet<T>({
                   children: [
                     _buildGrabber(colorScheme),
                     Flexible(child: builder(sheetContext)),
+                    SizedBox(height: MediaQuery.paddingOf(sheetContext).bottom),
                   ],
                 ),
               ),

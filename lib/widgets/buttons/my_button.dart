@@ -117,7 +117,13 @@ class MyButton extends StatelessWidget {
                     highlightColor: Colors.white.withAlpha(ConstLayout.alphaL),
                     borderRadius: radius,
                     customBorder: isRound ? const CircleBorder() : null,
-                    child: Center(child: child),
+                    // Labels that wrap stay centered line by line.
+                    child: Center(
+                      child: DefaultTextStyle.merge(
+                        textAlign: TextAlign.center,
+                        child: child,
+                      ),
+                    ),
                   ),
                 ),
               ),

@@ -40,25 +40,36 @@ class PlayerHeaderWidget extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       crossAxisAlignment: CrossAxisAlignment.center,
       children: <Widget>[
-        FittedBox(
-          fit: BoxFit.scaleDown,
-          child: Tooltip(
-            message: listOfWinsForThisPlayer.length.toString(),
-            child: TextButton(
-              onPressed: () {
-                showHistory(context, listOfWinsForThisPlayer);
-              },
-              child: MyText(
-                player.name,
-                fontSize: ConstLayout.textM,
-                color: Colors.white,
-                bold: true,
+        // Name and status shrink to fit so a long name never overflows.
+        Flexible(
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Tooltip(
+              message: listOfWinsForThisPlayer.length.toString(),
+              child: TextButton(
+                onPressed: () {
+                  showHistory(context, listOfWinsForThisPlayer);
+                },
+                child: MyText(
+                  player.name,
+                  fontSize: ConstLayout.textM,
+                  color: Colors.white,
+                  bold: true,
+                ),
               ),
             ),
           ),
         ),
 
-        StatusPicker(status: player.status, onStatusChanged: onStatusChanged),
+        Flexible(
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: StatusPicker(
+              status: player.status,
+              onStatusChanged: onStatusChanged,
+            ),
+          ),
+        ),
 
         MyText(
           sumOfRevealedCards.toString(),

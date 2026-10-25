@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:cards/gen/l10n/app_localizations.dart';
 import 'package:cards/models/game/backend_model.dart';
 import 'package:cards/models/game/game_styles.dart';
@@ -18,6 +20,44 @@ Future<void> _settle(WidgetTester tester) async {
     await tester.pump(const Duration(milliseconds: 100));
   }
 }
+
+/// Sizes the test window in logical pixels, with optional display features.
+void _setScreen(
+  WidgetTester tester,
+  Size size, {
+  List<DisplayFeature> features = const <DisplayFeature>[],
+}) {
+  tester.view.physicalSize = size;
+  tester.view.devicePixelRatio = 1.0;
+  tester.view.displayFeatures = features;
+  addTearDown(tester.view.reset);
+}
+
+/// Opens a two-player score sheet and adds a round, which shows the keypad.
+Future<void> _openKeypad(WidgetTester tester) async {
+  await tester.pumpWidget(
+    MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      home: const GolfScoreScreen(
+        setup: ScoreSheetSetup(
+          gameType: GameStyles.frenchCards9,
+          tableName: 'LUCKY FOX',
+          players: <String>['BOB', 'SUE'],
+        ),
+      ),
+    ),
+  );
+  await _settle(tester);
+  await tester.tap(find.byIcon(Icons.add));
+  await _settle(tester);
+}
+
+/// Finds the keypad when it scrolls with the rounds instead of in a pane.
+Finder _inlineKeypad() => find.descendant(
+  of: find.byType(SingleChildScrollView),
+  matching: find.byType(InputKeyboard),
+);
 
 void main() {
   setUp(() {
@@ -58,5 +98,55 @@ void main() {
       <int>[0, 0],
       <int>[7, 0],
     ]);
+  });
+
+  testWidgets('shows the keypad under the rounds on a phone held upright', (
+    WidgetTester tester,
+  ) async {
+    _setScreen(tester, const Size(390, 844));
+    await _openKeypad(tester);
+
+    expect(_inlineKeypad(), findsOneWidget);
+  });
+
+  testWidgets('shows the keypad in a pane beside the sheet in landscape', (
+    WidgetTester tester,
+  ) async {
+    _setScreen(tester, const Size(844, 390));
+    await _openKeypad(tester);
+
+    expect(find.byType(InputKeyboard), findsOneWidget);
+    expect(_inlineKeypad(), findsNothing);
+    expect(
+      tester.getRect(find.byType(InputKeyboard)).left,
+      greaterThan(tester.getRect(find.byType(SingleChildScrollView)).right),
+    );
+  });
+
+  testWidgets('shows the keypad across a book fold from the sheet', (
+    WidgetTester tester,
+  ) async {
+    _setScreen(
+      tester,
+      const Size(820, 1000),
+      features: const <DisplayFeature>[
+        DisplayFeature(
+          bounds: Rect.fromLTWH(405, 0, 10, 1000),
+          type: DisplayFeatureType.hinge,
+          state: DisplayFeatureState.postureHalfOpened,
+        ),
+      ],
+    );
+    await _openKeypad(tester);
+
+    expect(_inlineKeypad(), findsNothing);
+    expect(
+      tester.getRect(find.byType(SingleChildScrollView)).right,
+      lessThanOrEqualTo(405),
+    );
+    expect(
+      tester.getRect(find.byType(InputKeyboard)).left,
+      greaterThanOrEqualTo(415),
+    );
   });
 }

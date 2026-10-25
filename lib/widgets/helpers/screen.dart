@@ -19,6 +19,7 @@ import 'package:cards/widgets/helpers/avatar_profile_dialog.dart';
 import 'package:cards/widgets/helpers/google_mark_icon.dart';
 import 'package:cards/widgets/helpers/initials_dialog.dart';
 import 'package:cards/widgets/helpers/player_avatar.dart';
+import 'package:cards/widgets/helpers/responsive_layout.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/cupertino.dart';
@@ -28,18 +29,6 @@ import 'package:share_plus/share_plus.dart';
 
 enum _AccountSignInProvider { google, apple }
 
-/// Defines breakpoint constants for responsive design
-class ResponsiveBreakpoints {
-  /// Maximum width for phone layout
-  static const double phone = ConstLayout.breakpointPhone;
-
-  /// Maximum width for tablet layout
-  static const double tablet = ConstLayout.breakpointTablet;
-
-  /// Minimum width for desktop layout
-  static const double desktop = ConstLayout.breakpointDesktop;
-}
-
 /// A scaffold widget that provides a common screen layout with app bar and background
 class Screen extends StatefulWidget {
   /// Creates a Screen widget
@@ -47,6 +36,7 @@ class Screen extends StatefulWidget {
   /// [title] - Text shown in app bar
   /// [child] - Main content widget
   /// [isWaiting] - Shows loading indicator when true
+  /// [spanFold] - Lets [child] lay itself out across a foldable's fold
   const Screen({
     super.key,
     required this.title,
@@ -56,6 +46,7 @@ class Screen extends StatefulWidget {
     this.getLinkToShare,
     this.rightText = '',
     this.showVersion = false,
+    this.spanFold = false,
     required this.isWaiting,
   });
 
@@ -76,6 +67,11 @@ class Screen extends StatefulWidget {
 
   /// Whether to show the app version in the app bar
   final bool showVersion;
+
+  /// When false, [child] is kept in one pane of a foldable so that it never
+  /// sits on the fold. Set it for screens that place their own panes with
+  /// [FoldAwarePanes].
+  final bool spanFold;
 
   /// Title text shown in the app bar
   final String title;
@@ -190,108 +186,115 @@ class _ScreenState extends State<Screen> with SingleTickerProviderStateMixin {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        scrolledUnderElevation: 0,
-        surfaceTintColor: Colors.transparent,
-        toolbarHeight: ConstLayout.dialogButtonHeight,
-        flexibleSpace: DecoratedBox(
-          decoration: BoxDecoration(gradient: AppTheme.menuSurfaceGradient()),
-          child: const SizedBox.expand(),
-        ),
-        title: FittedBox(
-          fit: BoxFit.scaleDown,
-          child: Text(
-            widget.title,
-            style: TextStyle(color: Theme.of(context).colorScheme.secondary),
+      appBar: _keepClearOfCorners(
+        AppBar(
+          backgroundColor: Colors.transparent,
+          elevation: 0,
+          scrolledUnderElevation: 0,
+          surfaceTintColor: Colors.transparent,
+          toolbarHeight: ConstLayout.dialogButtonHeight,
+          // A centered title would sit on the fold of a foldable held like a book.
+          centerTitle:
+              ResponsiveLayout.of(context).posture == DevicePosture.book
+              ? false
+              : null,
+          flexibleSpace: DecoratedBox(
+            decoration: BoxDecoration(gradient: AppTheme.menuSurfaceGradient()),
+            child: const SizedBox.expand(),
           ),
-        ),
-        actions: [
-          ...widget.toolbarActions,
-          if (widget.showVersion)
-            TextButton(
-              child: Text(packageVersion),
-              onPressed: () async {
-                if (context.mounted) {
-                  final AppLocalizations localizations = AppLocalizations.of(
-                    context,
-                  );
-                  Navigator.push(
-                    context,
-                    PageRouteBuilder(
-                      pageBuilder:
-                          (
-                            BuildContext _,
-                            Animation<double> _,
-                            Animation<double> _,
-                          ) => LicensePage(
-                            applicationName: localizations.appTitle,
-                            applicationIcon: Image.asset(
-                              'assets/app_icon.png',
-                              width: ConstLayout.iconXL,
-                              height: ConstLayout.iconXL,
+          title: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
+              widget.title,
+              style: TextStyle(color: Theme.of(context).colorScheme.secondary),
+            ),
+          ),
+          actions: [
+            ...widget.toolbarActions,
+            if (widget.showVersion)
+              TextButton(
+                child: Text(packageVersion),
+                onPressed: () async {
+                  if (context.mounted) {
+                    final AppLocalizations localizations = AppLocalizations.of(
+                      context,
+                    );
+                    Navigator.push(
+                      context,
+                      PageRouteBuilder(
+                        pageBuilder:
+                            (
+                              BuildContext _,
+                              Animation<double> _,
+                              Animation<double> _,
+                            ) => LicensePage(
+                              applicationName: localizations.appTitle,
+                              applicationIcon: Image.asset(
+                                'assets/app_icon.png',
+                                width: ConstLayout.iconXL,
+                                height: ConstLayout.iconXL,
+                              ),
+                              applicationVersion: packageVersion,
                             ),
-                            applicationVersion: packageVersion,
-                          ),
-                    ),
+                      ),
+                    );
+                  }
+                },
+              ),
+
+            ///
+            /// REFRESH
+            ///
+            if (widget.onRefresh != null)
+              IconButton(
+                icon: const Icon(Icons.refresh),
+                onPressed: () => widget.onRefresh!(),
+              ),
+
+            /// USER AVATAR
+            if (Firebase.apps.isNotEmpty)
+              StreamBuilder<User?>(
+                stream: AuthService.authStateChanges(),
+                builder: (BuildContext _, AsyncSnapshot<User?> snapshot) {
+                  final User? user = snapshot.data;
+                  if (user == null) {
+                    return const SizedBox.shrink();
+                  }
+
+                  return Padding(
+                    padding: const EdgeInsets.all(ConstLayout.sizeS),
+                    child: _buildAvatar(user),
                   );
-                }
-              },
-            ),
+                },
+              ),
 
-          ///
-          /// REFRESH
-          ///
-          if (widget.onRefresh != null)
-            IconButton(
-              icon: const Icon(Icons.refresh),
-              onPressed: () => widget.onRefresh!(),
-            ),
-
-          /// USER AVATAR
-          if (Firebase.apps.isNotEmpty)
-            StreamBuilder<User?>(
-              stream: AuthService.authStateChanges(),
-              builder: (BuildContext _, AsyncSnapshot<User?> snapshot) {
-                final User? user = snapshot.data;
-                if (user == null) {
-                  return const SizedBox.shrink();
-                }
-
-                return Padding(
-                  padding: const EdgeInsets.all(ConstLayout.sizeS),
-                  child: _buildAvatar(user),
-                );
-              },
-            ),
-
-          /// RIGHT SIDE TEXT (User Name)
-          if (widget.rightText.isNotEmpty)
-            Padding(
-              padding: const EdgeInsets.all(ConstLayout.paddingS),
-              child: Text(
-                widget.rightText,
-                style: TextStyle(
-                  color: Theme.of(context).colorScheme.secondary,
+            /// RIGHT SIDE TEXT (User Name)
+            if (widget.rightText.isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.all(ConstLayout.paddingS),
+                child: Text(
+                  widget.rightText,
+                  style: TextStyle(
+                    color: Theme.of(context).colorScheme.secondary,
+                  ),
                 ),
               ),
-            ),
 
-          //
-          // Share link
-          //
-          if (widget.getLinkToShare != null)
-            IconButton(
-              icon: const Icon(Icons.ios_share),
-              onPressed: () {
-                SharePlus.instance.share(
-                  ShareParams(text: widget.getLinkToShare!()),
-                );
-              },
-            ),
-          SizedBox(width: ConstLayout.sizeM),
-        ],
+            //
+            // Share link
+            //
+            if (widget.getLinkToShare != null)
+              IconButton(
+                icon: const Icon(Icons.ios_share),
+                onPressed: () {
+                  SharePlus.instance.share(
+                    ShareParams(text: widget.getLinkToShare!()),
+                  );
+                },
+              ),
+            SizedBox(width: ConstLayout.sizeM),
+          ],
+        ),
       ),
       body: Stack(
         children: [
@@ -310,9 +313,7 @@ class _ScreenState extends State<Screen> with SingleTickerProviderStateMixin {
             child: Column(
               children: [
                 if (!isRunningOffLine) _buildBackendBanner(),
-                Expanded(
-                  child: widget.isWaiting ? _displayWaiting() : widget.child,
-                ),
+                Expanded(child: _buildContent()),
               ],
             ),
           ),
@@ -466,6 +467,12 @@ class _ScreenState extends State<Screen> with SingleTickerProviderStateMixin {
     );
   }
 
+  /// Builds the body content, kept off the fold unless [Screen.spanFold].
+  Widget _buildContent() {
+    final Widget content = widget.isWaiting ? _displayWaiting() : widget.child;
+    return widget.spanFold ? content : FoldAwarePanes(primary: content);
+  }
+
   /// Builds the moving ambient light overlay shown over the tabletop texture.
   Widget _buildTableTopAmbientOverlay() {
     return IgnorePointer(
@@ -603,6 +610,30 @@ class _ScreenState extends State<Screen> with SingleTickerProviderStateMixin {
           radius: ConstLayout.sizeXL,
           color: Colors.white,
         ),
+      ),
+    );
+  }
+
+  /// Insets the app bar's title and actions so the rounded corners of a phone
+  /// or tablet display never crowd them; its background still spans the
+  /// full width.
+  ///
+  /// The system safe area only covers corners where it reports an inset, so
+  /// a display whose top inset is just the status bar (an iPad, an unfolded
+  /// iPhone Duo) needs this extra margin.
+  PreferredSizeWidget _keepClearOfCorners(AppBar appBar) {
+    final MediaQueryData mediaQuery = MediaQuery.of(context);
+    final double clearance = ResponsiveLayout.cornerClearance;
+    return PreferredSize(
+      preferredSize: appBar.preferredSize,
+      child: MediaQuery(
+        data: mediaQuery.copyWith(
+          padding: mediaQuery.padding.copyWith(
+            left: math.max(mediaQuery.padding.left, clearance),
+            right: math.max(mediaQuery.padding.right, clearance),
+          ),
+        ),
+        child: appBar,
       ),
     );
   }

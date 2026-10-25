@@ -8,6 +8,7 @@ import 'package:cards/models/app/card_detection.dart';
 import 'package:cards/models/app/constants_layout.dart';
 import 'package:cards/models/app/tflite_rank_parser.dart';
 import 'package:cards/widgets/buttons/my_button_rectangle.dart';
+import 'package:cards/widgets/helpers/responsive_layout.dart';
 import 'package:flutter/material.dart';
 
 const double _half = 2.0;
@@ -305,7 +306,7 @@ Widget _buildCorrectionDialogContent({
     builder: (_, constraints) {
       final bool compactLayout =
           constraints.maxWidth < ConstLayout.breakpointPhone ||
-          constraints.maxHeight < ConstLayout.desktopPlayerZoneHeight;
+          constraints.maxHeight < ConstLayout.playerZoneHeight;
       final double contentPadding = compactLayout
           ? ConstLayout.paddingL
           : ConstLayout.paddingXL;
@@ -609,7 +610,10 @@ Future<int?> showCardCorrectionDialog({
       final theme = Theme.of(dialogContext);
       final colorScheme = theme.colorScheme;
       final mediaQuery = MediaQuery.of(dialogContext);
-      final isSmallScreen = mediaQuery.size.width < ConstLayout.breakpointPhone;
+      final ResponsiveLayout layout = ResponsiveLayout.of(dialogContext);
+      // Phones in landscape are too short for a floating dialog.
+      final isSmallScreen =
+          layout.windowClass == WindowClass.compact || layout.isShort;
       final content = _buildCorrectionDialogContent(
         dialogContext: dialogContext,
         l10n: l10n,

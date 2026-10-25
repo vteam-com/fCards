@@ -1058,7 +1058,7 @@
 </g>
 <g>
   <path d="M 839.0 2376.0 H 1037.0 Q 1043.0 2376.0 1043.0 2382.0 V 9420.0 Q 1043.0 9426.0 1037.0 9426.0 H 559.0" class="edgeVertical"/>
-  <title>archive -> posix v6.5.2</title>
+  <title>archive -> posix v6.5.3</title>
 </g>
 <g>
   <path d="M 839.0 2568.0 H 1040.0 Q 1046.0 2568.0 1046.0 2574.0 V 9612.0 Q 1046.0 9618.0 1040.0 9618.0 H 559.0" class="edgeVertical"/>
@@ -2642,7 +2642,7 @@
 <g class="packageMetadataPill"><title>Dart &gt;=3.0.0 &lt;4.0.0</title><rect x="654.05" y="9439.0" width="89.89999999999999" height="9.0" rx="4.5" ry="4.5" class="packageMetadataPillShape"/><text x="699.0" y="9444" class="packageLabelMetadata" text-anchor="middle" dominant-baseline="middle">Dart &gt;=3.0.0 &lt;4.0.0</text></g>
 <g class="platformBadge platformBadge--dart"><title>Dart SDK &gt;=3.0.0 &lt;4.0.0</title><rect x="685.0" y="9423.0" width="28.0" height="13.0" rx="6.5" ry="6.5" fill="#0175c2" stroke="#0369a1" stroke-width="0.6"/><text x="699.0" y="9429.5" class="packageLabelPlatformBadge" text-anchor="middle" dominant-baseline="middle">Dart</text></g>
 <text x="567.0" y="9418.0" class="packageLabelDerivedName packageLabelCaption" text-anchor="start">posix</text>
-<text x="831.0" y="9418.0" class="packageLabelDerivedVersion" text-anchor="end">^6.5.2</text>
+<text x="831.0" y="9418.0" class="packageLabelDerivedVersion" text-anchor="end">^6.5.3</text>
 </g>
 <g class="badge incomingBadge">
   <path d="M 833.0,9426.0 L 845.0,9419.0 Q 848.0,9419.0 848.0,9422.0 L 848.0,9430.0 Q 848.0,9433.0 845.0,9433.0 Z" fill="#3b82f6"/>

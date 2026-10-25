@@ -24,7 +24,10 @@ class PlayerZoneCtaWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Center(child: buildContent(context));
+    // Piles and instructions shrink together when the zone is too narrow.
+    return Center(
+      child: FittedBox(fit: BoxFit.scaleDown, child: buildContent(context)),
+    );
   }
 
   ///

@@ -43,31 +43,37 @@ class PlayerZoneWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final double width = min(
-      ConstLayout.joinGamePlayerListMaxWidth,
-      MediaQuery.of(context).size.width,
-    );
     final colorScheme = Theme.of(context).colorScheme;
-    return Stack(
-      alignment: Alignment.center,
-      children: [
-        FadeIn(child: _containerBorder(width, heightZone)),
-        Container(
-          width: width - ConstLayout.radiusM,
-          height: heightZone - ConstLayout.radiusM,
-          decoration: BoxDecoration(
-            color: colorScheme.primaryContainer,
-            border: Border.all(
-              color: Colors.transparent,
-              width: ConstLayout.strokeL,
+    // Sized from the space given, not the window, so a zone fits inside one
+    // pane of a foldable.
+    return LayoutBuilder(
+      builder: (BuildContext context, BoxConstraints constraints) {
+        final double width = min(
+          ConstLayout.joinGamePlayerListMaxWidth,
+          constraints.maxWidth,
+        );
+        return Stack(
+          alignment: Alignment.center,
+          children: [
+            FadeIn(child: _containerBorder(width, heightZone)),
+            Container(
+              width: width - ConstLayout.radiusM,
+              height: heightZone - ConstLayout.radiusM,
+              decoration: BoxDecoration(
+                color: colorScheme.primaryContainer,
+                border: Border.all(
+                  color: Colors.transparent,
+                  width: ConstLayout.strokeL,
+                ),
+                borderRadius: BorderRadius.circular(ConstLayout.radiusM),
+                // No shadow.
+              ),
+              padding: EdgeInsets.all(ConstLayout.paddingS),
+              child: _buildContent(context),
             ),
-            borderRadius: BorderRadius.circular(ConstLayout.radiusM),
-            // No shadow.
-          ),
-          padding: EdgeInsets.all(ConstLayout.paddingS),
-          child: _buildContent(context),
-        ),
-      ],
+          ],
+        );
+      },
     );
   }
 
@@ -101,11 +107,14 @@ class PlayerZoneWidget extends StatelessWidget {
         //
         // Cards in Hand
         //
-        SizedBox(
-          height: heightOfCardGrid,
-          child: FittedBox(
-            fit: BoxFit.scaleDown,
-            child: _buildPlayerHand(context, gameModel, player),
+        // Takes what the header and CTA leave, up to [heightOfCardGrid].
+        Flexible(
+          child: SizedBox(
+            height: heightOfCardGrid,
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: _buildPlayerHand(context, gameModel, player),
+            ),
           ),
         ),
       ],

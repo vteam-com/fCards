@@ -115,4 +115,32 @@ void main() {
       expect(changes, ['J', 'JP']);
     });
   });
+
+  testWidgets('a long label leaves the field room to type', (
+    WidgetTester tester,
+  ) async {
+    final TextEditingController controller = TextEditingController();
+    addTearDown(controller.dispose);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: SingleChildScrollView(
+            child: EditBox(
+              label: 'Find a table by name',
+              controller: controller,
+              onSubmitted: () {},
+              errorStatus: '',
+              rightSideChild: IconButton(
+                icon: const Icon(Icons.search),
+                onPressed: () {},
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+
+    expect(tester.takeException(), isNull);
+    expect(tester.getSize(find.byType(TextField)).width, greaterThan(100));
+  });
 }

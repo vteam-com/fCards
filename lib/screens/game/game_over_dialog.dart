@@ -9,6 +9,13 @@ import 'package:cards/widgets/helpers/dialog.dart';
 import 'package:cards/widgets/helpers/my_text.dart';
 import 'package:flutter/material.dart';
 
+/// Layout values for the game over dialog.
+class _GameOverDialogConstants {
+  /// The name column gets this many shares of the row for each share of the
+  /// other columns.
+  static const int nameColumnFlex = 2;
+}
+
 /// Displays a game over dialog with the final game results and options to play again or exit.
 /// The function sorts the players from lowest to highest score, marks the player with the lowest score as the winner, records the win, and updates the game history. It then creates a dialog with the player stats and buttons to play again or exit the game.
 void showGameOverDialog(
@@ -32,56 +39,41 @@ void showGameOverDialog(
     await LeaderboardService.roomWinHistory(gameModel.tableId),
   );
 
-  Widget columnHeaders(AppLocalizations localizations) {
+  // Each column has its own cell so long labels wrap instead of overflowing.
+  Widget resultsRow(Widget name, Widget gamesWon, Widget score) {
     return SizedBox(
       width: ConstLayout.gameOverDialogWidth,
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.start,
         children: [
-          Expanded(child: Text(localizations.players)),
-          Expanded(
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(localizations.gamesWon),
-                Text(localizations.thisGame),
-              ],
-            ),
-          ),
+          Expanded(flex: _GameOverDialogConstants.nameColumnFlex, child: name),
+          Expanded(child: gamesWon),
+          Expanded(child: score),
         ],
       ),
     );
   }
 
+  Widget columnHeaders(AppLocalizations localizations) {
+    return resultsRow(
+      Text(localizations.players),
+      Text(localizations.gamesWon, textAlign: TextAlign.center),
+      Text(localizations.thisGame, textAlign: TextAlign.end),
+    );
+  }
+
   Widget playerStats(player) {
-    return SizedBox(
-      width: ConstLayout.gameOverDialogWidth,
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.start,
-        children: [
-          Expanded(
-            child: Text(
-              player.name,
-              style: const TextStyle(fontSize: ConstLayout.textM),
-            ),
-          ),
-          Expanded(
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  gameModel.getWinsForPlayerName(player.name).length.toString(),
-                  style: const TextStyle(fontSize: ConstLayout.textS),
-                ),
-                MyText(
-                  player.sumOfRevealedCards.toString(),
-                  fontSize: ConstLayout.textM,
-                  bold: true,
-                ),
-              ],
-            ),
-          ),
-        ],
+    return resultsRow(
+      Text(player.name, style: const TextStyle(fontSize: ConstLayout.textM)),
+      Text(
+        gameModel.getWinsForPlayerName(player.name).length.toString(),
+        textAlign: TextAlign.center,
+        style: const TextStyle(fontSize: ConstLayout.textS),
+      ),
+      MyText(
+        player.sumOfRevealedCards.toString(),
+        fontSize: ConstLayout.textM,
+        align: TextAlign.end,
+        bold: true,
       ),
     );
   }
@@ -101,7 +93,7 @@ void showGameOverDialog(
       ),
       buttons: <Widget>[
         MyButtonRectangle.primary(
-          width: ConstLayout.dialogButtonWidth,
+          width: ConstLayout.dialogButtonWideWidth,
           height: ConstLayout.dialogButtonHeight,
           onTap: () {
             Navigator.of(context).pop();
@@ -110,7 +102,7 @@ void showGameOverDialog(
           child: Text(localizations.playAgain),
         ),
         MyButtonRectangle.secondary(
-          width: ConstLayout.dialogButtonWidth,
+          width: ConstLayout.dialogButtonWideWidth,
           height: ConstLayout.dialogButtonHeight,
           onTap: () {
             Navigator.of(context).pop();

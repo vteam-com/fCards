@@ -57,6 +57,9 @@ class EditBox extends StatefulWidget {
   /// or no keyboard is preferred (e.g., search boxes in constrained layouts).
   final bool showKeyboard;
 
+  /// Share of the row the text field gets for each share of the label.
+  static const int fieldFlex = 2;
+
   @override
   State<EditBox> createState() => _EditBoxState();
 }
@@ -90,15 +93,22 @@ class _EditBoxState extends State<EditBox> {
           child: Row(
             spacing: ConstLayout.sizeM,
             children: [
+              // A long label shrinks so the field always keeps room to type.
               if (widget.label != null)
-                Text(
-                  widget.label!,
-                  style: TextStyle(
-                    fontSize: ConstLayout.textM,
-                    fontWeight: FontWeight.bold,
+                Flexible(
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      widget.label!,
+                      style: TextStyle(
+                        fontSize: ConstLayout.textM,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
                   ),
                 ),
               Expanded(
+                flex: EditBox.fieldFlex,
                 child: TextField(
                   focusNode: _focusNode,
                   controller: widget.controller,

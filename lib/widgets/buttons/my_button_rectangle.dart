@@ -121,6 +121,7 @@ class MyButtonRectangle extends MyButton {
                   children: [
                     Text(
                       label,
+                      textAlign: TextAlign.start,
                       style: TextStyle(
                         fontSize: ConstLayout.textM,
                         fontWeight: FontWeight.bold,
@@ -130,6 +131,7 @@ class MyButtonRectangle extends MyButton {
                     if (subLabel != null)
                       Text(
                         subLabel,
+                        textAlign: TextAlign.start,
                         style: TextStyle(
                           fontSize: ConstLayout.textS,
                           color: colorScheme.onPrimaryContainer.withAlpha(

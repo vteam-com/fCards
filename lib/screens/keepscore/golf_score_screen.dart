@@ -23,6 +23,7 @@ import 'package:cards/widgets/buttons/my_button_round.dart';
 import 'package:cards/widgets/helpers/app_bottom_sheet.dart';
 import 'package:cards/widgets/helpers/initials_dialog.dart';
 import 'package:cards/widgets/helpers/input_keyboard.dart';
+import 'package:cards/widgets/helpers/responsive_layout.dart';
 import 'package:cards/widgets/helpers/screen.dart';
 import 'package:cards/widgets/player/player_edit_tile.dart';
 import 'package:cards/widgets/player/player_header.dart';
@@ -909,9 +910,13 @@ class _GolfScoreScreenState extends State<GolfScoreScreen> {
   ) {
     final colorScheme = Theme.of(context).colorScheme;
     _followGroupTable(storedModel);
+    final Widget? keypadPane = _editingPlayers
+        ? null
+        : _buildKeypadPane(scoreModel);
     return Screen(
       title: l10n.scoreSheetTitle(gameTypeLabel(storedModel.gameType, l10n)),
       isWaiting: false,
+      spanFold: true,
       onRefresh: _editingPlayers ? null : () => confirmNewGame(storedModel),
       toolbarActions: _editingPlayers
           ? const []
@@ -934,69 +939,133 @@ class _GolfScoreScreenState extends State<GolfScoreScreen> {
               _selectedCell = null;
             });
           },
-          child: Center(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                _buildTableHeader(storedModel, l10n, colorScheme),
-                if (_editingPlayers)
-                  _buildPlayersHeader(scoreModel, ranks)
-                else
-                  FittedBox(child: _buildPlayersHeader(scoreModel, ranks)),
-                Expanded(
-                  child: _editingPlayers
-                      ? const SizedBox.expand()
-                      : SingleChildScrollView(
-                          controller: _scrollController,
-                          child: FittedBox(
-                            child: Column(
-                              children: [
-                                _buildRounds(
-                                  context,
-                                  scoreModel,
-                                  ranks,
-                                  colorScheme,
-                                ),
-                                if (_selectedCell != null)
-                                  _buildKeyboardAndCameraSection(scoreModel),
-                                _buildAddOrRemoveRow(
-                                  context,
-                                  scoreModel,
-                                  colorScheme,
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                ),
-                if (_editingPlayers)
-                  Padding(
-                    padding: const EdgeInsets.only(
-                      bottom: ConstLayout.paddingL,
-                    ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      spacing: ConstLayout.sizeM,
-                      children: [
-                        MyButtonRectangle.secondary(
-                          width: ConstLayout.dialogButtonWidth,
-                          height: ConstLayout.dialogButtonHeight,
-                          onTap: _cancelPlayerEditing,
-                          child: Text(l10n.cancel),
-                        ),
-                        MyButtonRectangle.primary(
-                          width: ConstLayout.dialogButtonWidth,
-                          height: ConstLayout.dialogButtonHeight,
-                          onTap: () => _applyPlayerEditing(storedModel),
-                          child: Text(l10n.apply),
-                        ),
-                      ],
-                    ),
-                  ),
-              ],
+          // The keypad gets its own pane beside the sheet in landscape, and
+          // across the fold of a folded foldable; otherwise it shows inline
+          // under the rounds.
+          child: FoldAwarePanes(
+            primary: _buildSheet(
+              scoreModel,
+              ranks,
+              l10n,
+              storedModel,
+              colorScheme,
+              inlineKeypad: false,
             ),
+            secondary: keypadPane,
+            flat:
+                keypadPane != null &&
+                    ResponsiveLayout.of(context).prefersSideBySide
+                ? Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Expanded(
+                        child: _buildSheet(
+                          scoreModel,
+                          ranks,
+                          l10n,
+                          storedModel,
+                          colorScheme,
+                          inlineKeypad: false,
+                        ),
+                      ),
+                      keypadPane,
+                    ],
+                  )
+                : _buildSheet(
+                    scoreModel,
+                    ranks,
+                    l10n,
+                    storedModel,
+                    colorScheme,
+                    inlineKeypad: true,
+                  ),
           ),
         ),
+      ),
+    );
+  }
+
+  /// Builds the keypad pane shown beside or across the fold from the sheet.
+  ///
+  /// The pane keeps its width while no cell is selected so the sheet does not
+  /// rescale each time the keypad comes and goes.
+  Widget _buildKeypadPane(GolfScoreModel scoreModel) {
+    return SizedBox(
+      width: ConstLayout.keypadPaneWidth,
+      child: _selectedCell == null
+          ? null
+          : Center(
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: _buildKeyboardAndCameraSection(scoreModel),
+              ),
+            ),
+    );
+  }
+
+  /// Builds the table header, players and rounds, with the keypad under the
+  /// rounds when [inlineKeypad] is true.
+  Widget _buildSheet(
+    GolfScoreModel scoreModel,
+    List<int> ranks,
+    AppLocalizations l10n,
+    GolfScoreModel storedModel,
+    ColorScheme colorScheme, {
+    required bool inlineKeypad,
+  }) {
+    return Center(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          _buildTableHeader(storedModel, l10n, colorScheme),
+          if (_editingPlayers)
+            _buildPlayersHeader(scoreModel, ranks)
+          else
+            FittedBox(child: _buildPlayersHeader(scoreModel, ranks)),
+          Expanded(
+            child: _editingPlayers
+                ? const SizedBox.expand()
+                : SingleChildScrollView(
+                    controller: _scrollController,
+                    child: FittedBox(
+                      child: Column(
+                        children: [
+                          _buildRounds(context, scoreModel, ranks, colorScheme),
+                          if (inlineKeypad && _selectedCell != null)
+                            _buildKeyboardAndCameraSection(scoreModel),
+                          _buildAddOrRemoveRow(
+                            context,
+                            scoreModel,
+                            colorScheme,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+          ),
+          if (_editingPlayers)
+            Padding(
+              padding: const EdgeInsets.only(bottom: ConstLayout.paddingL),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                spacing: ConstLayout.sizeM,
+                children: [
+                  MyButtonRectangle.secondary(
+                    width: ConstLayout.dialogButtonWidth,
+                    height: ConstLayout.dialogButtonHeight,
+                    onTap: _cancelPlayerEditing,
+                    child: Text(l10n.cancel),
+                  ),
+                  MyButtonRectangle.primary(
+                    width: ConstLayout.dialogButtonWidth,
+                    height: ConstLayout.dialogButtonHeight,
+                    onTap: () => _applyPlayerEditing(storedModel),
+                    child: Text(l10n.apply),
+                  ),
+                ],
+              ),
+            ),
+        ],
       ),
     );
   }

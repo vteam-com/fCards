@@ -10,6 +10,7 @@ import 'package:cards/models/game/backend_model.dart';
 import 'package:cards/models/game/game_model.dart';
 import 'package:cards/screens/game/game_over_dialog.dart';
 import 'package:cards/widgets/cards/card_widget.dart';
+import 'package:cards/widgets/helpers/responsive_layout.dart';
 import 'package:cards/widgets/helpers/screen.dart';
 import 'package:cards/widgets/player/player_zone_widget.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -26,9 +27,10 @@ bool _isPermissionDeniedError(Object error) {
 /// Widget for the main game screen.
 ///
 /// Displays the game board and player information based on the [GameModel]
-/// provided.  Adapts the layout dynamically to accommodate different screen
-/// sizes, using a wrapping layout for larger screens and a vertical column for
-/// smaller screens.  Manages scrolling to keep the active player visible.
+/// provided.  Player zones wrap into as many columns as the width allows, turn
+/// into a scaled horizontal strip when the height is too short, and split
+/// across the two halves of a folded foldable.  Scrolls the active player
+/// into view.
 ///
 /// Requires a [GameModel] to be passed in during construction.
 class GameScreen extends StatefulWidget {
@@ -47,12 +49,11 @@ class GameScreen extends StatefulWidget {
 /// Widget for the main game screen.
 ///
 /// Displays the game board and player information based on the [GameModel]
-/// provided. Adapts the layout dynamically to accommodate different screen
-/// sizes, using a wrapping layout for larger screens and a vertical column for
-/// smaller screens. Manages scrolling to keep the active player visible.
+/// provided. Adapts the layout to the screen (see [GameScreen]) and scrolls
+/// the active player into view.
 ///
 /// Key features:
-/// - Responsive layout that adapts between desktop/tablet and phone views
+/// - Responsive layout for phones, foldables, tablets and desktop
 /// - Real-time synchronization with Firebase database
 /// - Automatic scrolling to keep active player in view
 /// - Game state management and updates
@@ -60,14 +61,13 @@ class GameScreen extends StatefulWidget {
 ///
 /// The widget maintains several important state variables:
 /// - [_streamSubscription]: Subscription for Firebase database updates
-/// - [_scrollController]: Controls scrolling behavior of player list
 /// - [_playerKeys]: Global keys for each player widget used in scrolling
-/// - [phoneLayout]: Flag indicating if using phone-sized screen layout
 /// - [isReady]: Flag indicating if initial data is loaded
 ///
-/// The layout adapts based on screen width:
-/// - Desktop/tablet: Horizontal wrapping layout
-/// - Phone: Vertical scrolling column
+/// The layout adapts to the space available:
+/// - Tall enough for a player zone: zones wrap into columns, scrolling down
+/// - Too short (phone in landscape): zones shrink to fit, scrolling sideways
+/// - Folded foldable: the players are split across the two halves
 ///
 /// Firebase integration:
 /// - Listens for real-time updates to game state
@@ -88,16 +88,20 @@ class GameScreenState extends State<GameScreen> {
   _activeSwapAnimationEvent;
   static const int _firebaseUpdateDebounceMs = 1500;
 
+  /// Number of panes the players are split across on a folded foldable.
+  static const int _foldPaneCount = 2;
+
   /// Timer to debounce Firebase updates after local changes.
   /// Prevents stale Firebase data from overwriting local changes during async push.
   Timer? _firebaseUpdateDebounceTimer;
+
+  /// Whether the current game's game over dialog was already shown.
+  bool _isGameOverShown = false;
   int _lastHandledSwapAnimationEventId = 0;
 
   /// List of GlobalKeys for each player widget, used for scrolling.
   List<GlobalKey> _playerKeys = [];
 
-  /// Scroll controller for managing the scrolling behavior of the player list.
-  late ScrollController _scrollController;
   late StreamSubscription _streamSubscription;
   Timer? _swapAnimationCleanupTimer;
   int _swapAnimationRunId = 0;
@@ -106,9 +110,6 @@ class GameScreenState extends State<GameScreen> {
   /// Set to [isRunningOffLine] initially since offline mode doesn't need to wait for data loading.
   /// Used to control display of loading indicator and enable/disable game interactions.
   bool isReady = isRunningOffLine;
-
-  /// Flag indicating whether the layout is for a phone-sized screen.
-  bool phoneLayout = false;
   @override
   void initState() {
     super.initState();
@@ -121,13 +122,11 @@ class GameScreenState extends State<GameScreen> {
     }
 
     /// Scroll to the active player after the layout is built.
-    _scrollController = ScrollController();
     _setupScrollToActivePlayer();
   }
 
   @override
   void dispose() {
-    _scrollController.dispose();
     _swapAnimationCleanupTimer?.cancel();
     _firebaseUpdateDebounceTimer?.cancel();
     widget.gameModel.removeListener(_onGameModelUpdated);
@@ -139,8 +138,7 @@ class GameScreenState extends State<GameScreen> {
 
   /// Builds the widget for the game screen.
   ///
-  /// Determines the screen width using [MediaQuery] and selects an appropriate
-  /// layout based on the width.  Wraps the layout in a [Screen] widget
+  /// Wraps the adaptive player layout in a [Screen] widget
   /// which provides a title, active player display, and refresh functionality.  The
   /// displayed title reflects the current game state. A loading indicator is shown
   /// while the game data is being fetched.
@@ -149,7 +147,6 @@ class GameScreenState extends State<GameScreen> {
   ///   The widget tree for the game screen.
   @override
   Widget build(BuildContext context) {
-    final double width = MediaQuery.of(context).size.width;
     final AppLocalizations localizations = AppLocalizations.of(context);
 
     return Screen(
@@ -161,11 +158,12 @@ class GameScreenState extends State<GameScreen> {
         localizations.finalRoundYouHaveToBeat,
       ),
       rightText: widget.gameModel.tableName,
+      spanFold: true,
       onRefresh: _onRefresh,
       getLinkToShare: () {
         return widget.gameModel.getLinkToGame();
       },
-      child: _buildLayoutWithSwapAnimation(_adaptiveLayout(width)),
+      child: _buildLayoutWithSwapAnimation(_adaptiveLayout()),
     );
   }
 
@@ -181,27 +179,23 @@ class GameScreenState extends State<GameScreen> {
     return widget.gameModel.toJson();
   }
 
-  /// Adapts the layout based on the screen width.
+  /// Lays out the player zones for the current screen.
   ///
-  /// Uses [ResponsiveBreakpoints] to determine the appropriate layout.
-  /// Sets the [phoneLayout flag for adjusting scrolling behavior.
-  ///
-  /// Args:
-  ///   width: The width of the screen.
-  ///
-  /// Returns:
-  ///   The appropriate layout widget.
-  Widget _adaptiveLayout(final double width) {
-    // DESKTOP or TABLET
-    if (width >= ResponsiveBreakpoints.desktop ||
-        width >= ResponsiveBreakpoints.tablet) {
-      phoneLayout = false;
-      return _layoutForDesktop();
-    }
-
-    // PHONE
-    phoneLayout = true;
-    return _layoutForPhone();
+  /// On a folded foldable the first half of the players goes on one side of
+  /// the fold and the rest on the other; otherwise all players share one view.
+  Widget _adaptiveLayout() {
+    final List<int> players = List<int>.generate(
+      widget.gameModel.numPlayers,
+      (int index) => index,
+    );
+    final int firstPaneCount = (players.length / _foldPaneCount).ceil();
+    return FoldAwarePanes(
+      primary: _buildPlayersPane(players.sublist(0, firstPaneCount)),
+      secondary: firstPaneCount < players.length
+          ? _buildPlayersPane(players.sublist(firstPaneCount))
+          : null,
+      flat: _buildPlayersPane(players),
+    );
   }
 
   /// Builds the floating discarded card and applies a flip effect during
@@ -291,21 +285,77 @@ class GameScreenState extends State<GameScreen> {
     );
   }
 
-  /// Builds a horizontally wrapping layout of player zones.
-  Widget _buildPlayersWrapLayout() {
-    return Wrap(
-      spacing: ConstLayout.sizeXL,
-      runSpacing: ConstLayout.sizeXL,
-      children: List.generate(widget.gameModel.numPlayers, (index) {
-        return PlayerZoneWidget(
-          key: _playerKeys[index],
-          gameModel: widget.gameModel,
-          player: widget.gameModel.players[index],
-          heightZone: ConstLayout.desktopPlayerZoneHeight,
-          heightOfCTA: ConstLayout.playerZoneCTAHeight,
-          heightOfCardGrid: ConstLayout.desktopCardGridHeight,
-        );
-      }),
+  /// Builds one player zone at full scale.
+  Widget _buildPlayerZone(int index) {
+    return PlayerZoneWidget(
+      key: _playerKeys[index],
+      gameModel: widget.gameModel,
+      player: widget.gameModel.players[index],
+      heightZone: ConstLayout.playerZoneHeight,
+      heightOfCTA: ConstLayout.playerZoneCTAHeight,
+      heightOfCardGrid: ConstLayout.playerCardGridHeight,
+    );
+  }
+
+  /// Shows the players at [indexes] in the layout that suits the space:
+  /// wrapping columns when a full zone fits the height, a scaled strip when
+  /// it does not.
+  Widget _buildPlayersPane(List<int> indexes) {
+    return LayoutBuilder(
+      builder: (BuildContext _, BoxConstraints constraints) {
+        if (constraints.maxHeight < ConstLayout.playerZoneHeight) {
+          return _buildPlayersStrip(indexes, constraints.maxHeight);
+        }
+        return _buildPlayersWrap(indexes, constraints.maxWidth);
+      },
+    );
+  }
+
+  /// Builds a horizontally scrolling strip of player zones scaled down to
+  /// [height], for screens too short for a full zone.
+  Widget _buildPlayersStrip(List<int> indexes, double height) {
+    final double zoneHeight = max(
+      0.0,
+      height - ConstLayout.paddingS - ConstLayout.paddingS,
+    );
+    return Center(
+      child: SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        padding: const EdgeInsets.symmetric(
+          horizontal: ConstLayout.paddingM,
+          vertical: ConstLayout.paddingS,
+        ),
+        child: Row(
+          spacing: ConstLayout.paddingM,
+          children: indexes
+              .map(
+                (int index) => SizedBox(
+                  height: zoneHeight,
+                  child: FittedBox(child: _buildPlayerZone(index)),
+                ),
+              )
+              .toList(),
+        ),
+      ),
+    );
+  }
+
+  /// Builds a vertically scrolling layout where player zones wrap into as
+  /// many columns as [width] allows.
+  Widget _buildPlayersWrap(List<int> indexes, double width) {
+    final double spacing = width < ConstLayout.breakpointPhone
+        ? ConstLayout.paddingL
+        : ConstLayout.sizeXL;
+    return Center(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(ConstLayout.paddingM),
+        child: Wrap(
+          alignment: WrapAlignment.center,
+          spacing: spacing,
+          runSpacing: spacing,
+          children: indexes.map(_buildPlayerZone).toList(),
+        ),
+      ),
     );
   }
 
@@ -382,55 +432,15 @@ class GameScreenState extends State<GameScreen> {
   /// Also resets the Firebase update debounce timer to allow new updates.
   void _jsonToGameModel(Map<String, dynamic> mapData) {
     widget.gameModel.fromJson(mapData);
+    _showGameOverOnce();
     setState(() {
       _syncPlayerKeys();
-      if (widget.gameModel.gameState == GameStates.gameOver) {
-        widget.gameModel.endedOn = DateTime.now();
-
-        showGameOverDialog(context, widget.gameModel);
-      }
       isReady = true;
     });
 
     // Reset debounce timer after processing Firebase update
     _firebaseUpdateDebounceTimer?.cancel();
     _firebaseUpdateDebounceTimer = null;
-  }
-
-  /// Builds the layout for desktop/tablet screens.  Uses a horizontal wrapping layout.
-  Widget _layoutForDesktop() {
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.only(top: ConstLayout.paddingXL, bottom: 0.0),
-        child: SingleChildScrollView(
-          controller: _scrollController,
-          child: _buildPlayersWrapLayout(),
-        ),
-      ),
-    );
-  }
-
-  /// Builds the layout for phone screens.  Uses a vertical column layout.
-  Widget _layoutForPhone() {
-    return SingleChildScrollView(
-      controller: _scrollController,
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.start,
-        children: List.generate(widget.gameModel.numPlayers, (index) {
-          return Padding(
-            padding: const EdgeInsets.all(ConstLayout.paddingM),
-            child: PlayerZoneWidget(
-              key: _playerKeys[index],
-              gameModel: widget.gameModel,
-              player: widget.gameModel.players[index],
-              heightZone: ConstLayout.phonePlayerZoneHeight,
-              heightOfCTA: ConstLayout.playerZoneCTAHeight,
-              heightOfCardGrid: ConstLayout.phoneCardGridHeight,
-            ),
-          );
-        }),
-      ),
-    );
   }
 
   /// Updates local UI and triggers the discarded-card overlay animation when a
@@ -473,9 +483,28 @@ class GameScreenState extends State<GameScreen> {
       );
     }
 
+    _showGameOverOnce();
     setState(() {
       // Rebuild on model changes and animation event updates.
     });
+  }
+
+  /// Declares the winner and shows the game over dialog once per game.
+  ///
+  /// Runs for local moves and for backend updates alike: the player who
+  /// makes the last move has their own echo of it ignored by the debounce,
+  /// so waiting for the backend alone never ended the game on their device.
+  void _showGameOverOnce() {
+    if (widget.gameModel.gameState != GameStates.gameOver) {
+      _isGameOverShown = false;
+      return;
+    }
+    if (_isGameOverShown) {
+      return;
+    }
+    _isGameOverShown = true;
+    widget.gameModel.endedOn = DateTime.now();
+    showGameOverDialog(context, widget.gameModel);
   }
 
   /// Refreshes the game state by fetching the latest data from Firebase.
@@ -488,44 +517,25 @@ class GameScreenState extends State<GameScreen> {
     _getFirebaseData();
   }
 
-  /// Scrolls to the currently active player.
+  /// Scrolls to the currently active player, whichever way its pane scrolls.
   void _setupScrollToActivePlayer() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final int playerIndex = widget.gameModel.playerIdPlaying;
-      if (playerIndex < _playerKeys.length) {
-        final RenderBox? containerBox =
-            context.findRenderObject() as RenderBox?;
-        final RenderBox? playerBox =
-            _playerKeys[playerIndex].currentContext?.findRenderObject()
-                as RenderBox?;
-
-        if (containerBox != null && playerBox != null) {
-          final double containerOffset = containerBox
-              .localToGlobal(Offset.zero)
-              .dy;
-          final double playerOffset =
-              playerBox.localToGlobal(Offset.zero).dy - containerOffset;
-          final double offset = _scrollController.offset + playerOffset;
-
-          // Calculate maximum scroll extent and clamp offset
-          final double maxScrollExtent =
-              _scrollController.position.maxScrollExtent;
-          final double targetOffset =
-              (offset -
-                      (phoneLayout
-                          ? ConstLayout.phoneScrollOffset
-                          : ConstLayout.desktopScrollOffset))
-                  .clamp(0.0, maxScrollExtent);
-
-          _scrollController.animateTo(
-            targetOffset,
-            duration: Duration(
-              milliseconds: ConstLayout.scrollAnimationDuration,
-            ),
-            curve: Curves.easeInOut,
-          );
-        }
+      if (playerIndex >= _playerKeys.length) {
+        return;
       }
+      final BuildContext? playerContext =
+          _playerKeys[playerIndex].currentContext;
+      if (playerContext == null) {
+        return;
+      }
+      Scrollable.ensureVisible(
+        playerContext,
+        duration: const Duration(
+          milliseconds: ConstLayout.scrollAnimationDuration,
+        ),
+        curve: Curves.easeInOut,
+      );
     });
   }
 
