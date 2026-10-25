@@ -474,7 +474,7 @@
 </g>
 <g>
   <path d="M 379.0 406.0 H 283.0 Q 277.0 406.0 277.0 412.0 V 3714.0 Q 277.0 3720.0 283.0 3720.0 H 559.0" class="edgeVertical"/>
-  <title>firebase_core -> firebase_core_web v4.0.0</title>
+  <title>firebase_core -> firebase_core_web v4.1.0</title>
 </g>
 <g>
   <path d="M 379.0 1110.0 H 280.0 Q 274.0 1110.0 274.0 1116.0 V 4418.0 Q 274.0 4424.0 280.0 4424.0 H 559.0" class="edgeVertical"/>
@@ -498,7 +498,7 @@
 </g>
 <g>
   <path d="M 379.0 1110.0 H 265.0 Q 259.0 1110.0 259.0 1116.0 V 4546.0 Q 259.0 4552.0 265.0 4552.0 H 559.0" class="edgeVertical"/>
-  <title>image_picker -> image_picker_ios v0.8.13+12</title>
+  <title>image_picker -> image_picker_ios v0.8.13+13</title>
 </g>
 <g>
   <path d="M 379.0 1110.0 H 262.0 Q 256.0 1110.0 256.0 1116.0 V 4610.0 Q 256.0 4616.0 262.0 4616.0 H 559.0" class="edgeVertical"/>
@@ -594,7 +594,7 @@
 </g>
 <g>
   <path d="M 379.0 1726.0 H 193.0 Q 187.0 1726.0 187.0 1732.0 V 6018.0 Q 187.0 6024.0 193.0 6024.0 H 559.0" class="edgeVertical"/>
-  <title>shared_preferences -> shared_preferences_android v2.5.1</title>
+  <title>shared_preferences -> shared_preferences_android v2.5.3</title>
 </g>
 <g>
   <path d="M 379.0 758.0 H 190.0 Q 184.0 758.0 184.0 764.0 V 5058.0 Q 184.0 5064.0 190.0 5064.0 H 559.0" class="edgeVertical"/>
@@ -1432,10 +1432,10 @@
 6. url_launcher_web
 7. url_launcher_windows</title></g><g class="packageNode">
 <rect x="379.0" y="2132.0" width="200.0" height="68.0" rx="8.0" ry="8.0" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1"/>
-<g class="packageMetadataPill"><title>Dart ^3.4.0</title><rect x="450.45" y="2187.0" width="57.099999999999994" height="9.0" rx="4.5" ry="4.5" class="packageMetadataPillShape"/><text x="479.0" y="2192" class="packageLabelMetadata" text-anchor="middle" dominant-baseline="middle">Dart ^3.4.0</text></g>
-<g class="platformBadge platformBadge--dart"><title>Dart SDK ^3.4.0</title><rect x="465.0" y="2171.0" width="28.0" height="13.0" rx="6.5" ry="6.5" fill="#0175c2" stroke="#0369a1" stroke-width="0.6"/><text x="479.0" y="2177.5" class="packageLabelPlatformBadge" text-anchor="middle" dominant-baseline="middle">Dart</text></g>
+<g class="packageMetadataPill"><title>Dart ^3.13.0</title><rect x="448.4" y="2187.0" width="61.199999999999996" height="9.0" rx="4.5" ry="4.5" class="packageMetadataPillShape"/><text x="479.0" y="2192" class="packageLabelMetadata" text-anchor="middle" dominant-baseline="middle">Dart ^3.13.0</text></g>
+<g class="platformBadge platformBadge--dart"><title>Dart SDK ^3.13.0</title><rect x="465.0" y="2171.0" width="28.0" height="13.0" rx="6.5" ry="6.5" fill="#0175c2" stroke="#0369a1" stroke-width="0.6"/><text x="479.0" y="2177.5" class="packageLabelPlatformBadge" text-anchor="middle" dominant-baseline="middle">Dart</text></g>
 <text x="479.0" y="2152.0" class="packageLabelNodeName packageLabelCaption" text-anchor="middle">web</text>
-<text x="479.0" y="2165.0" class="packageLabelNodeVersion" text-anchor="middle">v1.1.1</text>
+<text x="479.0" y="2165.0" class="packageLabelNodeVersion" text-anchor="middle">v1.1.2</text>
 </g>
 <g class="packageNode">
 <rect x="819.0" y="108.0" width="200.0" height="68.0" rx="8.0" ry="8.0" fill="#dcfce7" stroke="#166534" stroke-width="1"/>
@@ -1724,7 +1724,7 @@
 <g class="packageMetadataPill"><title>Flutter &gt;=3.22.0</title><rect x="660.2" y="3733.0" width="77.6" height="9.0" rx="4.5" ry="4.5" class="packageMetadataPillShape"/><text x="699.0" y="3738" class="packageLabelMetadata" text-anchor="middle" dominant-baseline="middle">Flutter &gt;=3.22.0</text></g>
 <g class="platformBadge platformBadge--web"><title>Browser</title><rect x="692.5" y="3717.0" width="13.0" height="13.0" rx="6.5" ry="6.5" fill="#0891b2" stroke="#0e7490" stroke-width="0.6"/><text x="699.0" y="3724.5" class="packageLabelPlatformBadge" text-anchor="middle" dominant-baseline="middle">B</text></g>
 <text x="567.0" y="3712.0" class="packageLabelDerivedName packageLabelCaption" text-anchor="start">firebase_core_web</text>
-<text x="831.0" y="3712.0" class="packageLabelDerivedVersion" text-anchor="end">^4.0.0</text>
+<text x="831.0" y="3712.0" class="packageLabelDerivedVersion" text-anchor="end">^4.1.0</text>
 </g>
 <g class="badge incomingBadge">
   <path d="M 565.0,3720.0 L 553.0,3713.0 Q 550.0,3713.0 550.0,3716.0 L 550.0,3724.0 Q 550.0,3727.0 553.0,3727.0 Z" fill="#3b82f6"/>
@@ -1851,7 +1851,7 @@
 <g class="packageMetadataPill"><title>Flutter &gt;=3.47.0</title><rect x="660.2" y="4565.0" width="77.6" height="9.0" rx="4.5" ry="4.5" class="packageMetadataPillShape"/><text x="699.0" y="4570" class="packageLabelMetadata" text-anchor="middle" dominant-baseline="middle">Flutter &gt;=3.47.0</text></g>
 <g class="platformBadge platformBadge--ios"><title>iOS</title><rect x="692.5" y="4549.0" width="13.0" height="13.0" rx="6.5" ry="6.5" fill="#111827" stroke="#0f172a" stroke-width="0.6"/><text x="699.0" y="4556.5" class="packageLabelPlatformBadge" text-anchor="middle" dominant-baseline="middle">I</text></g>
 <text x="567.0" y="4544.0" class="packageLabelDerivedName packageLabelCaption" text-anchor="start">image_picker_ios</text>
-<text x="831.0" y="4544.0" class="packageLabelDerivedVersion" text-anchor="end">^0.8.13+12</text>
+<text x="831.0" y="4544.0" class="packageLabelDerivedVersion" text-anchor="end">^0.8.13+13</text>
 </g>
 <g class="badge incomingBadge">
   <path d="M 565.0,4552.0 L 553.0,4545.0 Q 550.0,4545.0 550.0,4548.0 L 550.0,4556.0 Q 550.0,4559.0 553.0,4559.0 Z" fill="#3b82f6"/>
@@ -2099,7 +2099,7 @@
 <g class="packageMetadataPill"><title>Flutter &gt;=3.44.0</title><rect x="660.2" y="6037.0" width="77.6" height="9.0" rx="4.5" ry="4.5" class="packageMetadataPillShape"/><text x="699.0" y="6042" class="packageLabelMetadata" text-anchor="middle" dominant-baseline="middle">Flutter &gt;=3.44.0</text></g>
 <g class="platformBadge platformBadge--android"><title>Android</title><rect x="692.5" y="6021.0" width="13.0" height="13.0" rx="6.5" ry="6.5" fill="#16a34a" stroke="#15803d" stroke-width="0.6"/><text x="699.0" y="6028.5" class="packageLabelPlatformBadge" text-anchor="middle" dominant-baseline="middle">A</text></g>
 <text x="567.0" y="6016.0" class="packageLabelDerivedName packageLabelCaption" text-anchor="start">shared_preferences_android</text>
-<text x="831.0" y="6016.0" class="packageLabelDerivedVersion" text-anchor="end">^2.5.1</text>
+<text x="831.0" y="6016.0" class="packageLabelDerivedVersion" text-anchor="end">^2.5.3</text>
 </g>
 <g class="badge incomingBadge">
   <path d="M 565.0,6024.0 L 553.0,6017.0 Q 550.0,6017.0 550.0,6020.0 L 550.0,6028.0 Q 550.0,6031.0 553.0,6031.0 Z" fill="#3b82f6"/>
