@@ -133,12 +133,6 @@ abstract class AppLocalizations {
   /// **'VTeam Cards'**
   String get appTitle;
 
-  /// No description provided for @back.
-  ///
-  /// In en, this message translates to:
-  /// **'Back'**
-  String get back;
-
   /// Banner shown on every screen while the backend does not answer requests.
   ///
   /// In en, this message translates to:
@@ -162,12 +156,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Cards'**
   String get cardsTitle;
-
-  /// No description provided for @changePlayMode.
-  ///
-  /// In en, this message translates to:
-  /// **'Change how you play'**
-  String get changePlayMode;
 
   /// No description provided for @chooseTableHint.
   ///
@@ -511,12 +499,6 @@ abstract class AppLocalizations {
   /// **'Google sign-in failed.'**
   String get googleSignInFailed;
 
-  /// Debug-only screen listing the app text and button styles.
-  ///
-  /// In en, this message translates to:
-  /// **'HIG Styles'**
-  String get higTitle;
-
   /// No description provided for @identityChangeableLater.
   ///
   /// In en, this message translates to:
@@ -780,12 +762,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'New table for this group. Its name is yours to change.'**
   String get newTableForThisGroup;
-
-  /// No description provided for @next.
-  ///
-  /// In en, this message translates to:
-  /// **'Next'**
-  String get next;
 
   /// No description provided for @noCardsAvailableToDraw.
   ///
@@ -1314,18 +1290,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Who is playing?'**
   String get whoIsPlayingTitle;
-
-  /// No description provided for @wizardStepOneOfTwo.
-  ///
-  /// In en, this message translates to:
-  /// **'Step 1 of 2'**
-  String get wizardStepOneOfTwo;
-
-  /// No description provided for @wizardStepTwoOfTwo.
-  ///
-  /// In en, this message translates to:
-  /// **'Step 2 of 2'**
-  String get wizardStepTwoOfTwo;
 
   /// No description provided for @youAreDone.
   ///

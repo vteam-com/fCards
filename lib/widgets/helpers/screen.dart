@@ -48,17 +48,29 @@ class Screen extends StatefulWidget {
     this.rightText = '',
     this.showVersion = false,
     this.spanFold = false,
+    this.onBack,
+    this.extendBodyToBottomEdge = false,
     required this.isWaiting,
   });
 
   /// Main content widget displayed in the body
   final Widget child;
 
+  /// When true the body reaches the bottom edge of the screen, so scrolling
+  /// content runs under the home indicator instead of being cut off above it.
+  /// The child must then keep its content clear of
+  /// `MediaQuery.paddingOf(context).bottom`, for example as scroll padding.
+  final bool extendBodyToBottomEdge;
+
   /// Optional callback that returns a string URL/link for sharing
   final String Function()? getLinkToShare;
 
   /// When true, displays a loading indicator instead of the main content
   final bool isWaiting;
+
+  /// Replaces the app bar's back button action, for screens with steps that
+  /// go back one step before leaving; null keeps the default back button.
+  final VoidCallback? onBack;
 
   /// Optional callback function triggered when refresh button is pressed
   final Function? onRefresh;
@@ -194,6 +206,9 @@ class _ScreenState extends State<Screen> with SingleTickerProviderStateMixin {
           scrolledUnderElevation: 0,
           surfaceTintColor: Colors.transparent,
           toolbarHeight: ConstLayout.dialogButtonHeight,
+          leading: widget.onBack == null
+              ? null
+              : BackButton(onPressed: widget.onBack),
           // A centered title would sit on the fold of a foldable held like a book.
           centerTitle:
               ResponsiveLayout.of(context).posture == DevicePosture.book
@@ -303,6 +318,7 @@ class _ScreenState extends State<Screen> with SingleTickerProviderStateMixin {
           ),
           Positioned.fill(child: _buildTableTopAmbientOverlay()),
           SafeArea(
+            bottom: !widget.extendBodyToBottomEdge,
             child: Column(
               children: [
                 if (!isRunningOffLine) _buildBackendBanner(),

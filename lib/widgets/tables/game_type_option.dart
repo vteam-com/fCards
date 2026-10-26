@@ -3,20 +3,24 @@ import 'package:cards/models/app/constants_layout.dart';
 import 'package:cards/models/card/card_model.dart';
 import 'package:cards/models/game/game_styles.dart';
 import 'package:cards/widgets/buttons/my_button_rectangle.dart';
-import 'package:cards/widgets/text/app_text.dart';
 import 'package:flutter/material.dart';
 
 const double _miniCardWidth = ConstLayout.sizeM;
 const double _miniCardHeight = ConstLayout.sizeL;
 const double _miniCardSpacing = ConstLayout.sizeXS;
 
-/// Selectable game type card with a miniature preview of its card grid.
+/// Width of the widest preview (Skyjo's columns), shared by every option.
+const double _previewSlotWidth =
+    CardModel.skyjoColumns * (_miniCardWidth + _miniCardSpacing) -
+    _miniCardSpacing;
+
+/// Game type choice with a miniature preview of its card grid; tapping it
+/// picks the game.
 class GameTypeOption extends StatelessWidget {
   /// Creates the option for [gameType].
   const GameTypeOption({
     super.key,
     required this.gameType,
-    required this.selected,
     required this.onTap,
   });
 
@@ -26,88 +30,54 @@ class GameTypeOption extends StatelessWidget {
   /// Called when the option is tapped.
   final VoidCallback onTap;
 
-  /// Whether this option is the current choice.
-  final bool selected;
   @override
   Widget build(BuildContext context) {
     final AppLocalizations localizations = AppLocalizations.of(context);
-    final ColorScheme colorScheme = Theme.of(context).colorScheme;
-    return MyButtonRectangle(
+    return MyButtonRectangle.menu(
       key: Key('gameType.${gameType.name}'),
-      width: double.infinity,
-      height: ConstLayout.mainMenuButtonHeight,
+      leading: _buildPreview(Theme.of(context).colorScheme),
+      label: gameType == GameStyles.skyjo
+          ? localizations.skyjo
+          : localizations.golf9CardsFull,
+      subLabel: localizations.columnsByRows(_columns, _rows),
       onTap: onTap,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: ConstLayout.paddingM),
-        child: Row(
-          spacing: ConstLayout.sizeM,
-          children: [
-            Icon(
-              selected
-                  ? Icons.radio_button_checked
-                  : Icons.radio_button_unchecked,
-              color: selected ? colorScheme.tertiary : colorScheme.onSurface,
-            ),
-            Expanded(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  TextTitle(
-                    gameType == GameStyles.skyjo
-                        ? localizations.skyjo
-                        : localizations.golf9CardsFull,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                  TextBody(
-                    localizations.columnsByRows(_columns, _rows),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ],
-              ),
-            ),
-            _buildPreview(colorScheme),
-          ],
-        ),
-      ),
     );
   }
 
   /// Builds a miniature grid mirroring the game's card layout.
   Widget _buildPreview(ColorScheme colorScheme) {
-    final Color fill = selected
-        ? colorScheme.secondary.withAlpha(ConstLayout.alphaH)
-        : colorScheme.surface.withAlpha(ConstLayout.alphaM);
-    final Color border = selected
-        ? colorScheme.tertiary
-        : colorScheme.onSurface.withAlpha(ConstLayout.alphaM);
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      spacing: _miniCardSpacing,
-      children: [
-        for (int row = 0; row < _rows; row++)
-          Row(
-            mainAxisSize: MainAxisSize.min,
-            spacing: _miniCardSpacing,
-            children: [
-              for (int column = 0; column < _columns; column++)
-                Container(
-                  width: _miniCardWidth,
-                  height: _miniCardHeight,
-                  decoration: BoxDecoration(
-                    color: fill,
-                    borderRadius: BorderRadius.circular(ConstLayout.radiusXS),
-                    border: Border.all(
-                      color: border,
-                      width: ConstLayout.strokeXXS,
+    final Color fill = colorScheme.surface.withAlpha(ConstLayout.alphaM);
+    // Yellow like the icons of the other menu buttons; sized for the widest
+    // grid so every option's label lines up.
+    final Color border = colorScheme.secondary;
+    return SizedBox(
+      width: _previewSlotWidth,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        spacing: _miniCardSpacing,
+        children: [
+          for (int row = 0; row < _rows; row++)
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              spacing: _miniCardSpacing,
+              children: [
+                for (int column = 0; column < _columns; column++)
+                  Container(
+                    width: _miniCardWidth,
+                    height: _miniCardHeight,
+                    decoration: BoxDecoration(
+                      color: fill,
+                      borderRadius: BorderRadius.circular(ConstLayout.radiusXS),
+                      border: Border.all(
+                        color: border,
+                        width: ConstLayout.strokeXS,
+                      ),
                     ),
                   ),
-                ),
-            ],
-          ),
-      ],
+              ],
+            ),
+        ],
+      ),
     );
   }
 

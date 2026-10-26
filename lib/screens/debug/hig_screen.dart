@@ -1,8 +1,8 @@
 // ignore: fcheck_hardcoded_strings
 // A developer reference: its strings name code styles, not user-facing copy.
 
-import 'package:cards/gen/l10n/app_localizations.dart';
 import 'package:cards/models/app/constants_layout.dart';
+import 'package:cards/models/app/hig.dart';
 import 'package:cards/widgets/buttons/my_button_rectangle.dart';
 import 'package:cards/widgets/buttons/my_button_round.dart';
 import 'package:cards/widgets/helpers/screen.dart';
@@ -30,7 +30,7 @@ class HigScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Screen(
-      title: AppLocalizations.of(context).higTitle,
+      title: higTitle,
       isWaiting: false,
       child: Center(
         child: ConstrainedBox(
@@ -40,7 +40,6 @@ class HigScreen extends StatelessWidget {
           child: ListView(
             padding: const EdgeInsets.all(ConstLayout.paddingL),
             children: [
-              _buildSectionHeader('Text · 5 shapes × 4 colors'),
               ...TextShape.values.map(_buildTextShapeRow),
               _buildSectionHeader('Buttons · MyButtonRectangle'),
               ..._rectangleButtons().entries.map(
@@ -96,8 +95,18 @@ class HigScreen extends StatelessWidget {
   /// Builds one shape: its widget name, size and weight, then a sample in
   /// each of the four colors.
   Widget _buildTextShapeRow(TextShape shape) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: ConstLayout.paddingL),
+    // Each shape sits on its own semi-transparent panel.
+    return Container(
+      margin: const EdgeInsets.only(bottom: ConstLayout.paddingL),
+      padding: const EdgeInsets.all(ConstLayout.paddingL),
+      decoration: BoxDecoration(
+        color: Colors.black.withAlpha(ConstLayout.alphaM),
+        borderRadius: BorderRadius.circular(ConstLayout.radiusL),
+        border: Border.all(
+          color: Colors.white.withAlpha(ConstLayout.alphaH),
+          width: ConstLayout.strokeXXS,
+        ),
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -132,6 +141,10 @@ class HigScreen extends StatelessWidget {
         onTap: () {},
         child: const TextLabel('Secondary'),
       ),
+      '.info': MyButtonRectangle.info(
+        onTap: () {},
+        child: const TextLabel('Info'),
+      ),
       '.warning': MyButtonRectangle.warning(
         onTap: () {},
         child: const TextLabel('Warning'),
@@ -139,10 +152,6 @@ class HigScreen extends StatelessWidget {
       '.danger': MyButtonRectangle.danger(
         onTap: () {},
         child: const TextLabel('Danger'),
-      ),
-      '.action': MyButtonRectangle.action(
-        onTap: () {},
-        child: const TextLabel('Action'),
       ),
       'disabled (onTap: null)': const MyButtonRectangle(
         onTap: null,

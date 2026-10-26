@@ -7,7 +7,6 @@ import 'package:cards/models/game/table_service.dart';
 import 'package:cards/screens/leaderboard/leaderboard_screen.dart';
 import 'package:cards/screens/tables/lobby_screen.dart';
 import 'package:cards/screens/tables/start_table_screen.dart';
-import 'package:cards/widgets/helpers/wizard_footer.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -38,7 +37,6 @@ Future<void> _startInPerson(
   List<String> others,
 ) async {
   await tester.tap(find.byKey(Key('gameType.${gameType.name}')));
-  await tester.tap(find.text('Next'));
   await _settle(tester);
   expect(find.text('Who is playing?'), findsOneWidget);
   await tester.enterText(
@@ -50,12 +48,7 @@ Future<void> _startInPerson(
   );
   await tester.testTextInput.receiveAction(TextInputAction.done);
   await _settle(tester);
-  await tester.tap(
-    find.descendant(
-      of: find.byType(WizardFooter),
-      matching: find.text('Start a Score Sheet'),
-    ),
-  );
+  await tester.tap(find.byKey(const Key('startTable.startSheet')));
   await _settle(tester);
 }
 
@@ -86,7 +79,6 @@ void main() {
     await _settle(tester);
 
     await tester.tap(find.byKey(const Key('gameType.skyjo')));
-    await tester.tap(find.text('Next'));
     await _settle(tester);
     expect(find.text('You have no tables for this game yet.'), findsOneWidget);
 
@@ -198,7 +190,7 @@ void main() {
         _app(const StartTableScreen(cards: CardMedium.physical)),
       );
       await _settle(tester);
-      await tester.tap(find.text('Next'));
+      await tester.tap(find.byKey(const Key('gameType.frenchCards9')));
       await _settle(tester);
       expect(find.text('1 player'), findsOneWidget);
       expect(find.byKey(const Key('startTable.qrCode')), findsNothing);
@@ -221,4 +213,42 @@ void main() {
       expect(find.text('BOB'), findsNothing);
     },
   );
+
+  testWidgets('tapping a game type moves on, back returns to it', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      _app(const StartTableScreen(cards: CardMedium.virtual)),
+    );
+    await _settle(tester);
+    expect(find.byIcon(Icons.radio_button_unchecked), findsNothing);
+    expect(find.byIcon(Icons.chevron_right), findsNWidgets(2));
+
+    await tester.tap(find.byKey(const Key('gameType.skyjo')));
+    await _settle(tester);
+    expect(find.text('Where are you playing?'), findsOneWidget);
+
+    await tester.tap(find.byType(BackButton));
+    await _settle(tester);
+    expect(find.text('What type of game?'), findsOneWidget);
+    expect(find.byType(StartTableScreen), findsOneWidget);
+  });
+
+  testWidgets('step lists scroll to the bottom edge in phone landscape', (
+    WidgetTester tester,
+  ) async {
+    tester.view.physicalSize = const Size(844, 390);
+    tester.view.devicePixelRatio = 1.0;
+    tester.view.padding = const FakeViewPadding(bottom: 21);
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      _app(const StartTableScreen(cards: CardMedium.virtual)),
+    );
+    await _settle(tester);
+    await tester.tap(find.byKey(const Key('gameType.skyjo')));
+    await _settle(tester);
+
+    expect(tester.getRect(find.byType(SingleChildScrollView)).bottom, 390);
+    expect(find.text('Step 2 of 2'), findsNothing);
+  });
 }

@@ -24,9 +24,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appTitle => 'VTeam Cards';
 
   @override
-  String get back => 'Back';
-
-  @override
   String get backendUnreachable =>
       'Can\'t reach the game server. Showing what is available offline.';
 
@@ -40,9 +37,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cardsTitle => 'Cards';
-
-  @override
-  String get changePlayMode => 'Change how you play';
 
   @override
   String get chooseTableHint =>
@@ -234,9 +228,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get googleSignInFailed => 'Google sign-in failed.';
 
   @override
-  String get higTitle => 'HIG Styles';
-
-  @override
   String get identityChangeableLater => 'You can change this later';
 
   @override
@@ -387,9 +378,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get newTableForThisGroup =>
       'New table for this group. Its name is yours to change.';
-
-  @override
-  String get next => 'Next';
 
   @override
   String get noCardsAvailableToDraw => 'No cards available to draw!';
@@ -681,12 +669,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get whoIsPlayingTitle => 'Who is playing?';
-
-  @override
-  String get wizardStepOneOfTwo => 'Step 1 of 2';
-
-  @override
-  String get wizardStepTwoOfTwo => 'Step 2 of 2';
 
   @override
   String get youAreDone => 'You are done.';

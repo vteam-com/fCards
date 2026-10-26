@@ -1,8 +1,13 @@
 import 'package:cards/models/app/app_theme.dart';
+import 'package:cards/models/app/constants_animation.dart';
 import 'package:cards/models/app/constants_layout.dart';
 import 'package:flutter/material.dart';
 
-/// A base widget for glass-like buttons with blur and ripple effects.
+/// A base widget for glass-like buttons: a pill (or a circle when [isRound])
+/// with a lightly transparent gradient, a thin white rim and a ripple.
+///
+/// An [isOutlined] button is a rim on a nearly clear fill. A button without
+/// [onTap] is disabled: grey, with its content dimmed.
 class MyButton extends StatelessWidget {
   /// Creates a [MyButton].
   const MyButton({
@@ -11,35 +16,17 @@ class MyButton extends StatelessWidget {
     required this.child,
     this.width,
     this.height,
-    this.borderRadius,
     this.padding = EdgeInsets.zero,
     this.isRound = false,
-    this.isAction = false,
+    this.isOutlined = false,
     this.gradientTop,
     this.gradientBottom,
   });
 
-  /// Creates a [MyButton] with a more transparent background for primary actions.
-  const MyButton.action({
-    super.key,
-    required this.onTap,
-    required this.child,
-    this.width,
-    this.height,
-    this.borderRadius = ConstLayout.radiusL,
-    this.padding = EdgeInsets.zero,
-    this.isRound = false,
-    this.gradientTop,
-    this.gradientBottom,
-  }) : isAction = true;
-
-  /// The corner radius of the button (ignored if [isRound] is true).
-  final double? borderRadius;
-
   /// The widget displayed at the center of the button.
   final Widget child;
 
-  /// Custom gradient top color (overrides default).
+  /// Custom gradient bottom color (overrides default).
   final Color? gradientBottom;
 
   /// Custom gradient top color (overrides default).
@@ -48,8 +35,8 @@ class MyButton extends StatelessWidget {
   /// The height of the button.
   final double? height;
 
-  /// Whether this button should use the action style (more transparent).
-  final bool isAction;
+  /// Whether the button is drawn as an outline on a nearly clear fill.
+  final bool isOutlined;
 
   /// Whether the button should be perfectly round (circular).
   final bool isRound;
@@ -65,72 +52,86 @@ class MyButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final shape = isRound ? BoxShape.circle : BoxShape.rectangle;
-    final radius = isRound
-        ? null
-        : BorderRadius.circular(borderRadius ?? ConstLayout.radiusM);
-
-    final Color baseTopColor = gradientTop ?? AppTheme.buttonGradientTop;
-    final Color baseBottomColor =
-        gradientBottom ?? AppTheme.buttonGradientBottom;
-    final Color topColor = isAction
-        ? AppTheme.buttonActionGradientTop
-        : baseTopColor;
-    final Color bottomColor = isAction
-        ? AppTheme.buttonActionGradientBottom
-        : baseBottomColor.withAlpha(ConstLayout.alphaL);
-    final LinearGradient backgroundGradient = AppTheme.surfaceGradient(
-      topColor: topColor,
-      bottomColor: bottomColor,
-      softenBottom: false,
+    final bool isEnabled = onTap != null;
+    final bool showOutline = isOutlined && isEnabled;
+    // A stadium keeps fully rounded ends whatever the button's size.
+    final BorderSide rim = BorderSide(
+      color: Colors.white.withAlpha(
+        showOutline ? ConstAnimation.buttonOutlineRimAlpha : ConstLayout.alphaM,
+      ),
+      width: showOutline ? ConstLayout.strokeXS : ConstLayout.strokeXXS,
     );
+    final OutlinedBorder shape = isRound
+        ? CircleBorder(side: rim)
+        : StadiumBorder(side: rim);
+    final LinearGradient backgroundGradient = _gradient(showOutline, isEnabled);
 
     return Padding(
       padding: padding,
       child: SizedBox(
         width: width,
         height: height,
-        child: ClipRRect(
-          borderRadius: radius ?? BorderRadius.zero,
-          clipBehavior: isRound ? Clip.antiAlias : Clip.hardEdge,
-          child: Stack(
-            children: [
-              // Frosted layer and Content
-              Container(
-                width: width,
-                height: height,
-                decoration: BoxDecoration(
-                  shape: shape,
-                  borderRadius: radius,
-                  gradient: backgroundGradient,
-                  border: Border.all(
-                    color: Colors.white.withAlpha(ConstLayout.alphaM),
-                    width: ConstLayout.strokeXXS,
-                  ),
-                ),
-                child: Material(
-                  type: MaterialType.transparency,
-                  child: InkWell(
-                    enableFeedback: onTap != null,
-                    onTap: onTap,
-                    splashColor: Colors.white.withAlpha(ConstLayout.alphaL),
-                    highlightColor: Colors.white.withAlpha(ConstLayout.alphaL),
-                    borderRadius: radius,
-                    customBorder: isRound ? const CircleBorder() : null,
-                    // Labels that wrap stay centered line by line.
-                    child: Center(
-                      child: DefaultTextStyle.merge(
-                        textAlign: TextAlign.center,
-                        child: child,
-                      ),
+        child: ClipPath(
+          clipper: ShapeBorderClipper(shape: shape),
+          clipBehavior: Clip.antiAlias,
+          child: DecoratedBox(
+            decoration: ShapeDecoration(
+              shape: shape,
+              gradient: backgroundGradient,
+            ),
+            child: Material(
+              type: MaterialType.transparency,
+              child: InkWell(
+                enableFeedback: onTap != null,
+                onTap: onTap,
+                splashColor: Colors.white.withAlpha(ConstLayout.alphaL),
+                highlightColor: Colors.white.withAlpha(ConstLayout.alphaL),
+                customBorder: shape,
+                // Labels that wrap stay centered line by line.
+                child: Center(
+                  child: Opacity(
+                    opacity: isEnabled ? 1 : ConstAnimation.disabledOpacity,
+                    child: DefaultTextStyle.merge(
+                      textAlign: TextAlign.center,
+                      child: child,
                     ),
                   ),
                 ),
               ),
-            ],
+            ),
           ),
         ),
       ),
+    );
+  }
+
+  /// Background: solid grey when disabled, nearly clear when outlined, otherwise
+  /// the button's colors, lightly transparent.
+  LinearGradient _gradient(bool showOutline, bool isEnabled) {
+    if (showOutline) {
+      final Color clear = Colors.white.withAlpha(
+        ConstAnimation.buttonOutlineFillAlpha,
+      );
+      return AppTheme.surfaceGradient(
+        topColor: clear,
+        bottomColor: clear,
+        softenBottom: false,
+      );
+    }
+    final Color top = isEnabled
+        ? gradientTop ?? AppTheme.buttonGradientTop
+        : AppTheme.buttonDisabledTop;
+    final Color bottom = isEnabled
+        ? gradientBottom ?? AppTheme.buttonGradientBottom
+        : AppTheme.buttonDisabledBottom;
+    // Disabled grey is solid so the table top cannot tint it.
+    final int alpha = isEnabled
+        ? ConstAnimation.buttonGradientAlpha
+        : ConstLayout.alphaFull;
+    return AppTheme.surfaceGradient(
+      topColor: top.withAlpha(alpha),
+      bottomColor: bottom.withAlpha(alpha),
+      softenBottom: false,
     );
   }
 }

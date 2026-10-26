@@ -7,7 +7,6 @@
   "@appTitle": {
     "description": "DO NOT TRANSLATE. This is the official brand name."
   },
-  "back": "Voltar",
   "backendUnreachable": "Não foi possível ligar ao servidor do jogo. A mostrar o que está disponível offline.",
   "cancel": "Cancelar",
   "cardCountTooltip": "{count}\\ncartas",
@@ -22,7 +21,6 @@
   "@cardsTitle": {
     "description": "DO NOT TRANSLATE."
   },
-  "changePlayMode": "Mudar modo de jogo",
   "chooseTableHint": "Reabra uma mesa para jogar com o mesmo grupo, ou comece uma nova.",
   "chooseTableTitle": "Onde estão a jogar?",
   "clearScores": "Limpar pontuacoes",
@@ -115,7 +113,6 @@
   "golf9Cards": "9 Cartas",
   "golf9CardsFull": "Golf 9 Cartas",
   "googleSignInFailed": "Falha ao iniciar sessao com Google.",
-  "higTitle": "Estilos HIG",
   "identityChangeableLater": "Podes alterar isto mais tarde",
   "identityFirstSubtitle": "Os outros veem este nome na mesa.",
   "identityFirstTitle": "Quem es?",
@@ -186,7 +183,6 @@
   "newGame": "Novo jogo",
   "newTable": "Mesa nova",
   "newTableForThisGroup": "Mesa nova para este grupo. Pode mudar-lhe o nome.",
-  "next": "Seguinte",
   "noCardsAvailableToDraw": "Nao ha cartas disponiveis para tirar.",
   "noOne": "Ninguem",
   "noOpenTables": "Não há mesas abertas neste momento.",
@@ -323,8 +319,6 @@
   "whoIsPlayingHint": "Adicione todos os jogadores. Vamos encontrar a vossa mesa para este jogo ou criar uma nova.",
   "whoIsPlayingQrHint": "Quem digitalizar junta-se a esta folha. Também pode escrever nomes abaixo.",
   "whoIsPlayingTitle": "Quem está a jogar?",
-  "wizardStepOneOfTwo": "Passo 1 de 2",
-  "wizardStepTwoOfTwo": "Passo 2 de 2",
   "youAreDone": "Terminaste.",
   "youIndicator": "TU>"
 }

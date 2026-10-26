@@ -11,6 +11,20 @@ class ConstAnimation {
   /// Opacity for the white border around glass elements.
   static const double borderOpacity = 0.5;
 
+  /// Alpha of the button gradient: lightly transparent so the table top
+  /// shows through (144 of 255).
+  static const int buttonGradientAlpha = 144;
+
+  /// Alpha of an outlined button's fill: nearly clear, so only its rim reads
+  /// (21 of 255).
+  static const int buttonOutlineFillAlpha = 21;
+
+  /// Alpha of an outlined button's rim (144 of 255).
+  static const int buttonOutlineRimAlpha = 144;
+
+  /// Opacity of a disabled button's content (Material's disabled opacity).
+  static const double disabledOpacity = 0.38;
+
   /// Opacity for the semi-transparent black background.
   static const double blackBackgroundOpacity = 0.12;
 

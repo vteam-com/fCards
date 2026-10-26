@@ -24,9 +24,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get appTitle => 'VTeam Cards';
 
   @override
-  String get back => 'Voltar';
-
-  @override
   String get backendUnreachable =>
       'Não foi possível ligar ao servidor do jogo. A mostrar o que está disponível offline.';
 
@@ -40,9 +37,6 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get cardsTitle => 'Cards';
-
-  @override
-  String get changePlayMode => 'Mudar modo de jogo';
 
   @override
   String get chooseTableHint =>
@@ -236,9 +230,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get googleSignInFailed => 'Falha ao iniciar sessao com Google.';
 
   @override
-  String get higTitle => 'Estilos HIG';
-
-  @override
   String get identityChangeableLater => 'Podes alterar isto mais tarde';
 
   @override
@@ -390,9 +381,6 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get newTableForThisGroup =>
       'Mesa nova para este grupo. Você pode mudar o nome dela.';
-
-  @override
-  String get next => 'Seguinte';
 
   @override
   String get noCardsAvailableToDraw => 'Nao ha cartas disponiveis para tirar.';
@@ -691,12 +679,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get whoIsPlayingTitle => 'Quem está jogando?';
 
   @override
-  String get wizardStepOneOfTwo => 'Passo 1 de 2';
-
-  @override
-  String get wizardStepTwoOfTwo => 'Passo 2 de 2';
-
-  @override
   String get youAreDone => 'Terminaste.';
 
   @override
@@ -723,9 +705,6 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   String get appTitle => 'VTeam Cards';
 
   @override
-  String get back => 'Voltar';
-
-  @override
   String get backendUnreachable =>
       'Não foi possível ligar ao servidor do jogo. A mostrar o que está disponível offline.';
 
@@ -739,9 +718,6 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get cardsTitle => 'Cards';
-
-  @override
-  String get changePlayMode => 'Mudar modo de jogo';
 
   @override
   String get chooseTableHint =>
@@ -935,9 +911,6 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   String get googleSignInFailed => 'Falha ao iniciar sessao com Google.';
 
   @override
-  String get higTitle => 'Estilos HIG';
-
-  @override
   String get identityChangeableLater => 'Podes alterar isto mais tarde';
 
   @override
@@ -1089,9 +1062,6 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   @override
   String get newTableForThisGroup =>
       'Mesa nova para este grupo. Pode mudar-lhe o nome.';
-
-  @override
-  String get next => 'Seguinte';
 
   @override
   String get noCardsAvailableToDraw => 'Nao ha cartas disponiveis para tirar.';
@@ -1388,12 +1358,6 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get whoIsPlayingTitle => 'Quem está a jogar?';
-
-  @override
-  String get wizardStepOneOfTwo => 'Passo 1 de 2';
-
-  @override
-  String get wizardStepTwoOfTwo => 'Passo 2 de 2';
 
   @override
   String get youAreDone => 'Terminaste.';

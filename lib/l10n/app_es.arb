@@ -7,7 +7,6 @@
   "@appTitle": {
     "description": "DO NOT TRANSLATE. This is the official brand name."
   },
-  "back": "Atras",
   "backendUnreachable": "No se puede conectar con el servidor del juego. Se muestra lo disponible sin conexión.",
   "cancel": "Cancelar",
   "cardCountTooltip": "{count}\\ncartas",
@@ -22,7 +21,6 @@
   "@cardsTitle": {
     "description": "DO NOT TRANSLATE."
   },
-  "changePlayMode": "Cambiar modo de juego",
   "chooseTableHint": "Vuelve a abrir una mesa para jugar con el mismo grupo, o empieza una nueva.",
   "chooseTableTitle": "¿Dónde jugáis?",
   "clearScores": "Borrar puntuaciones",
@@ -115,7 +113,6 @@
   "golf9Cards": "9 Cartas",
   "golf9CardsFull": "Golf 9 Cartas",
   "googleSignInFailed": "Fallo el inicio de sesion con Google.",
-  "higTitle": "Estilos HIG",
   "identityChangeableLater": "Puedes cambiar esto mas tarde",
   "identityFirstSubtitle": "Los demas veran este nombre en la mesa.",
   "identityFirstTitle": "Quien eres?",
@@ -186,7 +183,6 @@
   "newGame": "Nueva partida",
   "newTable": "Mesa nueva",
   "newTableForThisGroup": "Mesa nueva para este grupo. Puedes cambiarle el nombre.",
-  "next": "Siguiente",
   "noCardsAvailableToDraw": "No hay cartas disponibles para robar.",
   "noOne": "Nadie",
   "noOpenTables": "No hay mesas abiertas ahora mismo.",
@@ -323,8 +319,6 @@
   "whoIsPlayingHint": "Añade a todos los jugadores. Buscaremos vuestra mesa para este juego o crearemos una nueva.",
   "whoIsPlayingQrHint": "Quien escanee se une a esta hoja. También puedes escribir nombres abajo.",
   "whoIsPlayingTitle": "¿Quién juega?",
-  "wizardStepOneOfTwo": "Paso 1 de 2",
-  "wizardStepTwoOfTwo": "Paso 2 de 2",
   "youAreDone": "Has terminado.",
   "youIndicator": "TU>"
 }

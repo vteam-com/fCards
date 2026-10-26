@@ -23,7 +23,7 @@ void main() {
     );
     await tester.pump();
 
-    expect(find.text('HIG Styles'), findsOneWidget);
+    expect(find.text('HIG'), findsOneWidget);
     expect(find.textContaining('TextHero'), findsOneWidget);
 
     // Scroll through the whole list so every sample is laid out.

@@ -368,7 +368,7 @@ Widget _buildCorrectionDialogContent({
                               ),
                               SizedBox(
                                 width: gridMetrics.cardWidth,
-                                child: MyButtonRectangle.action(
+                                child: MyButtonRectangle.secondary(
                                   width: gridMetrics.cardWidth,
                                   height: gridMetrics.cardHeight,
                                   onTap: () =>

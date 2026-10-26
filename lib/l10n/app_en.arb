@@ -7,7 +7,6 @@
   "@appTitle": {
     "description": "DO NOT TRANSLATE. This is the official brand name."
   },
-  "back": "Back",
   "backendUnreachable": "Can't reach the game server. Showing what is available offline.",
   "@backendUnreachable": {
     "description": "Banner shown on every screen while the backend does not answer requests."
@@ -25,7 +24,6 @@
   "@cardsTitle": {
     "description": "DO NOT TRANSLATE."
   },
-  "changePlayMode": "Change how you play",
   "chooseTableHint": "Reopen a table to play with the same group, or start a new one.",
   "chooseTableTitle": "Where are you playing?",
   "clearScores": "Clear scores",
@@ -124,10 +122,6 @@
   "golf9Cards": "9 Cards",
   "golf9CardsFull": "Golf 9 Cards",
   "googleSignInFailed": "Google sign-in failed.",
-  "higTitle": "HIG Styles",
-  "@higTitle": {
-    "description": "Debug-only screen listing the app text and button styles."
-  },
   "identityChangeableLater": "You can change this later",
   "identityFirstSubtitle": "Others see this name at the table.",
   "identityFirstTitle": "Who are you?",
@@ -233,7 +227,6 @@
   "newGame": "New Game",
   "newTable": "New Table",
   "newTableForThisGroup": "New table for this group. Its name is yours to change.",
-  "next": "Next",
   "noCardsAvailableToDraw": "No cards available to draw!",
   "noOne": "No one",
   "noOpenTables": "No open tables right now.",
@@ -386,8 +379,6 @@
   "whoIsPlayingHint": "Add everyone at the table. We'll find your table for this game, or start a new one.",
   "whoIsPlayingQrHint": "Players who scan join this sheet. You can also type names below.",
   "whoIsPlayingTitle": "Who is playing?",
-  "wizardStepOneOfTwo": "Step 1 of 2",
-  "wizardStepTwoOfTwo": "Step 2 of 2",
   "youAreDone": "You are done.",
   "youIndicator": "YOU>"
 }

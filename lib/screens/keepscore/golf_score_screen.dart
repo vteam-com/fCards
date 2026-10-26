@@ -198,18 +198,21 @@ class _GolfScoreScreenState extends State<GolfScoreScreen> {
             if (model.playerNames.isNotEmpty)
               MyButtonRectangle.menu(
                 label: localizations.saveResultAndNewGame,
+                showChevron: false,
                 icon: Icons.emoji_events,
                 onTap: () =>
                     Navigator.of(sheetContext).pop(_NewGameAction.saveResult),
               ),
             MyButtonRectangle.menu(
               label: localizations.clearScores,
+              showChevron: false,
               icon: Icons.clear,
               onTap: () =>
                   Navigator.of(sheetContext).pop(_NewGameAction.clearScores),
             ),
             MyButtonRectangle.menu(
               label: localizations.startNewGameWithQr,
+              showChevron: false,
               icon: Icons.qr_code,
               onTap: () =>
                   Navigator.of(sheetContext).pop(_NewGameAction.startWithQr),

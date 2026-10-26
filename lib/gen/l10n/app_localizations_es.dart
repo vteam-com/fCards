@@ -24,9 +24,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get appTitle => 'VTeam Cards';
 
   @override
-  String get back => 'Atras';
-
-  @override
   String get backendUnreachable =>
       'No se puede conectar con el servidor del juego. Se muestra lo disponible sin conexión.';
 
@@ -40,9 +37,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get cardsTitle => 'Cards';
-
-  @override
-  String get changePlayMode => 'Cambiar modo de juego';
 
   @override
   String get chooseTableHint =>
@@ -238,9 +232,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get googleSignInFailed => 'Fallo el inicio de sesion con Google.';
 
   @override
-  String get higTitle => 'Estilos HIG';
-
-  @override
   String get identityChangeableLater => 'Puedes cambiar esto mas tarde';
 
   @override
@@ -393,9 +384,6 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get newTableForThisGroup =>
       'Mesa nueva para este grupo. Puedes cambiarle el nombre.';
-
-  @override
-  String get next => 'Siguiente';
 
   @override
   String get noCardsAvailableToDraw => 'No hay cartas disponibles para robar.';
@@ -694,12 +682,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get whoIsPlayingTitle => '¿Quién juega?';
-
-  @override
-  String get wizardStepOneOfTwo => 'Paso 1 de 2';
-
-  @override
-  String get wizardStepTwoOfTwo => 'Paso 2 de 2';
 
   @override
   String get youAreDone => 'Has terminado.';

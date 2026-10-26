@@ -89,6 +89,10 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
         title: localizations.appTitle,
         isWaiting: _step == _WelcomeStep.loading || _isBusy,
         showVersion: true,
+        // The detail steps go back to the play mode choice.
+        onBack: _isPlayModeDetailStep
+            ? () => _showStep(_WelcomeStep.playMode)
+            : null,
         child: LayoutBuilder(
           builder: (_, BoxConstraints constraints) {
             return SingleChildScrollView(
@@ -111,29 +115,6 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
             );
           },
         ),
-      ),
-    );
-  }
-
-  /// Builds a "back to play mode" button shown under the detail steps.
-  Widget _buildChangePlayModeButton(AppLocalizations localizations) {
-    final ColorScheme colorScheme = Theme.of(context).colorScheme;
-    return MyButtonRectangle.secondary(
-      key: const Key('welcome.changePlayMode'),
-      width: double.infinity,
-      height: ConstLayout.dialogButtonHeight,
-      onTap: () => _showStep(_WelcomeStep.playMode),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        spacing: ConstLayout.sizeS,
-        children: [
-          Icon(
-            Icons.arrow_back,
-            size: ConstLayout.iconS,
-            color: colorScheme.onSurface,
-          ),
-          TextLabel(localizations.changePlayMode),
-        ],
       ),
     );
   }
@@ -251,8 +232,6 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
           subLabel: localizations.scanCardHint,
           onTap: () => Navigator.pushNamed(context, '/scan'),
         ),
-        SizedBox(height: ConstLayout.sizeXL),
-        _buildChangePlayModeButton(localizations),
       ],
     );
   }
@@ -317,8 +296,6 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
           subLabel: localizations.identityJoinHint,
           onTap: () => Navigator.pushNamed(context, '/join'),
         ),
-        SizedBox(height: ConstLayout.sizeXL),
-        _buildChangePlayModeButton(localizations),
       ],
     );
   }

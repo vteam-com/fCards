@@ -12,7 +12,6 @@ import 'package:cards/screens/tables/who_is_playing_step.dart';
 import 'package:cards/widgets/buttons/my_button_rectangle.dart';
 import 'package:cards/widgets/buttons/my_button_round.dart';
 import 'package:cards/widgets/helpers/screen.dart';
-import 'package:cards/widgets/helpers/wizard_footer.dart';
 import 'package:cards/widgets/tables/game_type_option.dart';
 import 'package:cards/widgets/tables/rename_table_dialog.dart';
 import 'package:cards/widgets/text/app_text.dart';
@@ -58,72 +57,88 @@ class _StartTableScreenState extends State<StartTableScreen> {
   @override
   Widget build(BuildContext context) {
     final AppLocalizations localizations = AppLocalizations.of(context);
-    return Screen(
-      isWaiting: _busy,
-      title: _isPhysical
-          ? localizations.startScoreSheet
-          : localizations.startTable,
-      child: Padding(
-        padding: const EdgeInsets.all(ConstLayout.paddingM),
-        child: Column(
-          children: [
-            Expanded(
-              child: _onSecondStep && _isPhysical
-                  ? SingleChildScrollView(
-                      child: Center(
-                        child: ConstrainedBox(
-                          constraints: const BoxConstraints(
-                            maxWidth: ConstLayout.mainMenuMaxWidth,
+    // The lists scroll to the bottom edge of the screen instead of being cut
+    // off above it; their padding lets the last item clear the home
+    // indicator.
+    final double bottomClearance =
+        MediaQuery.paddingOf(context).bottom + ConstLayout.paddingM;
+    final EdgeInsets scrollPadding = EdgeInsets.only(bottom: bottomClearance);
+    // Back on step 2 returns to step 1, from the app bar or the system.
+    return PopScope(
+      canPop: !_onSecondStep,
+      onPopInvokedWithResult: (bool didPop, Object? _) {
+        if (!didPop) {
+          _backToGameType();
+        }
+      },
+      child: Screen(
+        isWaiting: _busy,
+        title: _isPhysical
+            ? localizations.startScoreSheet
+            : localizations.startTable,
+        onBack: _onSecondStep ? _backToGameType : null,
+        extendBodyToBottomEdge: true,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(
+            ConstLayout.paddingM,
+            ConstLayout.paddingM,
+            ConstLayout.paddingM,
+            0,
+          ),
+          child: Column(
+            spacing: ConstLayout.sizeM,
+            children: [
+              Expanded(
+                child: _onSecondStep && _isPhysical
+                    ? SingleChildScrollView(
+                        padding: scrollPadding,
+                        child: Center(
+                          child: ConstrainedBox(
+                            constraints: const BoxConstraints(
+                              maxWidth: ConstLayout.mainMenuMaxWidth,
+                            ),
+                            child: WhoIsPlayingStep(
+                              gameType: _gameType,
+                              onChanged: (PlayerSelection selection) =>
+                                  setState(() => _selection = selection),
+                            ),
                           ),
-                          child: WhoIsPlayingStep(
-                            gameType: _gameType,
-                            onChanged: (PlayerSelection selection) =>
-                                setState(() => _selection = selection),
+                        ),
+                      )
+                    : Center(
+                        child: SingleChildScrollView(
+                          padding: scrollPadding,
+                          child: ConstrainedBox(
+                            constraints: const BoxConstraints(
+                              maxWidth: ConstLayout.mainMenuMaxWidth,
+                            ),
+                            child: _onSecondStep
+                                ? _buildTableStep(localizations)
+                                : _buildGameTypeStep(localizations),
                           ),
                         ),
                       ),
-                    )
-                  : Center(
-                      child: SingleChildScrollView(
-                        child: ConstrainedBox(
-                          constraints: const BoxConstraints(
-                            maxWidth: ConstLayout.mainMenuMaxWidth,
-                          ),
-                          child: _onSecondStep
-                              ? _buildTableStep(localizations)
-                              : _buildGameTypeStep(localizations),
-                        ),
-                      ),
-                    ),
-            ),
-            WizardFooter(
-              backLabel: localizations.back,
-              onBack: _onSecondStep
-                  ? () => setState(() => _onSecondStep = false)
-                  : () => Navigator.pop(context),
-              primaryLabel: _onSecondStep && _isPhysical
-                  ? localizations.startScoreSheet
-                  : localizations.next,
-              isPrimaryEnabled:
-                  !_onSecondStep || (_isPhysical && _playersReady),
-              onForward: !_onSecondStep
-                  ? (_isPhysical ? _showPlayers : _showTables)
-                  : _isPhysical && _playersReady
-                  ? _openSheet
-                  : null,
-            ),
-          ],
+              ),
+              if (_onSecondStep && _isPhysical)
+                Padding(
+                  padding: EdgeInsets.only(bottom: bottomClearance),
+                  child: _buildStartSheetButton(localizations),
+                ),
+            ],
+          ),
         ),
       ),
     );
   }
+
+  /// Returns from step 2 to the game type.
+  void _backToGameType() => setState(() => _onSecondStep = false);
 
   /// Builds step 1: the game type.
   Widget _buildGameTypeStep(AppLocalizations localizations) {
     return Column(
       spacing: ConstLayout.sizeM,
       children: [
-        _buildStepLabel(localizations.wizardStepOneOfTwo),
         TextHero(localizations.whatTypeOfGame, align: TextAlign.center),
         if (_hasSheetInProgress)
           MyButtonRectangle.menu(
@@ -135,16 +150,25 @@ class _StartTableScreenState extends State<StartTableScreen> {
         for (final GameStyles gameType in GameStyles.values)
           GameTypeOption(
             gameType: gameType,
-            selected: _gameType == gameType,
-            onTap: () => setState(() => _gameType = gameType),
+            onTap: () => _pickGameType(gameType),
           ),
       ],
     );
   }
 
-  /// Builds the small "Step n of 2" caption.
-  Widget _buildStepLabel(String label) =>
-      TextLabel(label, align: TextAlign.center, color: TextColor.accent);
+  /// Builds the score sheet's start button, dimmed until enough players.
+  Widget _buildStartSheetButton(AppLocalizations localizations) {
+    return ConstrainedBox(
+      constraints: const BoxConstraints(maxWidth: ConstLayout.mainMenuMaxWidth),
+      child: MyButtonRectangle.primary(
+        key: const Key('startTable.startSheet'),
+        width: double.infinity,
+        height: ConstLayout.dialogButtonHeight,
+        onTap: _playersReady ? _openSheet : null,
+        child: TextLabel(localizations.startScoreSheet),
+      ),
+    );
+  }
 
   /// Builds virtual-card step 2: a new table, or one of the player's tables
   /// of this game type.
@@ -153,7 +177,6 @@ class _StartTableScreenState extends State<StartTableScreen> {
     return Column(
       spacing: ConstLayout.sizeM,
       children: [
-        _buildStepLabel(localizations.wizardStepTwoOfTwo),
         TextHero(localizations.chooseTableTitle, align: TextAlign.center),
         TextBody(localizations.chooseTableHint, align: TextAlign.center),
         Row(
@@ -242,6 +265,16 @@ class _StartTableScreenState extends State<StartTableScreen> {
         sessionId: lobby?.id,
       ),
     );
+  }
+
+  /// Picks [gameType] and moves on to step 2.
+  void _pickGameType(GameStyles gameType) {
+    _gameType = gameType;
+    if (_isPhysical) {
+      _showPlayers();
+    } else {
+      _showTables();
+    }
   }
 
   bool get _playersReady =>

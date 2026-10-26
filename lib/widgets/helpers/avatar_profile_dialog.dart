@@ -2,6 +2,7 @@ import 'package:cards/gen/l10n/app_localizations.dart';
 import 'package:cards/models/app/app_theme.dart';
 import 'package:cards/models/app/auth_service.dart';
 import 'package:cards/models/app/constants_layout.dart';
+import 'package:cards/models/app/hig.dart';
 import 'package:cards/models/app/locale_controller.dart';
 import 'package:cards/models/game/leaderboard_entry.dart';
 import 'package:cards/models/game/leaderboard_service.dart';
@@ -191,7 +192,7 @@ class _AvatarProfileDialogState extends State<AvatarProfileDialog> {
                     child: _buildButtonLabel(
                       colorScheme,
                       icon: Icons.style,
-                      label: localizations.higTitle,
+                      label: higTitle,
                     ),
                   ),
 
@@ -427,9 +428,7 @@ class _AvatarProfileDialogState extends State<AvatarProfileDialog> {
                 return AppTheme.buttonPrimaryTop;
               }
 
-              return AppTheme.buttonSecondaryBottom.withAlpha(
-                ConstLayout.alphaL,
-              );
+              return AppTheme.buttonInfoBottom.withAlpha(ConstLayout.alphaL);
             }),
             overlayColor: WidgetStateProperty.resolveWith<Color>((
               Set<WidgetState> states,
