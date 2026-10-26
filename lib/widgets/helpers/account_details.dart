@@ -1,10 +1,10 @@
 import 'package:cards/gen/l10n/app_localizations.dart';
-import 'package:cards/models/app/app_theme.dart';
 import 'package:cards/models/app/constants_layout.dart';
 import 'package:cards/models/app/hig.dart';
 import 'package:cards/models/app/locale_controller.dart';
 import 'package:cards/models/game/leaderboard_entry.dart';
 import 'package:cards/models/game/leaderboard_service.dart';
+import 'package:cards/widgets/buttons/app_selector_buttons.dart';
 import 'package:cards/widgets/buttons/my_button_rectangle.dart';
 import 'package:cards/widgets/helpers/app_panel.dart';
 import 'package:cards/widgets/helpers/player_avatar.dart';
@@ -21,8 +21,6 @@ const String _statsSeparator = ' · ';
 class _AccountDetailsConstants {
   static const double avatarRadius = 55.0; // Fibonacci number
   static const double buttonHeight = 55.0;
-  static const double languageSegmentMinWidth = 55.0;
-  static const int labelMaxLines = 2;
   static const int initialsSourcePartCount = 2;
   static const int percentScale = 100;
 }
@@ -228,97 +226,20 @@ class _AccountDetailsState extends State<AccountDetails> {
           Icons.translate,
           localizations.language,
         ),
-        SegmentedButton<String>(
-          showSelectedIcon: false,
-          segments: localeLabels.entries
-              .where(
-                (MapEntry<String, String> entry) =>
-                    availableLocaleTags.contains(entry.key),
-              )
-              .map(
-                (MapEntry<String, String> entry) => ButtonSegment<String>(
+        AppSelectorButtons<String>(
+          options: <AppSelectorOption<String>>[
+            for (final MapEntry<String, String> entry in localeLabels.entries)
+              if (availableLocaleTags.contains(entry.key))
+                (
                   value: entry.key,
-                  // Shape comes from the button's textStyle so the segment
-                  // keeps its selected and unselected colors.
-                  label: Text(
-                    entry.value,
-                    textAlign: TextAlign.center,
-                    maxLines: _AccountDetailsConstants.labelMaxLines,
-                    overflow: TextOverflow.ellipsis,
-                  ),
+                  // Flag and code on one line to fit the segment.
+                  label: entry.value.replaceAll('\n', ' '),
+                  icon: null,
+                  key: Key('account.language.${entry.key}'),
                 ),
-              )
-              .toList(),
-          selected: <String>{_currentLocaleTag},
-          onSelectionChanged: (Set<String> value) {
-            _changeLocale(value.first);
-          },
-          style: ButtonStyle(
-            textStyle: WidgetStatePropertyAll<TextStyle>(
-              appTextStyle(context, TextShape.label),
-            ),
-            padding: const WidgetStatePropertyAll<EdgeInsetsGeometry>(
-              EdgeInsets.symmetric(
-                horizontal: ConstLayout.paddingM,
-                vertical: ConstLayout.paddingL,
-              ),
-            ),
-            minimumSize: const WidgetStatePropertyAll<Size>(
-              Size(
-                _AccountDetailsConstants.languageSegmentMinWidth,
-                _AccountDetailsConstants.buttonHeight,
-              ),
-            ),
-            side: WidgetStateProperty.resolveWith<BorderSide>((
-              Set<WidgetState> states,
-            ) {
-              if (states.contains(WidgetState.selected)) {
-                return BorderSide(
-                  color: colorScheme.secondary,
-                  width: ConstLayout.strokeS,
-                );
-              }
-
-              return BorderSide(
-                color: colorScheme.secondary.withAlpha(ConstLayout.alphaM),
-                width: ConstLayout.strokeXS,
-              );
-            }),
-            shape: const WidgetStatePropertyAll<OutlinedBorder>(
-              RoundedRectangleBorder(
-                borderRadius: BorderRadius.all(
-                  Radius.circular(ConstLayout.radiusM),
-                ),
-              ),
-            ),
-            foregroundColor: WidgetStateProperty.resolveWith<Color>((
-              Set<WidgetState> states,
-            ) {
-              if (states.contains(WidgetState.selected)) {
-                return colorScheme.onPrimaryContainer;
-              }
-
-              return colorScheme.secondary;
-            }),
-            backgroundColor: WidgetStateProperty.resolveWith<Color>((
-              Set<WidgetState> states,
-            ) {
-              if (states.contains(WidgetState.selected)) {
-                return AppTheme.buttonPrimaryTop;
-              }
-
-              return AppTheme.buttonInfoBottom.withAlpha(ConstLayout.alphaL);
-            }),
-            overlayColor: WidgetStateProperty.resolveWith<Color>((
-              Set<WidgetState> states,
-            ) {
-              if (states.contains(WidgetState.pressed)) {
-                return colorScheme.secondary.withAlpha(ConstLayout.alphaH);
-              }
-
-              return Colors.transparent;
-            }),
-          ),
+          ],
+          selected: _currentLocaleTag,
+          onSelected: _changeLocale,
         ),
       ],
     );

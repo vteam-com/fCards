@@ -3,6 +3,7 @@
 
 import 'package:cards/models/app/constants_layout.dart';
 import 'package:cards/models/app/hig.dart';
+import 'package:cards/widgets/buttons/app_selector_buttons.dart';
 import 'package:cards/widgets/buttons/my_button_rectangle.dart';
 import 'package:cards/widgets/buttons/my_button_round.dart';
 import 'package:cards/widgets/helpers/app_divider.dart';
@@ -50,6 +51,23 @@ class HigScreen extends StatelessWidget {
               ..._rectangleButtons().entries.map(
                 (MapEntry<String, Widget> entry) =>
                     _buildButtonRow(entry.key, entry.value),
+              ),
+              _buildSectionHeader('Selectors · AppSelectorButtons'),
+              _buildButtonRow(
+                'two options, the first selected',
+                AppSelectorButtons<int>(
+                  options: const <AppSelectorOption<int>>[
+                    (value: 0, label: 'Global', icon: Icons.public, key: null),
+                    (
+                      value: 1,
+                      label: 'My Tables',
+                      icon: Icons.table_restaurant,
+                      key: null,
+                    ),
+                  ],
+                  selected: 0,
+                  onSelected: (int _) {},
+                ),
               ),
               _buildSectionHeader('Buttons · MyButtonRound'),
               ..._roundButtons().entries.map(

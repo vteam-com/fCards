@@ -59,10 +59,6 @@ class Screen extends StatefulWidget {
   /// When true, displays a loading indicator instead of the main content
   final bool isWaiting;
 
-  /// Whether the app bar shows the player's avatar, which opens their
-  /// account; false on the account screen itself.
-  final bool showAvatar;
-
   /// Replaces the app bar's back button action, for screens with steps that
   /// go back one step before leaving; null keeps the default back button.
   final VoidCallback? onBack;
@@ -72,6 +68,10 @@ class Screen extends StatefulWidget {
 
   /// Optional text shown on right side of app bar (e.g. user name)
   final String rightText;
+
+  /// Whether the app bar shows the player's avatar, which opens their
+  /// account; false on the account screen itself.
+  final bool showAvatar;
 
   /// Whether to show the app version in the app bar
   final bool showVersion;

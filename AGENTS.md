@@ -15,6 +15,7 @@ The visual identity of this app relies heavily on a classic casino table top car
   - **Preferred Widgets**:
     - `MyButtonRectangle`: Standard button for most actions.
     - `MyButtonRound`: Circular buttons (e.g., for icons).
+    - `AppSelectorButtons`: Segmented control for picking one of a few options (e.g., Global | My Tables, game type, language).
   - **Styling API**:
     - White border opacity: `ConstAnimation.borderOpacity`
     - Blur sigma: `ConstAnimation.blurSigma`

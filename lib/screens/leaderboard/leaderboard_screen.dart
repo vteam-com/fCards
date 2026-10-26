@@ -9,6 +9,7 @@ import 'package:cards/models/game/game_styles.dart';
 import 'package:cards/models/game/leaderboard_entry.dart';
 import 'package:cards/models/game/leaderboard_service.dart';
 import 'package:cards/models/game/table_service.dart';
+import 'package:cards/widgets/buttons/app_selector_buttons.dart';
 import 'package:cards/widgets/buttons/my_button_rectangle.dart';
 import 'package:cards/widgets/buttons/my_button_round.dart';
 import 'package:cards/widgets/helpers/app_bottom_sheet.dart';
@@ -242,46 +243,42 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
     );
   }
 
-  /// Builds the Global / My Tables switch.
+  /// Builds the Global / My Tables selector.
   Widget _buildScopeToggle(AppLocalizations localizations) {
-    return Row(
-      spacing: ConstLayout.sizeS,
-      children: [
-        Expanded(
-          child: _buildToggle(
-            label: localizations.leaderboardGlobal,
-            icon: Icons.public,
-            selected: _scope == _LeaderboardScope.global,
-            onTap: () => _update(() => _scope = _LeaderboardScope.global),
-          ),
+    return AppSelectorButtons<_LeaderboardScope>(
+      options: <AppSelectorOption<_LeaderboardScope>>[
+        (
+          value: _LeaderboardScope.global,
+          label: localizations.leaderboardGlobal,
+          icon: Icons.public,
+          key: null,
         ),
-        Expanded(
-          child: _buildToggle(
-            label: localizations.leaderboardTables,
-            icon: Icons.table_restaurant,
-            selected: _scope == _LeaderboardScope.tables,
-            onTap: () => _update(() => _scope = _LeaderboardScope.tables),
-          ),
+        (
+          value: _LeaderboardScope.tables,
+          label: localizations.leaderboardTables,
+          icon: Icons.table_restaurant,
+          key: null,
         ),
       ],
+      selected: _scope,
+      onSelected: (_LeaderboardScope scope) => _update(() => _scope = scope),
     );
   }
 
-  /// Builds the game type switch; the global board is always one game type.
+  /// Builds the game type selector; the global board is always one game type.
   Widget _buildStyleFilter(AppLocalizations localizations) {
-    return Row(
-      spacing: ConstLayout.sizeS,
-      children: [
+    return AppSelectorButtons<GameStyles>(
+      options: <AppSelectorOption<GameStyles>>[
         for (final GameStyles gameType in GameStyles.values)
-          Expanded(
-            child: _buildToggle(
-              key: Key('leaderboard.gameType.${gameType.name}'),
-              label: gameTypeLabel(gameType, localizations),
-              selected: _gameType == gameType,
-              onTap: () => _update(() => _gameType = gameType),
-            ),
+          (
+            value: gameType,
+            label: gameTypeLabel(gameType, localizations),
+            icon: null,
+            key: Key('leaderboard.gameType.${gameType.name}'),
           ),
       ],
+      selected: _gameType,
+      onSelected: (GameStyles gameType) => _update(() => _gameType = gameType),
     );
   }
 
@@ -317,40 +314,6 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
           ),
       ],
     );
-  }
-
-  /// Builds a toggle button that is primary while [selected].
-  Widget _buildToggle({
-    Key? key,
-    required String label,
-    required bool selected,
-    required VoidCallback onTap,
-    double width = double.infinity,
-    IconData? icon,
-  }) {
-    final Widget child = Row(
-      mainAxisAlignment: MainAxisAlignment.center,
-      spacing: ConstLayout.sizeS,
-      children: [
-        if (icon != null) Icon(icon, size: ConstLayout.iconXS),
-        Flexible(child: TextLabel(label, overflow: TextOverflow.ellipsis)),
-      ],
-    );
-    return selected
-        ? MyButtonRectangle.primary(
-            key: key,
-            width: width,
-            height: LeaderboardScreenConstants.toggleHeight,
-            onTap: onTap,
-            child: child,
-          )
-        : MyButtonRectangle.secondary(
-            key: key,
-            width: width,
-            height: LeaderboardScreenConstants.toggleHeight,
-            onTap: onTap,
-            child: child,
-          );
   }
 
   /// Lets the player pick one of their tables from a bottom sheet.
