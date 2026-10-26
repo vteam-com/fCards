@@ -82,7 +82,6 @@ class _LobbyScreenState extends State<LobbyScreen> {
           ),
       ],
       getLinkToShare: lobby == null ? null : () => lobby.inviteUrl,
-      extendBodyToBottomEdge: lobby != null,
       child: lobby == null
           ? Center(child: TextBody(localizations.tableNotFound))
           : _buildLobby(lobby, localizations),
@@ -190,11 +189,14 @@ class _LobbyScreenState extends State<LobbyScreen> {
   Widget _buildStartBar(AppLocalizations localizations) {
     final bool ready = _players.length >= CardModel.minPlayersToStartGame;
     return Padding(
-      padding: EdgeInsets.fromLTRB(
-        ConstLayout.paddingL,
-        ConstLayout.paddingS,
-        ConstLayout.paddingL,
-        MediaQuery.paddingOf(context).bottom + ConstLayout.paddingM,
+      padding: Screen.withBottomInset(
+        context,
+        const EdgeInsets.fromLTRB(
+          ConstLayout.paddingL,
+          ConstLayout.paddingS,
+          ConstLayout.paddingL,
+          ConstLayout.paddingM,
+        ),
       ),
       child: ConstrainedBox(
         constraints: const BoxConstraints(

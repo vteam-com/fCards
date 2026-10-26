@@ -153,7 +153,12 @@ class _CorrectionsReviewScreenState extends State<CorrectionsReviewScreen> {
                 _filterRecords(allRecords);
 
             return Padding(
-              padding: const EdgeInsets.all(ConstLayout.paddingM),
+              padding: const EdgeInsets.fromLTRB(
+                ConstLayout.paddingM,
+                ConstLayout.paddingM,
+                ConstLayout.paddingM,
+                0,
+              ),
               child: Column(
                 children: [
                   _buildFilters(l10n),
@@ -167,6 +172,12 @@ class _CorrectionsReviewScreenState extends State<CorrectionsReviewScreen> {
                             ),
                           )
                         : ListView.separated(
+                            padding: Screen.withBottomInset(
+                              context,
+                              const EdgeInsets.only(
+                                bottom: ConstLayout.paddingM,
+                              ),
+                            ),
                             itemCount: visibleRecords.length,
                             separatorBuilder: (BuildContext _, int _) =>
                                 SizedBox(height: ConstLayout.sizeM),

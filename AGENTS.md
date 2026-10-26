@@ -30,6 +30,8 @@ The visual identity of this app relies heavily on a classic casino table top car
 
 ### Layout & Spacing
 
+- **No bottom clipping**: `Screen` bodies reach the bottom edge of the screen by default. Scrolling content must pad its end with `Screen.withBottomInset(context, padding)` so the last item scrolls clear of the home indicator; controls pinned at the bottom use the same helper. Only a body of fixed controls (the camera scanner) sets `extendBodyToBottomEdge: false`.
+
 - **Consistency is King**: Use predefined constants for all spacing, sizing, and fonts.
 - **Source of Truth**: Constants are organized across multiple files:
   - `lib/models/app/constants_layout.dart` - `ConstLayout` class for layout, spacing, sizing

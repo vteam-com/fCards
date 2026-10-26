@@ -95,6 +95,8 @@ class _CardScanScreenState extends State<CardScanScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     return Screen(
+      // Fixed camera controls simply stop above the home indicator.
+      extendBodyToBottomEdge: false,
       title: l10n.scanCardTitle,
       isWaiting: false,
       child: _buildBody(l10n),

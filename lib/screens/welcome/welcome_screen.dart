@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:cards/gen/l10n/app_localizations.dart';
 import 'package:cards/models/app/auth_service.dart';
 import 'package:cards/models/app/constants_layout.dart';
@@ -95,10 +97,17 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
             : null,
         child: LayoutBuilder(
           builder: (_, BoxConstraints constraints) {
+            final EdgeInsets padding = Screen.withBottomInset(
+              context,
+              const EdgeInsets.all(ConstLayout.paddingM),
+            );
             return SingleChildScrollView(
-              padding: const EdgeInsets.all(ConstLayout.paddingM),
+              padding: padding,
               child: ConstrainedBox(
-                constraints: BoxConstraints(minHeight: constraints.maxHeight),
+                // Fills the screen so short steps stay centered.
+                constraints: BoxConstraints(
+                  minHeight: max(0, constraints.maxHeight - padding.vertical),
+                ),
                 child: Center(
                   child: ConstrainedBox(
                     constraints: const BoxConstraints(

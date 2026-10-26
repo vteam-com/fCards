@@ -96,7 +96,12 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
             maxWidth: LeaderboardScreenConstants.maxWidth,
           ),
           child: Padding(
-            padding: const EdgeInsets.all(ConstLayout.paddingL),
+            padding: const EdgeInsets.fromLTRB(
+              ConstLayout.paddingL,
+              ConstLayout.paddingL,
+              ConstLayout.paddingL,
+              0,
+            ),
             child: Column(
               spacing: ConstLayout.sizeM,
               children: [
@@ -131,6 +136,10 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
           return _buildMessage(localizations.leaderboardEmpty);
         }
         return ListView.separated(
+          padding: Screen.withBottomInset(
+            context,
+            const EdgeInsets.only(bottom: ConstLayout.paddingL),
+          ),
           itemCount: entries.length,
           separatorBuilder: (BuildContext _, int _) =>
               const SizedBox(height: ConstLayout.sizeS),

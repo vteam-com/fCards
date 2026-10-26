@@ -60,9 +60,10 @@ class _StartTableScreenState extends State<StartTableScreen> {
     // The lists scroll to the bottom edge of the screen instead of being cut
     // off above it; their padding lets the last item clear the home
     // indicator.
-    final double bottomClearance =
-        MediaQuery.paddingOf(context).bottom + ConstLayout.paddingM;
-    final EdgeInsets scrollPadding = EdgeInsets.only(bottom: bottomClearance);
+    final EdgeInsets scrollPadding = Screen.withBottomInset(
+      context,
+      const EdgeInsets.only(bottom: ConstLayout.paddingM),
+    );
     // Back on step 2 returns to step 1, from the app bar or the system.
     return PopScope(
       canPop: !_onSecondStep,
@@ -77,7 +78,6 @@ class _StartTableScreenState extends State<StartTableScreen> {
             ? localizations.startScoreSheet
             : localizations.startTable,
         onBack: _onSecondStep ? _backToGameType : null,
-        extendBodyToBottomEdge: true,
         child: Padding(
           padding: const EdgeInsets.fromLTRB(
             ConstLayout.paddingM,
@@ -121,7 +121,7 @@ class _StartTableScreenState extends State<StartTableScreen> {
               ),
               if (_onSecondStep && _isPhysical)
                 Padding(
-                  padding: EdgeInsets.only(bottom: bottomClearance),
+                  padding: scrollPadding,
                   child: _buildStartSheetButton(localizations),
                 ),
             ],

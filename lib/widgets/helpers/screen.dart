@@ -49,17 +49,18 @@ class Screen extends StatefulWidget {
     this.showVersion = false,
     this.spanFold = false,
     this.onBack,
-    this.extendBodyToBottomEdge = false,
+    this.extendBodyToBottomEdge = true,
     required this.isWaiting,
   });
 
   /// Main content widget displayed in the body
   final Widget child;
 
-  /// When true the body reaches the bottom edge of the screen, so scrolling
-  /// content runs under the home indicator instead of being cut off above it.
-  /// The child must then keep its content clear of
-  /// `MediaQuery.paddingOf(context).bottom`, for example as scroll padding.
+  /// When true (the default) the body reaches the bottom edge of the screen,
+  /// so scrolling content runs under the home indicator instead of being cut
+  /// off above it. The child keeps its content clear of the indicator with
+  /// [withBottomInset], as scroll padding or under bottom controls. Set it to
+  /// false for a body of fixed controls that should simply stop above it.
   final bool extendBodyToBottomEdge;
 
   /// Optional callback that returns a string URL/link for sharing
@@ -173,6 +174,13 @@ class Screen extends StatefulWidget {
       context,
     ).pushNamedAndRemoveUntil('/', (Route<dynamic> _) => false);
   }
+
+  /// Returns [padding] plus the bottom inset of the screen (the home
+  /// indicator), for content that reaches the bottom edge.
+  static EdgeInsets withBottomInset(BuildContext context, EdgeInsets padding) =>
+      padding.copyWith(
+        bottom: padding.bottom + MediaQuery.paddingOf(context).bottom,
+      );
 }
 
 class _ScreenState extends State<Screen> with SingleTickerProviderStateMixin {

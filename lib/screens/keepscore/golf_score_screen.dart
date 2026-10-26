@@ -985,10 +985,13 @@ class _GolfScoreScreenState extends State<GolfScoreScreen> {
       width: ConstLayout.keypadPaneWidth,
       child: _selectedCell == null
           ? null
-          : Center(
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                child: _buildKeyboardAndCameraSection(scoreModel),
+          : Padding(
+              padding: Screen.withBottomInset(context, EdgeInsets.zero),
+              child: Center(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: _buildKeyboardAndCameraSection(scoreModel),
+                ),
               ),
             ),
     );
@@ -1018,6 +1021,7 @@ class _GolfScoreScreenState extends State<GolfScoreScreen> {
                 ? const SizedBox.expand()
                 : SingleChildScrollView(
                     controller: _scrollController,
+                    padding: Screen.withBottomInset(context, EdgeInsets.zero),
                     child: FittedBox(
                       child: Column(
                         children: [
@@ -1036,7 +1040,10 @@ class _GolfScoreScreenState extends State<GolfScoreScreen> {
           ),
           if (_editingPlayers)
             Padding(
-              padding: const EdgeInsets.only(bottom: ConstLayout.paddingL),
+              padding: Screen.withBottomInset(
+                context,
+                const EdgeInsets.only(bottom: ConstLayout.paddingL),
+              ),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 spacing: ConstLayout.sizeM,

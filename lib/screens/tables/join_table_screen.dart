@@ -47,7 +47,6 @@ class _JoinTableScreenState extends State<JoinTableScreen> {
           cards: CardMedium.virtual,
         ),
       ),
-      extendBodyToBottomEdge: true,
       child: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(
@@ -93,11 +92,14 @@ class _JoinTableScreenState extends State<JoinTableScreen> {
             .where((GameLobby lobby) => lobby.name.contains(query))
             .toList();
         return ListView(
-          padding: EdgeInsets.fromLTRB(
-            ConstLayout.paddingM,
-            0,
-            ConstLayout.paddingM,
-            MediaQuery.paddingOf(context).bottom + ConstLayout.paddingM,
+          padding: Screen.withBottomInset(
+            context,
+            const EdgeInsets.fromLTRB(
+              ConstLayout.paddingM,
+              0,
+              ConstLayout.paddingM,
+              ConstLayout.paddingM,
+            ),
           ),
           children: [
             TextLabel(localizations.selectTableToJoin, color: TextColor.accent),

@@ -38,7 +38,10 @@ class HigScreen extends StatelessWidget {
             maxWidth: _HigScreenConstants.maxWidth,
           ),
           child: ListView(
-            padding: const EdgeInsets.all(ConstLayout.paddingL),
+            padding: Screen.withBottomInset(
+              context,
+              const EdgeInsets.all(ConstLayout.paddingL),
+            ),
             children: [
               ...TextShape.values.map(_buildTextShapeRow),
               _buildSectionHeader('Buttons · MyButtonRectangle'),

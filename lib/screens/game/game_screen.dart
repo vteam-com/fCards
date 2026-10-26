@@ -306,8 +306,11 @@ class GameScreenState extends State<GameScreen> {
   Widget _buildPlayersPane(List<int> indexes) {
     return LayoutBuilder(
       builder: (BuildContext _, BoxConstraints constraints) {
-        if (constraints.maxHeight < ConstLayout.playerZoneHeight) {
-          return _buildPlayersStrip(indexes, constraints.maxHeight);
+        // The pane reaches the bottom edge; zones stay above the indicator.
+        final double height =
+            constraints.maxHeight - MediaQuery.paddingOf(context).bottom;
+        if (height < ConstLayout.playerZoneHeight) {
+          return _buildPlayersStrip(indexes, height);
         }
         return _buildPlayersWrap(indexes, constraints.maxWidth);
       },
@@ -324,9 +327,12 @@ class GameScreenState extends State<GameScreen> {
     return Center(
       child: SingleChildScrollView(
         scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(
-          horizontal: ConstLayout.paddingM,
-          vertical: ConstLayout.paddingS,
+        padding: Screen.withBottomInset(
+          context,
+          const EdgeInsets.symmetric(
+            horizontal: ConstLayout.paddingM,
+            vertical: ConstLayout.paddingS,
+          ),
         ),
         child: Row(
           spacing: ConstLayout.paddingM,
@@ -351,7 +357,10 @@ class GameScreenState extends State<GameScreen> {
         : ConstLayout.sizeXL;
     return Center(
       child: SingleChildScrollView(
-        padding: const EdgeInsets.all(ConstLayout.paddingM),
+        padding: Screen.withBottomInset(
+          context,
+          const EdgeInsets.all(ConstLayout.paddingM),
+        ),
         child: Wrap(
           alignment: WrapAlignment.center,
           spacing: spacing,
