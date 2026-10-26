@@ -1,17 +1,16 @@
-import 'package:cards/gen/l10n/app_localizations.dart';
 import 'package:cards/models/game/backend_model.dart';
 import 'package:cards/widgets/helpers/screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../helpers/test_helpers.dart';
+
 const Key _banner = Key('screen.backendBanner');
 const Key _retry = Key('screen.backendRetry');
 
-Widget _app({VoidCallback? onRefresh}) => MaterialApp(
-  localizationsDelegates: AppLocalizations.localizationsDelegates,
-  supportedLocales: AppLocalizations.supportedLocales,
-  home: Screen(
+Widget _app({VoidCallback? onRefresh}) => localizedApp(
+  Screen(
     title: 'Test',
     isWaiting: false,
     onRefresh: onRefresh,

@@ -95,6 +95,9 @@ class ConstLayout {
   /// Main Menu Button Height (89.0)
   static const double mainMenuButtonHeight = 89.0;
 
+  /// Most lines a button label wraps to before it shrinks to fit.
+  static const int buttonLabelMaxLines = 2;
+
   /// Most lines a menu button's sub-label wraps to before it is cut short.
   static const int menuSubLabelMaxLines = 2;
 

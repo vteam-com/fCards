@@ -1,7 +1,6 @@
 // ignore_for_file: require_trailing_commas, deprecated_member_use
 
 import 'dart:async';
-import 'dart:math';
 
 import 'package:cards/gen/l10n/app_localizations.dart';
 import 'package:cards/models/app/app_theme.dart';
@@ -19,9 +18,11 @@ import 'package:cards/models/game/score_session_service.dart';
 import 'package:cards/models/game/score_session_state.dart';
 import 'package:cards/screens/game/card_scan_screen.dart';
 import 'package:cards/screens/keepscore/close_game_sheet.dart';
+import 'package:cards/widgets/buttons/button_icon_label.dart';
 import 'package:cards/widgets/buttons/my_button_rectangle.dart';
 import 'package:cards/widgets/buttons/my_button_round.dart';
 import 'package:cards/widgets/helpers/app_bottom_sheet.dart';
+import 'package:cards/widgets/helpers/centered_scroll_view.dart';
 import 'package:cards/widgets/text/app_text.dart';
 import 'package:cards/widgets/helpers/initials_dialog.dart';
 import 'package:cards/widgets/helpers/input_keyboard.dart';
@@ -604,20 +605,9 @@ class _GolfScoreScreenState extends State<GolfScoreScreen> {
   }) {
     return MyButtonRectangle.secondary(
       key: key,
+      height: ConstLayout.dialogButtonHeight,
       onTap: onPressed,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: ConstLayout.paddingL),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          spacing: ConstLayout.sizeS,
-          children: [
-            Icon(icon, size: ConstLayout.iconS),
-            Flexible(
-              child: FittedBox(fit: BoxFit.scaleDown, child: TextLabel(label)),
-            ),
-          ],
-        ),
-      ),
+      child: ButtonIconLabel(icon: icon, label: label),
     );
   }
 
@@ -1053,23 +1043,9 @@ class _GolfScoreScreenState extends State<GolfScoreScreen> {
   /// Edit mode: the players and the ways to add them, in one scroll. Going
   /// back keeps the changes.
   Widget _buildEditSheet(GolfScoreModel scoreModel, List<int> ranks) {
-    return LayoutBuilder(
-      builder: (BuildContext _, BoxConstraints constraints) {
-        final EdgeInsets padding = Screen.withBottomInset(
-          context,
-          const EdgeInsets.all(ConstLayout.paddingL),
-        );
-        // Centered in the space when it fits; scrolls when it does not.
-        return SingleChildScrollView(
-          padding: padding,
-          child: ConstrainedBox(
-            constraints: BoxConstraints(
-              minHeight: max(0, constraints.maxHeight - padding.vertical),
-            ),
-            child: Center(child: _buildPlayersHeader(scoreModel, ranks)),
-          ),
-        );
-      },
+    return CenteredScrollView(
+      padding: const EdgeInsets.all(ConstLayout.paddingL),
+      child: _buildPlayersHeader(scoreModel, ranks),
     );
   }
 

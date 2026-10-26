@@ -1,22 +1,19 @@
-import 'package:cards/gen/l10n/app_localizations.dart';
 import 'package:cards/widgets/helpers/app_bottom_sheet.dart';
 import 'package:cards/widgets/tables/invite_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/test_helpers.dart';
+
 void main() {
   testWidgets('the QR invitation fits a sheet on a phone in landscape', (
     WidgetTester tester,
   ) async {
-    tester.view.physicalSize = const Size(844, 390);
-    tester.view.devicePixelRatio = 1.0;
+    setScreen(tester, const Size(844, 390));
     tester.view.padding = const FakeViewPadding(bottom: 21);
-    addTearDown(tester.view.reset);
     await tester.pumpWidget(
-      MaterialApp(
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        home: Builder(
+      localizedApp(
+        Builder(
           builder: (BuildContext context) => Scaffold(
             body: TextButton(
               onPressed: () => showAppBottomSheet<void>(

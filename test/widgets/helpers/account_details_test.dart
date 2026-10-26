@@ -1,9 +1,10 @@
-import 'package:cards/gen/l10n/app_localizations.dart';
 import 'package:cards/models/game/leaderboard_service.dart';
 import 'package:cards/widgets/helpers/account_details.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import '../../helpers/test_helpers.dart';
 
 /// A signed-in or guest user with only the fields the details read.
 final class _FakeUser implements User {
@@ -33,14 +34,11 @@ Future<void> _pumpAndTapSignInOut(
   required VoidCallback onSignIn,
   required VoidCallback onSignOut,
 }) async {
-  tester.view.physicalSize = const Size(844, 390);
-  tester.view.devicePixelRatio = 1.0;
-  addTearDown(tester.view.reset);
+  setScreen(tester, const Size(844, 390));
+
   await tester.pumpWidget(
-    MaterialApp(
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
-      supportedLocales: AppLocalizations.supportedLocales,
-      home: Scaffold(
+    localizedApp(
+      Scaffold(
         body: SingleChildScrollView(
           child: AccountDetails(
             user: _FakeUser(isAnonymous: isAnonymous),

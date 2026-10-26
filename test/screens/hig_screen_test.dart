@@ -1,8 +1,9 @@
-import 'package:cards/gen/l10n/app_localizations.dart';
 import 'package:cards/models/game/backend_model.dart';
 import 'package:cards/screens/debug/hig_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import '../helpers/test_helpers.dart';
 
 void main() {
   setUp(() => isRunningOffLine = true);
@@ -11,16 +12,9 @@ void main() {
   testWidgets('lists every text shape and button style on a phone', (
     WidgetTester tester,
   ) async {
-    tester.view.physicalSize = const Size(390, 844);
-    tester.view.devicePixelRatio = 1.0;
-    addTearDown(tester.view.reset);
-    await tester.pumpWidget(
-      MaterialApp(
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        home: const HigScreen(),
-      ),
-    );
+    setScreen(tester, const Size(390, 844));
+
+    await tester.pumpWidget(localizedApp(const HigScreen()));
     await tester.pump();
 
     expect(find.text('HIG'), findsOneWidget);
@@ -31,6 +25,7 @@ void main() {
       'TextLabel',
       'TextBody',
       '.danger',
+      'ButtonIconLabel in a narrow button',
       '.menu',
       'size: iconL with text (keypad key)',
     ]) {

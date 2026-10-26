@@ -1,4 +1,3 @@
-import 'package:cards/gen/l10n/app_localizations.dart';
 import 'package:cards/models/game/game_result.dart';
 import 'package:cards/models/game/golf_score_model.dart';
 import 'package:cards/models/game/score_sheet_setup.dart';
@@ -7,6 +6,8 @@ import 'package:cards/screens/keepscore/close_game_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import '../helpers/test_helpers.dart';
 
 GolfScoreModel _model(List<String> names, List<List<int>> scores) =>
     GolfScoreModel(playerNames: names, scores: scores, persistChanges: false);
@@ -19,10 +20,8 @@ Future<List<int?>> _openSheet(
 }) async {
   final List<int?> picked = <int?>[];
   await tester.pumpWidget(
-    MaterialApp(
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
-      supportedLocales: AppLocalizations.supportedLocales,
-      home: Scaffold(
+    localizedApp(
+      Scaffold(
         body: Builder(
           builder: (BuildContext context) => TextButton(
             onPressed: () async => picked.add(

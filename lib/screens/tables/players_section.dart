@@ -1,5 +1,6 @@
 import 'package:cards/gen/l10n/app_localizations.dart';
 import 'package:cards/models/app/constants_layout.dart';
+import 'package:cards/widgets/buttons/button_icon_label.dart';
 import 'package:cards/widgets/buttons/my_button_rectangle.dart';
 import 'package:cards/widgets/helpers/app_bottom_sheet.dart';
 import 'package:cards/widgets/helpers/edit_box.dart';
@@ -74,24 +75,11 @@ class _PlayersSectionState extends State<PlayersSection> {
         MyButtonRectangle.secondary(
           key: const Key('players.add'),
           width: double.infinity,
+          height: ConstLayout.dialogButtonHeight,
           onTap: _openAddSheet,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: ConstLayout.paddingXL,
-            ),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              spacing: ConstLayout.sizeS,
-              children: [
-                const Icon(Icons.person_add, size: ConstLayout.iconS),
-                Flexible(
-                  child: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    child: TextLabel(localizations.lobbyAddPlayer),
-                  ),
-                ),
-              ],
-            ),
+          child: ButtonIconLabel(
+            icon: Icons.person_add,
+            label: localizations.lobbyAddPlayer,
           ),
         ),
       ],

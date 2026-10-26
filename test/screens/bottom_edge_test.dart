@@ -1,7 +1,4 @@
-import 'package:cards/gen/l10n/app_localizations.dart';
 import 'package:cards/models/game/backend_model.dart';
-import 'package:cards/models/game/game_history.dart';
-import 'package:cards/models/game/game_model.dart';
 import 'package:cards/models/game/game_styles.dart';
 import 'package:cards/models/game/memory_table_store.dart';
 import 'package:cards/models/game/score_sheet_setup.dart';
@@ -14,27 +11,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../helpers/test_helpers.dart';
+
 const double _width = 844;
 const double _height = 390;
 const double _homeIndicator = 21;
 
 /// Shows [home] on a phone in landscape with a home indicator.
 Future<void> _pump(WidgetTester tester, Widget home) async {
-  tester.view.physicalSize = const Size(_width, _height);
-  tester.view.devicePixelRatio = 1.0;
+  setScreen(tester, const Size(_width, _height));
   tester.view.padding = const FakeViewPadding(bottom: _homeIndicator);
-  addTearDown(tester.view.reset);
-  await tester.pumpWidget(
-    MaterialApp(
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
-      supportedLocales: AppLocalizations.supportedLocales,
-      home: home,
-    ),
-  );
+  await tester.pumpWidget(localizedApp(home));
   // The tabletop background animates forever, so pumpAndSettle never returns.
-  for (int i = 0; i < 8; i++) {
-    await tester.pump(const Duration(milliseconds: 100));
-  }
+  await settle(tester);
 }
 
 void main() {
@@ -74,21 +63,7 @@ void main() {
   testWidgets('game zones stay above the home indicator', (
     WidgetTester tester,
   ) async {
-    await _pump(
-      tester,
-      GameScreen(
-        gameModel: GameModel(
-          gameStyle: GameStyles.frenchCards9,
-          roomName: 'testRoom',
-          roomHistory: <GameHistory>[],
-          loginUserName: 'BOB',
-          names: <String>['BOB', 'SUE'],
-          cardsToDeal: 9,
-          deck: DeckModel(numberOfDecks: 1, gameStyle: GameStyles.frenchCards9),
-          isNewGame: true,
-        ),
-      ),
-    );
+    await _pump(tester, GameScreen(gameModel: newTestGame()));
     for (final Element zone in find.byType(PlayerZoneWidget).evaluate()) {
       expect(
         tester.getRect(find.byWidget(zone.widget)).bottom,

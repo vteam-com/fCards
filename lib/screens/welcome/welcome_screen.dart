@@ -1,5 +1,3 @@
-import 'dart:math';
-
 import 'package:cards/gen/l10n/app_localizations.dart';
 import 'package:cards/models/app/auth_service.dart';
 import 'package:cards/models/app/constants_layout.dart';
@@ -11,6 +9,7 @@ import 'package:cards/screens/welcome/join_score_sheet_dialog.dart';
 import 'package:cards/utils/logger.dart';
 import 'package:cards/widgets/buttons/my_button_rectangle.dart';
 import 'package:cards/widgets/helpers/app_divider.dart';
+import 'package:cards/widgets/helpers/centered_scroll_view.dart';
 import 'package:cards/widgets/helpers/google_mark_icon.dart';
 import 'package:cards/widgets/helpers/screen.dart';
 import 'package:cards/widgets/text/app_text.dart';
@@ -96,34 +95,14 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
         onBack: _isPlayModeDetailStep
             ? () => _showStep(_WelcomeStep.playMode)
             : null,
-        child: LayoutBuilder(
-          builder: (_, BoxConstraints constraints) {
-            final EdgeInsets padding = Screen.withBottomInset(
-              context,
-              const EdgeInsets.all(ConstLayout.paddingM),
-            );
-            return SingleChildScrollView(
-              padding: padding,
-              child: ConstrainedBox(
-                // Fills the screen so short steps stay centered.
-                constraints: BoxConstraints(
-                  minHeight: max(0, constraints.maxHeight - padding.vertical),
-                ),
-                child: Center(
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(
-                      maxWidth: ConstLayout.mainMenuMaxWidth,
-                    ),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [_buildCurrentStep(localizations)],
-                    ),
-                  ),
-                ),
-              ),
-            );
-          },
+        child: CenteredScrollView(
+          padding: const EdgeInsets.all(ConstLayout.paddingM),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(
+              maxWidth: ConstLayout.mainMenuMaxWidth,
+            ),
+            child: _buildCurrentStep(localizations),
+          ),
         ),
       ),
     );

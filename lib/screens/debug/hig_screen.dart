@@ -4,6 +4,7 @@
 import 'package:cards/models/app/constants_layout.dart';
 import 'package:cards/models/app/hig.dart';
 import 'package:cards/widgets/buttons/app_selector_buttons.dart';
+import 'package:cards/widgets/buttons/button_icon_label.dart';
 import 'package:cards/widgets/buttons/my_button_rectangle.dart';
 import 'package:cards/widgets/buttons/my_button_round.dart';
 import 'package:cards/widgets/helpers/app_divider.dart';
@@ -186,6 +187,21 @@ class HigScreen extends StatelessWidget {
         onTap: () {},
         child: const TextLabel(_HigScreenConstants.wrappingLabel),
       ),
+      'ButtonIconLabel (icon before a label)': MyButtonRectangle.secondary(
+        height: ConstLayout.dialogButtonHeight,
+        onTap: () {},
+        child: const ButtonIconLabel(icon: Icons.person_add, label: 'Add'),
+      ),
+      'ButtonIconLabel in a narrow button (label wraps)':
+          MyButtonRectangle.secondary(
+            width: ConstLayout.dialogButtonWideWidth,
+            height: ConstLayout.dialogButtonHeight,
+            onTap: () {},
+            child: const ButtonIconLabel(
+              icon: Icons.qr_code,
+              label: 'Invite a player with QR',
+            ),
+          ),
       '.menu': MyButtonRectangle.menu(
         icon: Icons.style,
         label: 'Menu label',

@@ -4,6 +4,8 @@ import 'package:cards/widgets/text/app_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/test_helpers.dart';
+
 /// Shows [text] in the app theme and returns the style it is drawn with.
 Future<TextStyle> _styleOf(WidgetTester tester, Widget text) async {
   await tester.pumpWidget(MaterialApp(theme: AppTheme.theme, home: text));
@@ -54,29 +56,10 @@ void main() {
   });
 
   test('every text color keeps WCAG AA contrast on the tinted table', () {
-    // Lightest table-top color measured on a device: the lit felt under
-    // the ambient glow, before the dark tint.
-    const Color lightestTable = Color.fromARGB(255, 80, 140, 60);
-    final Color background = Color.alphaBlend(
-      Colors.black.withAlpha(ConstAnimation.tableTopScrimAlpha),
-      lightestTable,
-    );
     final ColorScheme colorScheme = AppTheme.theme.colorScheme;
-    double contrast(Color a, Color b) {
-      final double la = a.computeLuminance();
-      final double lb = b.computeLuminance();
-      final double hi = la > lb ? la : lb;
-      final double lo = la > lb ? lb : la;
-      return (hi + 0.05) / (lo + 0.05);
-    }
-
     for (final TextColor color in TextColor.values) {
-      final Color text = Color.alphaBlend(
-        color.resolve(colorScheme),
-        background,
-      );
       expect(
-        contrast(text, background),
+        contrastOnTintedTable(color.resolve(colorScheme)),
         greaterThanOrEqualTo(4.5),
         reason: '${color.name} on the table top',
       );

@@ -5,6 +5,7 @@ import 'package:cards/models/app/locale_controller.dart';
 import 'package:cards/models/game/leaderboard_entry.dart';
 import 'package:cards/models/game/leaderboard_service.dart';
 import 'package:cards/widgets/buttons/app_selector_buttons.dart';
+import 'package:cards/widgets/buttons/button_icon_label.dart';
 import 'package:cards/widgets/buttons/my_button_rectangle.dart';
 import 'package:cards/widgets/helpers/app_panel.dart';
 import 'package:cards/widgets/helpers/player_avatar.dart';
@@ -126,20 +127,9 @@ class _AccountDetailsState extends State<AccountDetails> {
           width: double.infinity,
           height: _AccountDetailsConstants.buttonHeight,
           onTap: isSignedIn ? widget.onSignOutTap : widget.onSignInTap,
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            spacing: ConstLayout.sizeS,
-            children: [
-              Icon(
-                isSignedIn ? Icons.logout : Icons.login,
-                size: ConstLayout.iconS,
-              ),
-              Flexible(
-                child: TextLabel(
-                  isSignedIn ? localizations.signOut : localizations.signIn,
-                ),
-              ),
-            ],
+          child: ButtonIconLabel(
+            icon: isSignedIn ? Icons.logout : Icons.login,
+            label: isSignedIn ? localizations.signOut : localizations.signIn,
           ),
         ),
       ],

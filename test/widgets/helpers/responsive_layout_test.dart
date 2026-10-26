@@ -4,20 +4,10 @@ import 'package:cards/widgets/helpers/responsive_layout.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/test_helpers.dart';
+
 const Key _primaryKey = Key('primary');
 const Key _secondaryKey = Key('secondary');
-
-/// Sizes the test window in logical pixels, with optional display features.
-void _setScreen(
-  WidgetTester tester,
-  Size size, {
-  List<DisplayFeature> features = const <DisplayFeature>[],
-}) {
-  tester.view.physicalSize = size;
-  tester.view.devicePixelRatio = 1.0;
-  tester.view.displayFeatures = features;
-  addTearDown(tester.view.reset);
-}
 
 DisplayFeature _hinge(Rect bounds) => DisplayFeature(
   bounds: bounds,
@@ -131,7 +121,7 @@ void main() {
     testWidgets('shows the flat layout when nothing splits the screen', (
       WidgetTester tester,
     ) async {
-      _setScreen(tester, const Size(820, 1000));
+      setScreen(tester, const Size(820, 1000));
       await _pumpPanes(tester);
 
       expect(find.text('flat'), findsOneWidget);
@@ -141,7 +131,7 @@ void main() {
     testWidgets('puts the panes left and right of a book fold', (
       WidgetTester tester,
     ) async {
-      _setScreen(
+      setScreen(
         tester,
         const Size(820, 1000),
         features: <DisplayFeature>[
@@ -164,7 +154,7 @@ void main() {
     testWidgets('puts the panes above and below a tabletop fold', (
       WidgetTester tester,
     ) async {
-      _setScreen(
+      setScreen(
         tester,
         const Size(1000, 820),
         features: <DisplayFeature>[
@@ -187,7 +177,7 @@ void main() {
     testWidgets('maps the fold into the local space of a nested widget', (
       WidgetTester tester,
     ) async {
-      _setScreen(
+      setScreen(
         tester,
         const Size(1000, 820),
         features: <DisplayFeature>[
@@ -214,7 +204,7 @@ void main() {
     testWidgets('puts lone content in the larger pane and hides the fold', (
       WidgetTester tester,
     ) async {
-      _setScreen(
+      setScreen(
         tester,
         const Size(820, 1000),
         features: <DisplayFeature>[
