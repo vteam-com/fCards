@@ -10,28 +10,26 @@ import 'package:cards/models/game/game_styles.dart';
 import 'package:cards/models/game/leaderboard_service.dart';
 import 'package:cards/models/game/table_service.dart';
 import 'package:cards/models/version.dart';
+import 'package:cards/screens/game/game_rules_sheet.dart';
 import 'package:cards/screens/game/game_screen.dart';
-import 'package:cards/screens/game/start_screen_game_instructions.dart';
-import 'package:cards/utils/browser_utils.dart';
+import 'package:cards/screens/tables/players_section.dart';
 import 'package:cards/widgets/buttons/my_button_rectangle.dart';
 import 'package:cards/widgets/buttons/my_button_round.dart';
-import 'package:cards/widgets/helpers/edit_box.dart';
+import 'package:cards/widgets/helpers/responsive_layout.dart';
 import 'package:cards/widgets/helpers/screen.dart';
-import 'package:cards/widgets/player/players_in_room_widget.dart';
+import 'package:cards/widgets/tables/invite_card.dart';
 import 'package:cards/widgets/tables/rename_table_dialog.dart';
 import 'package:cards/widgets/tables/table_summary.dart';
 import 'package:cards/widgets/text/app_text.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-
-/// Query parameter carrying a lobby id in shared web links.
-const String lobbyLinkParameter = 'lobby';
 
 /// Where a virtual-card group gathers before the game starts.
 ///
-/// Shows the table name (editable), the game, and who has joined. As players
-/// come and go it shows which table this exact group plays at; *Start Game*
-/// resolves that table, creating it with the lobby's name for a new group.
+/// The app bar carries the table name (editable); below come the game and
+/// whether this group already has a table, how others join (QR code, table
+/// name, share link), and who has joined. *Start Game* stays pinned at the
+/// bottom, so it is reachable on the smallest phone; it resolves this exact
+/// group's table, creating it with the lobby's name for a new group.
 class LobbyScreen extends StatefulWidget {
   /// Creates the lobby for [lobbyId].
   const LobbyScreen({super.key, required this.lobbyId});
@@ -45,12 +43,10 @@ class LobbyScreen extends StatefulWidget {
 
 class _LobbyScreenState extends State<LobbyScreen> {
   GameTable? _groupTable;
-  bool _instructionsExpanded = false;
   bool _loading = true;
   GameLobby? _lobby;
   StreamSubscription<GameLobby?>? _lobbySubscription;
   String _me = '';
-  final TextEditingController _nameController = TextEditingController();
   Set<String> _players = <String>{};
   StreamSubscription<dynamic>? _playersSubscription;
   bool _starting = false;
@@ -64,7 +60,6 @@ class _LobbyScreenState extends State<LobbyScreen> {
   void dispose() {
     _lobbySubscription?.cancel();
     _playersSubscription?.cancel();
-    _nameController.dispose();
     super.dispose();
   }
 
@@ -74,130 +69,157 @@ class _LobbyScreenState extends State<LobbyScreen> {
     final GameLobby? lobby = _lobby;
     return Screen(
       isWaiting: _loading || _starting,
-      title: localizations.startTable,
-      getLinkToShare: kIsWeb
-          ? () => '${getWindowOrigin()}?$lobbyLinkParameter=${widget.lobbyId}'
-          : null,
+      title: lobby == null
+          ? localizations.startTable
+          : GameTable.quoted(_groupTable?.name ?? lobby.name),
+      toolbarActions: [
+        if (lobby != null)
+          IconButton(
+            key: const Key('lobby.rename'),
+            tooltip: localizations.tableRename,
+            onPressed: _rename,
+            icon: const Icon(Icons.edit),
+          ),
+      ],
+      getLinkToShare: lobby == null ? null : () => lobby.inviteUrl,
+      extendBodyToBottomEdge: lobby != null,
       child: lobby == null
           ? Center(child: TextBody(localizations.tableNotFound))
-          : SingleChildScrollView(
-              padding: const EdgeInsets.all(ConstLayout.paddingM),
-              child: Center(
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(
-                    maxWidth: ConstLayout.startGameScreenMaxWidth,
-                  ),
-                  child: Column(
-                    spacing: ConstLayout.sizeM,
-                    children: [
-                      _buildHeader(lobby, localizations),
-                      StartScreenGameInstructions(
-                        gameStyle: lobby.gameType,
-                        isExpanded: _instructionsExpanded,
-                        onExpansionChanged: (bool expanded) =>
-                            setState(() => _instructionsExpanded = expanded),
-                      ),
-                      PlayersInRoomWidget(
-                        activePlayerName: _me,
-                        playerNames: _players.toList(),
-                        onPlayerSelected: (String _) {},
-                        onRemovePlayer: _removePlayer,
-                      ),
-                      TextBody(localizations.lobbyAddPlayer),
-                      EditBox(
-                        prefixIcon: const Icon(Icons.person_add),
-                        controller: _nameController,
-                        onSubmitted: _addPlayers,
-                        errorStatus: '',
-                        rightSideChild: IconButton(
-                          onPressed: _addPlayers,
-                          icon: const Icon(Icons.add),
-                        ),
-                      ),
-                      _buildStartButton(localizations),
-                    ],
-                  ),
-                ),
-              ),
-            ),
+          : _buildLobby(lobby, localizations),
     );
   }
 
-  /// Adds the comma-separated names typed in the field.
-  void _addPlayers() {
-    final List<String> names = _nameController.text
-        .toUpperCase()
-        .split(',')
-        .map((String name) => name.trim())
-        .where((String name) => name.isNotEmpty)
-        .toList();
-    if (names.isEmpty) return;
-    setState(() {
-      _players.addAll(names);
-      _nameController.clear();
-    });
+  /// Adds players typed on this device.
+  void _addPlayers(List<String> names) {
+    setState(() => _players.addAll(names));
     setPlayersInRoom(widget.lobbyId, _players);
     _findGroupTable();
   }
 
-  /// Table name with its rename button, the game, and the group's table.
-  Widget _buildHeader(GameLobby lobby, AppLocalizations localizations) {
-    final GameTable? table = _groupTable;
-    return Column(
-      spacing: ConstLayout.sizeXS,
+  /// The game, whether this group has a table, and the rules button.
+  Widget _buildGameRow(GameLobby lobby, AppLocalizations localizations) {
+    return Row(
+      spacing: ConstLayout.sizeM,
       children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          spacing: ConstLayout.sizeS,
-          children: [
-            Flexible(
-              child: TextHero(
-                table?.name ?? lobby.name,
-                key: const Key('lobby.tableName'),
-                align: TextAlign.center,
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              TextSubtitle(
+                gameTypeLabel(lobby.gameType, localizations),
+                color: TextColor.accent,
               ),
-            ),
-            MyButtonRound(
-              key: const Key('lobby.rename'),
-              onTap: _rename,
-              child: const Icon(Icons.edit, size: ConstLayout.iconS),
-            ),
-          ],
+              TextBody(
+                _groupTable != null
+                    ? localizations.tableForThisGroup
+                    : localizations.newTableForThisGroup,
+                color: TextColor.muted,
+              ),
+            ],
+          ),
         ),
-        TextSubtitle(
-          gameTypeLabel(lobby.gameType, localizations),
-          color: TextColor.accent,
-        ),
-        TextBody(
-          table != null
-              ? localizations.tableForThisGroup
-              : localizations.newTableForThisGroup,
-          align: TextAlign.center,
-          color: TextColor.muted,
+        MyButtonRound(
+          key: const Key('lobby.rules'),
+          onTap: () => showGameRulesSheet(context, lobby.gameType),
+          child: const Icon(Icons.info_outline, size: ConstLayout.iconS),
         ),
       ],
     );
   }
 
-  /// Start Game, enabled once enough players have joined.
-  Widget _buildStartButton(AppLocalizations localizations) {
-    final bool ready = _players.length >= CardModel.minPlayersToStartGame;
+  /// Scrolling content over the pinned start bar. In landscape the invite
+  /// and the players sit side by side.
+  Widget _buildLobby(GameLobby lobby, AppLocalizations localizations) {
+    final bool sideBySide = ResponsiveLayout.of(context).prefersSideBySide;
+    final Widget invite = InviteCard(
+      inviteUrl: lobby.inviteUrl,
+      hint: localizations.lobbyInviteHint,
+      canShare: false,
+    );
+    final Widget players = PlayersSection(
+      players: _players.toList(),
+      me: _me,
+      onAdd: _addPlayers,
+      onRemove: _removePlayer,
+    );
     return Column(
-      spacing: ConstLayout.sizeS,
       children: [
-        TextBody(
-          ready
-              ? localizations.readyToPlayPlayersAtTable(_players.length)
-              : localizations.waitingForMorePlayers,
+        Expanded(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(ConstLayout.paddingL),
+            child: Center(
+              child: ConstrainedBox(
+                constraints: BoxConstraints(
+                  maxWidth: sideBySide
+                      ? ConstLayout.mainMenuMaxWidth +
+                            ConstLayout.sizeXL +
+                            ConstLayout.mainMenuMaxWidth
+                      : ConstLayout.mainMenuMaxWidth,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  spacing: ConstLayout.sizeL,
+                  children: [
+                    _buildGameRow(lobby, localizations),
+                    if (sideBySide)
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        spacing: ConstLayout.sizeXL,
+                        children: [
+                          Expanded(child: invite),
+                          Expanded(child: players),
+                        ],
+                      )
+                    else ...[
+                      invite,
+                      players,
+                    ],
+                  ],
+                ),
+              ),
+            ),
+          ),
         ),
-        MyButtonRectangle.primary(
-          key: const Key('lobby.startGame'),
-          width: double.infinity,
-          height: ConstLayout.dialogButtonHeight,
-          onTap: ready && !_starting ? _startGame : null,
-          child: TextLabel(localizations.startGame),
-        ),
+        _buildStartBar(localizations),
       ],
+    );
+  }
+
+  /// Start Game, pinned above the home indicator and enabled once enough
+  /// players have joined.
+  Widget _buildStartBar(AppLocalizations localizations) {
+    final bool ready = _players.length >= CardModel.minPlayersToStartGame;
+    return Padding(
+      padding: EdgeInsets.fromLTRB(
+        ConstLayout.paddingL,
+        ConstLayout.paddingS,
+        ConstLayout.paddingL,
+        MediaQuery.paddingOf(context).bottom + ConstLayout.paddingM,
+      ),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(
+          maxWidth: ConstLayout.mainMenuMaxWidth,
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          spacing: ConstLayout.sizeS,
+          children: [
+            TextBody(
+              ready
+                  ? localizations.readyToPlayPlayersAtTable(_players.length)
+                  : localizations.waitingForMorePlayers,
+              align: TextAlign.center,
+            ),
+            MyButtonRectangle.primary(
+              key: const Key('lobby.startGame'),
+              width: double.infinity,
+              height: ConstLayout.dialogButtonHeight,
+              onTap: ready && !_starting ? _startGame : null,
+              child: TextLabel(localizations.startGame),
+            ),
+          ],
+        ),
+      ),
     );
   }
 

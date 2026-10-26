@@ -29,7 +29,11 @@ class EditBox extends StatefulWidget {
     this.prefixIcon,
     this.onChanged,
     this.showKeyboard = true,
+    this.autofocus = false,
   });
+
+  /// Whether the field takes focus, opening the keyboard, when shown.
+  final bool autofocus;
 
   /// The text editing controller for the text field.
   final TextEditingController controller;
@@ -106,6 +110,7 @@ class _EditBoxState extends State<EditBox> {
                 flex: EditBox.fieldFlex,
                 child: TextField(
                   focusNode: _focusNode,
+                  autofocus: widget.autofocus,
                   controller: widget.controller,
                   onEditingComplete: widget.onSubmitted,
                   onSubmitted: (_) {

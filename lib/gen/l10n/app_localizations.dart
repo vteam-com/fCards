@@ -745,6 +745,12 @@ abstract class AppLocalizations {
   /// **'Add a player'**
   String get lobbyAddPlayer;
 
+  /// No description provided for @lobbyInviteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Friends can also join with the table name or a shared link.'**
+  String get lobbyInviteHint;
+
   /// No description provided for @newGame.
   ///
   /// In en, this message translates to:
@@ -1216,7 +1222,7 @@ abstract class AppLocalizations {
   /// No description provided for @tableLabel.
   ///
   /// In en, this message translates to:
-  /// **'Table: {table}'**
+  /// **'Table: \"{table}\"'**
   String tableLabel(String table);
 
   /// No description provided for @tableNameTaken.
@@ -1296,12 +1302,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You are done.'**
   String get youAreDone;
-
-  /// No description provided for @youIndicator.
-  ///
-  /// In en, this message translates to:
-  /// **'YOU>'**
-  String get youIndicator;
 }
 
 class _AppLocalizationsDelegate

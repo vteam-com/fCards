@@ -372,6 +372,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get lobbyAddPlayer => 'Ajouter un joueur';
 
   @override
+  String get lobbyInviteHint =>
+      'Vos amis peuvent aussi rejoindre avec le nom de la table ou un lien partagé.';
+
+  @override
   String get newGame => 'Nouvelle partie';
 
   @override
@@ -636,7 +640,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String tableLabel(String table) {
-    return 'Table : $table';
+    return 'Table : \"$table\"';
   }
 
   @override
@@ -679,7 +683,4 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get youAreDone => 'Vous avez terminé.';
-
-  @override
-  String get youIndicator => 'VOUS>';
 }

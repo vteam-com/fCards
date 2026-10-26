@@ -7,6 +7,12 @@ const String _cardsNode = 'cards';
 const String _tableIdNode = 'table_id';
 const String _createdAtNode = 'created_at';
 
+/// Host of the web app that invitation links and QR codes open.
+const String appInviteHost = 'cards.vteam.com';
+
+/// Query parameter of an invitation link that names the lobby to open.
+const String lobbyLinkParameter = 'lobby';
+
 /// A group getting ready to play, before its table is known.
 ///
 /// Virtual-card lobbies live at `rooms/{id}`, shared physical-card sheets at
@@ -52,6 +58,10 @@ class GameLobby {
 
   /// Lobby id, shared with its live room or score session.
   final String id;
+
+  /// HTTPS link that opens this lobby, for sharing and QR codes.
+  String get inviteUrl =>
+      Uri.https(appInviteHost, '/', {lobbyLinkParameter: id}).toString();
 
   /// Name shown while gathering: the reopened table's name, or the proposed
   /// name of a new table.

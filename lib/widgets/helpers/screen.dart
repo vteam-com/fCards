@@ -317,6 +317,17 @@ class _ScreenState extends State<Screen> with SingleTickerProviderStateMixin {
             ),
           ),
           Positioned.fill(child: _buildTableTopAmbientOverlay()),
+          // Darkens the table top so text stays readable on its lightest
+          // parts and under the moving glow.
+          Positioned.fill(
+            child: IgnorePointer(
+              child: ColoredBox(
+                color: Colors.black.withAlpha(
+                  ConstAnimation.tableTopScrimAlpha,
+                ),
+              ),
+            ),
+          ),
           SafeArea(
             bottom: !widget.extendBodyToBottomEdge,
             child: Column(

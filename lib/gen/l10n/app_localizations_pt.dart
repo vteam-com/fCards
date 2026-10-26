@@ -373,6 +373,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get lobbyAddPlayer => 'Adicionar um jogador';
 
   @override
+  String get lobbyInviteHint =>
+      'Seus amigos também podem entrar com o nome da mesa ou um link compartilhado.';
+
+  @override
   String get newGame => 'Novo jogo';
 
   @override
@@ -637,7 +641,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String tableLabel(String table) {
-    return 'Mesa: $table';
+    return 'Mesa: \"$table\"';
   }
 
   @override
@@ -680,9 +684,6 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get youAreDone => 'Terminaste.';
-
-  @override
-  String get youIndicator => 'TU>';
 }
 
 /// The translations for Portuguese, as used in Portugal (`pt_PT`).
@@ -1054,6 +1055,10 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   String get lobbyAddPlayer => 'Adicionar um jogador';
 
   @override
+  String get lobbyInviteHint =>
+      'Os seus amigos também podem entrar com o nome da mesa ou uma ligação partilhada.';
+
+  @override
   String get newGame => 'Novo jogo';
 
   @override
@@ -1318,7 +1323,7 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String tableLabel(String table) {
-    return 'Mesa: $table';
+    return 'Mesa: \"$table\"';
   }
 
   @override
@@ -1361,7 +1366,4 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get youAreDone => 'Terminaste.';
-
-  @override
-  String get youIndicator => 'TU>';
 }

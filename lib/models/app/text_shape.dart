@@ -1,3 +1,4 @@
+import 'package:cards/models/app/constants_animation.dart';
 import 'package:cards/models/app/constants_layout.dart';
 import 'package:flutter/material.dart';
 
@@ -61,7 +62,7 @@ enum TextColor {
       case TextColor.normal:
         return colorScheme.onSurface;
       case TextColor.muted:
-        return colorScheme.onSurface.withAlpha(ConstLayout.alphaL);
+        return colorScheme.onSurface.withAlpha(ConstAnimation.mutedTextAlpha);
       case TextColor.accent:
         return colorScheme.secondary;
       case TextColor.alert:

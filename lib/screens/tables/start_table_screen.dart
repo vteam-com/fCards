@@ -187,7 +187,9 @@ class _StartTableScreenState extends State<StartTableScreen> {
                 key: const Key('startTable.newTable'),
                 icon: Icons.add_circle_outline,
                 label: localizations.newTable,
-                subLabel: _newTableName,
+                subLabel: _newTableName.isEmpty
+                    ? null
+                    : GameTable.quoted(_newTableName),
                 onTap: () => _open(null),
               ),
             ),
@@ -211,7 +213,7 @@ class _StartTableScreenState extends State<StartTableScreen> {
             MyButtonRectangle.menu(
               key: Key('startTable.table.${table.id}'),
               icon: Icons.table_restaurant,
-              label: table.name,
+              label: GameTable.quoted(table.name),
               subLabel: table.players.join(', '),
               onTap: () => _open(table),
             ),

@@ -224,6 +224,7 @@
   },
   "leaderboardWins": "Wins",
   "lobbyAddPlayer": "Add a player",
+  "lobbyInviteHint": "Friends can also join with the table name or a shared link.",
   "newGame": "New Game",
   "newTable": "New Table",
   "newTableForThisGroup": "New table for this group. Its name is yours to change.",
@@ -359,7 +360,7 @@
   "swapThisWith": "swap this →\n\nwith ↓",
   "table": "Table",
   "tableForThisGroup": "This group already plays at this table.",
-  "tableLabel": "Table: {table}",
+  "tableLabel": "Table: \"{table}\"",
   "@tableLabel": {
     "placeholders": {
       "table": {
@@ -379,6 +380,5 @@
   "whoIsPlayingHint": "Add everyone at the table. We'll find your table for this game, or start a new one.",
   "whoIsPlayingQrHint": "Players who scan join this sheet. You can also type names below.",
   "whoIsPlayingTitle": "Who is playing?",
-  "youAreDone": "You are done.",
-  "youIndicator": "YOU>"
+  "youAreDone": "You are done."
 }

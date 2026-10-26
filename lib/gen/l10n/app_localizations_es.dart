@@ -376,6 +376,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get lobbyAddPlayer => 'Añadir un jugador';
 
   @override
+  String get lobbyInviteHint =>
+      'Tus amigos también pueden unirse con el nombre de la mesa o un enlace compartido.';
+
+  @override
   String get newGame => 'Nueva partida';
 
   @override
@@ -641,7 +645,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String tableLabel(String table) {
-    return 'Mesa: $table';
+    return 'Mesa: \"$table\"';
   }
 
   @override
@@ -685,7 +689,4 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get youAreDone => 'Has terminado.';
-
-  @override
-  String get youIndicator => 'TU>';
 }

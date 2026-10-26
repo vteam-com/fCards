@@ -287,7 +287,9 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
         Expanded(
           child: MyButtonRectangle.menu(
             icon: Icons.table_restaurant,
-            label: selected?.name ?? localizations.leaderboardChooseTable,
+            label: selected == null
+                ? localizations.leaderboardChooseTable
+                : GameTable.quoted(selected.name),
             subLabel: selected == null
                 ? null
                 : tableSummary(
@@ -362,7 +364,7 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
                 icon: table.id == _tableKey
                     ? Icons.check_circle
                     : Icons.table_restaurant,
-                label: table.name,
+                label: GameTable.quoted(table.name),
                 subLabel: tableSummary(
                   table.gameType,
                   table.players,

@@ -87,7 +87,7 @@ class _JoinTableScreenState extends State<JoinTableScreen> {
                               MyButtonRectangle.menu(
                                 key: Key('joinTable.lobby.${lobby.id}'),
                                 icon: Icons.table_restaurant,
-                                label: lobby.name,
+                                label: GameTable.quoted(lobby.name),
                                 subLabel: gameTypeLabel(
                                   lobby.gameType,
                                   localizations,

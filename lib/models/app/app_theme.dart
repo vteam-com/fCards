@@ -1,3 +1,4 @@
+import 'package:cards/models/app/constants_animation.dart';
 import 'package:cards/models/app/constants_layout.dart';
 import 'package:cards/models/app/text_shape.dart';
 import 'package:flutter/material.dart';
@@ -27,7 +28,10 @@ class AppTheme {
   static const String fontFamily = TextShape.fontFamily;
   static final onSurface = colorScheme.onSurface;
   static final surfaceBackground = colorScheme.surface;
-  static final onSurfaceHint = onSurface.withAlpha(ConstLayout.alphaH);
+  // Hints use the muted text alpha so they keep WCAG AA contrast.
+  static final onSurfaceHint = onSurface.withAlpha(
+    ConstAnimation.mutedTextAlpha,
+  );
 
   /// Builds a shared vertical surface gradient for buttons and toolbars.
   static LinearGradient surfaceGradient({
@@ -110,9 +114,7 @@ class AppTheme {
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: onSurface.withAlpha(ConstLayout.alphaH),
-        hintStyle: TextShape.body.styleWith(
-          onSurface.withAlpha(ConstLayout.alphaL),
-        ),
+        hintStyle: TextShape.body.styleWith(onSurfaceHint),
         labelStyle: body,
         enabledBorder: OutlineInputBorder(
           borderSide: BorderSide(

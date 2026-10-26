@@ -16,7 +16,7 @@ Benefit to me: replaying with my usual group takes two taps, and a new group nev
 
 ## 3) Lobby
 
-As a player in the lobby, I see the table name, the game, and who has joined; I can add players or remove them. While the group changes, the lobby tells me whether this exact group already has a table (and shows its name) or will get a new one. **Start Game** is enabled once enough players are in.
+As a player in the lobby, I see the table name (and can rename it), the game with its rules one tap away, how others join (a QR code, the table name, or a shared link), and who has joined. I can add players sharing my device or remove others, but never myself. While the group changes, the lobby tells me whether this exact group already has a table (and shows its name) or will get a new one. **Start Game** stays pinned at the bottom, even on a small phone, and is enabled once enough players are in.
 
 Benefit to me: the game is always recorded at the right table, even if someone joins at the last minute.
 
@@ -28,7 +28,7 @@ Benefit to me: I can find my friends' table without a code.
 
 ## 5) Shareable Invite Link
 
-As a player on the web, I can share a link (`?lobby=…`) from the lobby or the game that opens the lobby directly.
+As a player on any device, I can share a link (`?lobby=…`) from the lobby, or let friends scan its QR code, to open the lobby directly.
 
 Benefit to me: inviting friends is one tap instead of explaining which table to pick.
 

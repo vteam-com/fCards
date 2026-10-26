@@ -80,6 +80,10 @@ class GameTable {
           .toList()
         ..sort();
 
+  /// Returns [name] in double quotes, the way table names are displayed:
+  /// they are two random words, so the quotes keep them together.
+  static String quoted(String name) => '"$name"';
+
   /// Normalizes a table name typed by a player.
   static String normalizeName(String name) =>
       name.trim().toUpperCase().replaceAll(RegExp(r'\s+'), ' ');

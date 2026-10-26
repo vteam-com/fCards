@@ -22,6 +22,15 @@ class ConstAnimation {
   /// Alpha of an outlined button's rim (144 of 255).
   static const int buttonOutlineRimAlpha = 144;
 
+  /// Alpha of the dark tint over the table top (89 of 255, about 35%). It
+  /// keeps every text color at WCAG AA contrast (4.5:1) even on the lightest
+  /// part of the table and under the ambient glow.
+  static const int tableTopScrimAlpha = 89;
+
+  /// Alpha of muted text (217 of 255, 85%): still a step below normal text,
+  /// and above 4.5:1 contrast on the tinted table top.
+  static const int mutedTextAlpha = 217;
+
   /// Opacity of a disabled button's content (Material's disabled opacity).
   static const double disabledOpacity = 0.38;
 

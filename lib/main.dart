@@ -5,6 +5,7 @@ import 'package:cards/models/app/firebase_options.dart';
 import 'package:cards/models/app/locale_controller.dart';
 import 'package:cards/models/game/backend_model.dart';
 import 'package:cards/models/game/card_medium.dart';
+import 'package:cards/models/game/game_lobby.dart';
 import 'package:cards/models/game/score_sheet_setup.dart';
 import 'package:cards/screens/debug/hig_screen.dart';
 import 'package:cards/screens/game/card_scan_screen.dart';

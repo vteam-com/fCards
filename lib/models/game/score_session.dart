@@ -1,4 +1,5 @@
-const String _scoreInviteHost = 'cards.vteam.com';
+import 'package:cards/models/game/game_lobby.dart';
+
 const String _scoreInviteParameter = 'scoreSession';
 
 /// A QR-invite Score Keeper table.
@@ -14,5 +15,5 @@ class ScoreSession {
 
   /// HTTPS URL encoded in the QR code.
   String get inviteUrl =>
-      Uri.https(_scoreInviteHost, '/', {_scoreInviteParameter: id}).toString();
+      Uri.https(appInviteHost, '/', {_scoreInviteParameter: id}).toString();
 }

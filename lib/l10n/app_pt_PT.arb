@@ -180,6 +180,7 @@
   "leaderboardWinRate": "{percent}% ganhos",
   "leaderboardWins": "Vitórias",
   "lobbyAddPlayer": "Adicionar um jogador",
+  "lobbyInviteHint": "Os seus amigos também podem entrar com o nome da mesa ou uma ligação partilhada.",
   "newGame": "Novo jogo",
   "newTable": "Mesa nova",
   "newTableForThisGroup": "Mesa nova para este grupo. Pode mudar-lhe o nome.",
@@ -299,7 +300,7 @@
   "swapThisWith": "troca isto →\\n\\npor ↓",
   "table": "Mesa",
   "tableForThisGroup": "Este grupo já joga nesta mesa.",
-  "tableLabel": "Mesa: {table}",
+  "tableLabel": "Mesa: \"{table}\"",
   "@tableLabel": {
     "placeholders": {
       "table": {
@@ -319,6 +320,5 @@
   "whoIsPlayingHint": "Adicione todos os jogadores. Vamos encontrar a vossa mesa para este jogo ou criar uma nova.",
   "whoIsPlayingQrHint": "Quem digitalizar junta-se a esta folha. Também pode escrever nomes abaixo.",
   "whoIsPlayingTitle": "Quem está a jogar?",
-  "youAreDone": "Terminaste.",
-  "youIndicator": "TU>"
+  "youAreDone": "Terminaste."
 }

@@ -8,6 +8,7 @@ import 'package:cards/models/app/constants_layout.dart';
 import 'package:cards/models/card/card_dimensions.dart';
 import 'package:cards/models/game/backend_model.dart';
 import 'package:cards/models/game/game_model.dart';
+import 'package:cards/models/game/game_table.dart';
 import 'package:cards/screens/game/game_over_dialog.dart';
 import 'package:cards/widgets/cards/card_widget.dart';
 import 'package:cards/widgets/helpers/responsive_layout.dart';
@@ -157,7 +158,9 @@ class GameScreenState extends State<GameScreen> {
         localizations.itsPlayersTurn,
         localizations.finalRoundYouHaveToBeat,
       ),
-      rightText: widget.gameModel.tableName,
+      rightText: widget.gameModel.tableName.isEmpty
+          ? ''
+          : GameTable.quoted(widget.gameModel.tableName),
       spanFold: true,
       onRefresh: _onRefresh,
       getLinkToShare: () {

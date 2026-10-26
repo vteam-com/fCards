@@ -30,6 +30,23 @@ Widget _app(Widget home, {List<ScoreSheetSetup>? openedSheets}) => MaterialApp(
   },
 );
 
+/// Types [names] in the add-player sheet of the players section.
+Future<void> _addPlayers(WidgetTester tester, String names) async {
+  await tester.ensureVisible(find.byKey(const Key('players.add')));
+  await tester.pump();
+  await tester.tap(find.byKey(const Key('players.add')));
+  await _settle(tester);
+  await tester.enterText(
+    find.descendant(
+      of: find.byKey(const Key('players.nameField')),
+      matching: find.byType(TextField),
+    ),
+    names,
+  );
+  await tester.testTextInput.receiveAction(TextInputAction.done);
+  await _settle(tester);
+}
+
 /// Walks the physical-card start flow for [gameType] with [others] added.
 Future<void> _startInPerson(
   WidgetTester tester,
@@ -39,15 +56,7 @@ Future<void> _startInPerson(
   await tester.tap(find.byKey(Key('gameType.${gameType.name}')));
   await _settle(tester);
   expect(find.text('Who is playing?'), findsOneWidget);
-  await tester.enterText(
-    find.descendant(
-      of: find.byKey(const Key('startTable.playerField')),
-      matching: find.byType(TextField),
-    ),
-    others.join(','),
-  );
-  await tester.testTextInput.receiveAction(TextInputAction.done);
-  await _settle(tester);
+  await _addPlayers(tester, others.join(','));
   await tester.tap(find.byKey(const Key('startTable.startSheet')));
   await _settle(tester);
 }
@@ -113,7 +122,7 @@ void main() {
     await tester.pumpWidget(_app(LobbyScreen(lobbyId: lobby.id)));
     await _settle(tester);
 
-    expect(find.text('LUCKY FOX'), findsOneWidget);
+    expect(find.text('"LUCKY FOX"'), findsOneWidget);
     expect(find.text('PROPOSED NAME'), findsNothing);
     expect(
       find.text('This group already plays at this table.'),
@@ -193,17 +202,9 @@ void main() {
       await tester.tap(find.byKey(const Key('gameType.frenchCards9')));
       await _settle(tester);
       expect(find.text('1 player'), findsOneWidget);
-      expect(find.byKey(const Key('startTable.qrCode')), findsNothing);
+      expect(find.byKey(const Key('invite.qrCode')), findsNothing);
 
-      await tester.enterText(
-        find.descendant(
-          of: find.byKey(const Key('startTable.playerField')),
-          matching: find.byType(TextField),
-        ),
-        'BOB',
-      );
-      await tester.testTextInput.receiveAction(TextInputAction.done);
-      await _settle(tester);
+      await _addPlayers(tester, 'BOB');
       expect(find.text('2 players'), findsOneWidget);
       expect(find.byKey(const Key('playerPill.remove.JP')), findsNothing);
 
@@ -250,5 +251,47 @@ void main() {
 
     expect(tester.getRect(find.byType(SingleChildScrollView)).bottom, 390);
     expect(find.text('Step 2 of 2'), findsNothing);
+  });
+
+  testWidgets('the lobby fits a small phone with Start Game pinned', (
+    WidgetTester tester,
+  ) async {
+    tester.view.physicalSize = const Size(320, 568);
+    tester.view.devicePixelRatio = 1.0;
+    tester.view.padding = const FakeViewPadding(top: 20, bottom: 21);
+    addTearDown(tester.view.reset);
+    final GameLobby lobby = await TableService.openLobby(
+      gameType: GameStyles.skyjo,
+      cards: CardMedium.virtual,
+      name: 'COSY ROCKET',
+    );
+    await tester.pumpWidget(_app(LobbyScreen(lobbyId: lobby.id)));
+    await _settle(tester);
+
+    // The quoted table name is the title, so the invite does not repeat it;
+    // others join by the QR code.
+    expect(find.text('"COSY ROCKET"'), findsOneWidget);
+    expect(find.text('Table: "COSY ROCKET"'), findsNothing);
+    expect(find.byKey(const Key('invite.qrCode')), findsOneWidget);
+    // Start Game is reachable without scrolling.
+    expect(
+      tester.getRect(find.byKey(const Key('lobby.startGame'))).bottom,
+      lessThanOrEqualTo(568 - 21),
+    );
+    // The player on this device cannot remove themselves.
+    expect(find.byKey(const Key('playerPill.remove.JP')), findsNothing);
+
+    // Offline, the demo players are already in the room.
+    expect(find.text('5 players'), findsOneWidget);
+    await _addPlayers(tester, 'ZOE');
+    expect(find.text('6 players'), findsOneWidget);
+    expect(find.byKey(const Key('playerPill.remove.ZOE')), findsOneWidget);
+
+    await tester.ensureVisible(find.byKey(const Key('lobby.rules')));
+    await tester.pump();
+    await tester.tap(find.byKey(const Key('lobby.rules')));
+    await _settle(tester);
+    expect(find.text('Game Rules'), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 }
