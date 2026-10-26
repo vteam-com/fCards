@@ -72,15 +72,14 @@ class _LobbyScreenState extends State<LobbyScreen> {
       title: lobby == null
           ? localizations.startTable
           : GameTable.quoted(_groupTable?.name ?? lobby.name),
-      toolbarActions: [
-        if (lobby != null)
-          IconButton(
-            key: const Key('lobby.rename'),
-            tooltip: localizations.tableRename,
-            onPressed: _rename,
-            icon: const Icon(Icons.edit),
-          ),
-      ],
+      titleAction: lobby == null
+          ? null
+          : IconButton(
+              key: const Key('lobby.rename'),
+              tooltip: localizations.tableRename,
+              onPressed: _rename,
+              icon: const Icon(Icons.edit, size: ConstLayout.iconS),
+            ),
       getLinkToShare: lobby == null ? null : () => lobby.inviteUrl,
       child: lobby == null
           ? Center(child: TextBody(localizations.tableNotFound))

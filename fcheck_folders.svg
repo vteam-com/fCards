@@ -1767,16 +1767,16 @@
   <title>widgets/buttons/my_button_rectangle.dart ▶ models/app/constants_layout.dart</title>
 </g>
 <g>
-  <path d="M 549.0 614.0 H 802.0 Q 808.0 614.0 808.0 620.0 V 2633.0 Q 808.0 2639.0 802.0 2639.0 H 545.0" class="edgeVertical"/>
-  <title>screens/leaderboard/leaderboard_screen.dart ▶ widgets/helpers/player_avatar.dart</title>
+  <path d="M 549.0 890.0 H 802.0 Q 808.0 890.0 808.0 896.0 V 2883.0 Q 808.0 2889.0 802.0 2889.0 H 545.0" class="edgeVertical"/>
+  <title>screens/keepscore/golf_score_screen.dart ▶ widgets/tables/invite_card.dart</title>
 </g>
 <g>
   <path d="M 549.0 3054.0 H 805.0 Q 811.0 3054.0 811.0 3060.0 V 5481.0 Q 811.0 5487.0 805.0 5487.0 H 545.0" class="edgeVertical"/>
   <title>widgets/buttons/app_selector_buttons.dart ▶ models/app/constants_layout.dart</title>
 </g>
 <g>
-  <path d="M 549.0 890.0 H 805.0 Q 811.0 890.0 811.0 896.0 V 2915.0 Q 811.0 2921.0 805.0 2921.0 H 545.0" class="edgeVertical"/>
-  <title>screens/keepscore/golf_score_screen.dart ▶ widgets/tables/table_summary.dart</title>
+  <path d="M 549.0 614.0 H 805.0 Q 811.0 614.0 811.0 620.0 V 2633.0 Q 811.0 2639.0 805.0 2639.0 H 545.0" class="edgeVertical"/>
+  <title>screens/leaderboard/leaderboard_screen.dart ▶ widgets/helpers/player_avatar.dart</title>
 </g>
 <g>
   <path d="M 549.0 1862.0 H 808.0 Q 814.0 1862.0 814.0 1868.0 V 3887.0 Q 814.0 3893.0 808.0 3893.0 H 545.0" class="edgeVertical"/>
@@ -3389,8 +3389,8 @@
 24. widgets/helpers/screen.dart
 25. widgets/player/player_edit_tile.dart
 26. widgets/player/player_header.dart
-27. widgets/tables/rename_table_dialog.dart
-28. widgets/tables/table_summary.dart
+27. widgets/tables/invite_card.dart
+28. widgets/tables/rename_table_dialog.dart
 29. widgets/text/app_text.dart</title></g><text x="414.0" y="884.0" text-anchor="middle" dominant-baseline="middle" class="textNormal">golf_score_screen.dart</text>
 <g class="badge incomingBadge">
   <path d="M 539.0,911.0 L 551.0,904.0 Q 554.0,904.0 554.0,907.0 L 554.0,915.0 Q 554.0,918.0 551.0,918.0 Z" fill="#3b82f6"/>
@@ -3460,19 +3460,19 @@
 3. widgets/text/app_text.dart</title></g><text x="414.0" y="2862.0" text-anchor="middle" dominant-baseline="middle" class="textNormal">player_pill.dart</text>
 <g class="badge incomingBadge">
   <path d="M 539.0,2889.0 L 551.0,2882.0 Q 554.0,2882.0 554.0,2885.0 L 554.0,2893.0 Q 554.0,2896.0 551.0,2896.0 Z" fill="#3b82f6"/>
-  <text x="549.32" y="2890.0" text-anchor="middle" fill="white" font-size="8.0" font-weight="bold">2</text><title>1. screens/tables/lobby_screen.dart
-2. screens/tables/who_is_playing_step.dart</title></g><g class="badge outgoingBadge">
+  <text x="549.32" y="2890.0" text-anchor="middle" fill="white" font-size="8.0" font-weight="bold">3</text><title>1. screens/keepscore/golf_score_screen.dart
+2. screens/tables/lobby_screen.dart
+3. screens/tables/who_is_playing_step.dart</title></g><g class="badge outgoingBadge">
   <path d="M 555.0,2900.0 L 543.0,2893.0 Q 540.0,2893.0 540.0,2896.0 L 540.0,2904.0 Q 540.0,2907.0 543.0,2907.0 Z" fill="#10b981"/>
   <text x="544.68" y="2901.0" text-anchor="middle" fill="white" font-size="8.0" font-weight="bold">3</text><title>1. models/app/constants_layout.dart
 2. widgets/buttons/my_button_round.dart
 3. widgets/text/app_text.dart</title></g><text x="414.0" y="2894.0" text-anchor="middle" dominant-baseline="middle" class="textNormal">invite_card.dart</text>
 <g class="badge incomingBadge">
   <path d="M 539.0,2921.0 L 551.0,2914.0 Q 554.0,2914.0 554.0,2917.0 L 554.0,2925.0 Q 554.0,2928.0 551.0,2928.0 Z" fill="#3b82f6"/>
-  <text x="549.32" y="2922.0" text-anchor="middle" fill="white" font-size="8.0" font-weight="bold">5</text><title>1. screens/keepscore/golf_score_screen.dart
-2. screens/leaderboard/leaderboard_screen.dart
-3. screens/tables/join_table_screen.dart
-4. screens/tables/lobby_screen.dart
-5. widgets/helpers/account_details.dart</title></g><g class="badge outgoingBadge">
+  <text x="549.32" y="2922.0" text-anchor="middle" fill="white" font-size="8.0" font-weight="bold">4</text><title>1. screens/leaderboard/leaderboard_screen.dart
+2. screens/tables/join_table_screen.dart
+3. screens/tables/lobby_screen.dart
+4. widgets/helpers/account_details.dart</title></g><g class="badge outgoingBadge">
   <path d="M 555.0,2932.0 L 543.0,2925.0 Q 540.0,2925.0 540.0,2928.0 L 540.0,2936.0 Q 540.0,2939.0 543.0,2939.0 Z" fill="#10b981"/>
   <text x="544.68" y="2933.0" text-anchor="middle" fill="white" font-size="8.0" font-weight="bold">1</text><title>1. models/game/game_styles.dart</title></g><text x="414.0" y="2926.0" text-anchor="middle" dominant-baseline="middle" class="textNormal">table_summary.dart</text>
 <g class="badge incomingBadge">

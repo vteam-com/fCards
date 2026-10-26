@@ -2,7 +2,6 @@
   "account": "Cuenta",
   "addAnotherPlayer": "Anadir otro jugador",
   "appleSignInFailed": "Fallo el inicio de sesion con Apple.",
-  "apply": "Aplicar",
   "appTitle": "VTeam Cards",
   "@appTitle": {
     "description": "DO NOT TRANSLATE. This is the official brand name."
@@ -276,7 +275,6 @@
   "scanTapToCorrect": "Toca una burbuja de valor de carta para corregirla",
   "scanWebPhotoHint": "Elige una foto de una carta de tu dispositivo para escanearla.",
   "scoreSheetNotFound": "No se encontro ninguna hoja con ese nombre de mesa.",
-  "scoreSheetTitle": "Hoja de puntos de {game}",
   "selectAStatus": "Selecciona un estado",
   "selectTableToJoin": "Selecciona una mesa",
   "signIn": "Iniciar sesion",

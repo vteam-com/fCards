@@ -7,7 +7,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  testWidgets('shows player identity and an icon-only remove action', (
+  testWidgets('shows player identity and a minus badge to remove', (
     WidgetTester tester,
   ) async {
     bool wasRemoved = false;
@@ -33,19 +33,14 @@ void main() {
     expect(find.text('JP'), findsOneWidget);
     expect(find.text('jp@example.com'), findsOneWidget);
     expect(find.byIcon(Icons.drag_indicator), findsOneWidget);
-    expect(find.byIcon(Icons.close), findsOneWidget);
+    // Like removing an app on the iPhone home screen: a minus badge on the
+    // card's top-left corner, with no text.
+    expect(find.byIcon(Icons.remove), findsOneWidget);
     expect(find.text('Remove'), findsNothing);
-    final Finder removeButtonFinder = find.ancestor(
-      of: find.byIcon(Icons.close),
-      matching: find.byType(IconButton),
-    );
-    final IconButton removeButton = tester.widget<IconButton>(
-      removeButtonFinder,
-    );
-    expect(
-      removeButton.color,
-      Theme.of(tester.element(find.byType(Scaffold))).colorScheme.error,
-    );
+    final Rect badge = tester.getRect(find.byIcon(Icons.remove));
+    final Rect avatar = tester.getRect(find.text('JP'));
+    expect(badge.left, lessThan(avatar.left));
+    expect(badge.top, lessThan(avatar.top));
     await tester.tap(find.byTooltip('Edit initials'));
     expect(initialsEditOpened, isTrue);
     await tester.tap(find.byTooltip('Remove'));

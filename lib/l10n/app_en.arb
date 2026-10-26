@@ -2,7 +2,6 @@
   "account": "Account",
   "addAnotherPlayer": "Add another player",
   "appleSignInFailed": "Apple sign-in failed.",
-  "apply": "Apply",
   "appTitle": "VTeam Cards",
   "@appTitle": {
     "description": "DO NOT TRANSLATE. This is the official brand name."
@@ -329,14 +328,6 @@
   "scanTapToCorrect": "Tap a card value bubble to correct it",
   "scanWebPhotoHint": "Choose a card photo from your device to scan.",
   "scoreSheetNotFound": "No score sheet found for that table name.",
-  "scoreSheetTitle": "{game} Score Sheet",
-  "@scoreSheetTitle": {
-    "placeholders": {
-      "game": {
-        "type": "String"
-      }
-    }
-  },
   "selectAStatus": "Select a status",
   "selectTableToJoin": "Select a Table to Join",
   "signIn": "Sign in",

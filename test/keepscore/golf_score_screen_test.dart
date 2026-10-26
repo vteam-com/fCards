@@ -149,4 +149,79 @@ void main() {
       greaterThanOrEqualTo(415),
     );
   });
+
+  testWidgets('the table name is the title; one pencil edits the sheet', (
+    WidgetTester tester,
+  ) async {
+    _setScreen(tester, const Size(390, 844));
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: const GolfScoreScreen(
+          setup: ScoreSheetSetup(
+            gameType: GameStyles.frenchCards9,
+            tableName: 'LUCKY FOX',
+            players: <String>['BOB', 'SUE'],
+          ),
+        ),
+      ),
+    );
+    await _settle(tester);
+
+    expect(find.text('"LUCKY FOX"'), findsOneWidget);
+    expect(find.text('Table: "LUCKY FOX"'), findsNothing);
+    expect(find.byIcon(Icons.edit), findsOneWidget);
+    expect(find.byKey(const Key('scoreKeeper.renameTable')), findsNothing);
+
+    await tester.tap(find.byKey(const Key('scoreKeeper.edit')));
+    await _settle(tester);
+    expect(find.byKey(const Key('scoreKeeper.renameTable')), findsOneWidget);
+  });
+
+  testWidgets('edit mode fits a phone in landscape; back keeps the edits', (
+    WidgetTester tester,
+  ) async {
+    _setScreen(tester, const Size(844, 390));
+    tester.view.padding = const FakeViewPadding(bottom: 21);
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: const GolfScoreScreen(
+          setup: ScoreSheetSetup(
+            gameType: GameStyles.frenchCards9,
+            tableName: 'LUCKY FOX',
+            players: <String>['BOB', 'SUE', 'ANN', 'TOM'],
+          ),
+        ),
+      ),
+    );
+    await _settle(tester);
+    await tester.tap(find.byKey(const Key('scoreKeeper.edit')));
+    await _settle(tester);
+
+    expect(tester.takeException(), isNull);
+    // No Cancel / Apply and no Done: going back keeps the changes. Renaming
+    // is a small pencil by the title.
+    expect(find.text('Cancel'), findsNothing);
+    expect(find.byIcon(Icons.check), findsNothing);
+    expect(
+      find.descendant(
+        of: find.byType(AppBar),
+        matching: find.byKey(const Key('scoreKeeper.renameTable')),
+      ),
+      findsOneWidget,
+    );
+    // The player cards are compact, so the add actions fit on screen.
+    expect(
+      tester.getRect(find.byKey(const Key('scoreKeeper.addPlayer'))).bottom,
+      lessThanOrEqualTo(390),
+    );
+
+    await tester.tap(find.byType(BackButton));
+    await _settle(tester);
+    expect(find.byKey(const Key('scoreKeeper.renameTable')), findsNothing);
+    expect(find.byKey(const Key('scoreKeeper.edit')), findsOneWidget);
+  });
 }

@@ -18,10 +18,14 @@ class PlayerEditTile extends StatelessWidget {
     this.avatarUrl,
     this.email,
   });
-  static const int _emailMaxLines = 2;
+  static const int _emailMaxLines = 1;
 
   /// Account avatar image URL, when available.
   final String? avatarUrl;
+
+  /// Height shared by editable player and add-player cards.
+  /// Height of the card itself (89).
+  static const double cardHeight = ConstLayout.sizeXXL + ConstLayout.sizeXL;
 
   /// Localized label describing the initials edit action.
   final String editLabel;
@@ -33,7 +37,7 @@ class PlayerEditTile extends StatelessWidget {
   final String initials;
 
   /// Largest comfortable player tile width on roomy screens.
-  static const double maxWidth = 233.0;
+  static const double maxWidth = 144.0;
 
   /// Smallest tile width before the row switches to horizontal scrolling.
   static const double minWidth = 55.0;
@@ -44,12 +48,14 @@ class PlayerEditTile extends StatelessWidget {
   /// Called when the remove action is tapped.
   final VoidCallback onRemove;
 
+  /// How far the remove badge sits outside the card's top-left corner.
+  static const double removeBadgeOverhang = ConstLayout.paddingM;
+
   /// Accessible tooltip for the icon-only remove button.
   final String removeTooltip;
 
-  /// Height shared by editable player and add-player cards.
-  static const double tileHeight =
-      ConstLayout.sizeXXL + ConstLayout.playerZoneCTAHeight;
+  /// Height of the tile: the card plus the badge overhanging its corner.
+  static const double tileHeight = cardHeight + removeBadgeOverhang;
 
   /// Responsive width selected by the parent player row.
   final double width;
@@ -58,75 +64,107 @@ class PlayerEditTile extends StatelessWidget {
     final ColorScheme colorScheme = Theme.of(context).colorScheme;
     final String? playerEmail = email;
 
-    return Container(
+    // A compact card with the avatar (and email) in the middle and the drag
+    // handle in its top-right corner. Like removing an app on the iPhone
+    // home screen, a grey minus badge sits on its top-left corner.
+    return SizedBox(
       width: width,
       height: tileHeight,
-      padding: const EdgeInsets.all(ConstLayout.paddingM),
-      decoration: BoxDecoration(
-        color: AppTheme.panelInputZone,
-        border: Border.all(color: colorScheme.outline),
-        borderRadius: BorderRadius.circular(ConstLayout.radiusS),
-      ),
-      child: Column(
+      child: Stack(
         children: [
-          Expanded(
-            child: Tooltip(
-              message: editLabel,
-              child: InkWell(
+          Positioned.fill(
+            left: removeBadgeOverhang,
+            top: removeBadgeOverhang,
+            child: Container(
+              decoration: BoxDecoration(
+                color: AppTheme.panelInputZone,
+                border: Border.all(color: colorScheme.outline),
                 borderRadius: BorderRadius.circular(ConstLayout.radiusS),
-                onTap: onEditInitials,
-                child: Stack(
-                  children: [
-                    Positioned.fill(
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        spacing: ConstLayout.sizeXS,
-                        children: [
-                          PlayerAvatar(
-                            radius: ConstLayout.sizeL,
-                            photoUrl: avatarUrl,
-                            initials: initials,
+              ),
+              child: Stack(
+                children: [
+                  Positioned.fill(
+                    child: Tooltip(
+                      message: editLabel,
+                      child: InkWell(
+                        borderRadius: BorderRadius.circular(
+                          ConstLayout.radiusS,
+                        ),
+                        onTap: onEditInitials,
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: ConstLayout.paddingM,
                           ),
-                          if (playerEmail != null && playerEmail.isNotEmpty)
-                            Tooltip(
-                              message: playerEmail,
-                              child: TextBody(
-                                playerEmail,
-                                maxLines: _emailMaxLines,
-                                overflow: TextOverflow.ellipsis,
-                                align: TextAlign.center,
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            spacing: ConstLayout.sizeXS,
+                            children: [
+                              PlayerAvatar(
+                                radius: ConstLayout.sizeL,
+                                photoUrl: avatarUrl,
+                                initials: initials,
                               ),
-                            ),
-                        ],
-                      ),
-                    ),
-                    Positioned(
-                      top: ConstLayout.paddingXS,
-                      right: ConstLayout.paddingXS,
-                      child: IgnorePointer(
-                        child: Icon(
-                          Icons.drag_indicator,
-                          color: colorScheme.outline,
-                          size: ConstLayout.iconXS,
+                              if (playerEmail != null && playerEmail.isNotEmpty)
+                                Tooltip(
+                                  message: playerEmail,
+                                  child: TextBody(
+                                    playerEmail,
+                                    maxLines: _emailMaxLines,
+                                    overflow: TextOverflow.ellipsis,
+                                    align: TextAlign.center,
+                                  ),
+                                ),
+                            ],
+                          ),
                         ),
                       ),
                     ),
-                  ],
-                ),
+                  ),
+                  Positioned(
+                    top: ConstLayout.paddingS,
+                    right: ConstLayout.paddingS,
+                    child: IgnorePointer(
+                      child: Icon(
+                        Icons.drag_indicator,
+                        color: colorScheme.outline,
+                        size: ConstLayout.iconXS,
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
           ),
-          IconButton(
-            tooltip: removeTooltip,
-            color: colorScheme.error,
-            constraints: const BoxConstraints.tightFor(
-              width: ConstLayout.sizeXXL,
-              height: ConstLayout.sizeXXL,
+          Positioned(
+            top: 0,
+            left: 0,
+            child: IconButton(
+              tooltip: removeTooltip,
+              constraints: const BoxConstraints.tightFor(
+                width: ConstLayout.sizeXL,
+                height: ConstLayout.sizeXL,
+              ),
+              padding: EdgeInsets.zero,
+              alignment: Alignment.topLeft,
+              onPressed: onRemove,
+              icon: Container(
+                width: ConstLayout.iconS,
+                height: ConstLayout.iconS,
+                decoration: BoxDecoration(
+                  color: Colors.grey.shade600,
+                  shape: BoxShape.circle,
+                  border: Border.all(
+                    color: Colors.white.withAlpha(ConstLayout.alphaM),
+                    width: ConstLayout.strokeXXS,
+                  ),
+                ),
+                child: const Icon(
+                  Icons.remove,
+                  size: ConstLayout.iconXS,
+                  color: Colors.white,
+                ),
+              ),
             ),
-            iconSize: ConstLayout.iconM,
-            padding: EdgeInsets.zero,
-            onPressed: onRemove,
-            icon: const Icon(Icons.close),
           ),
         ],
       ),

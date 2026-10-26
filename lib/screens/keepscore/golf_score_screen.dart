@@ -1,6 +1,7 @@
 // ignore_for_file: require_trailing_commas, deprecated_member_use
 
 import 'dart:async';
+import 'dart:math';
 
 import 'package:cards/gen/l10n/app_localizations.dart';
 import 'package:cards/models/app/app_theme.dart';
@@ -30,11 +31,10 @@ import 'package:cards/widgets/player/player_edit_tile.dart';
 import 'package:cards/widgets/player/player_header.dart';
 import 'package:cards/models/game/score_sheet_setup.dart';
 import 'package:cards/models/game/table_service.dart';
+import 'package:cards/widgets/tables/invite_card.dart';
 import 'package:cards/widgets/tables/rename_table_dialog.dart';
-import 'package:cards/widgets/tables/table_summary.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:qr_flutter/qr_flutter.dart';
 
 enum _NewGameAction { saveResult, clearScores, startWithQr }
 
@@ -327,16 +327,6 @@ class _GolfScoreScreenState extends State<GolfScoreScreen> {
     });
   }
 
-  void _cancelPlayerEditing() {
-    setState(() {
-      _playerEditsDraft = null;
-      _playerEditsDraftIds = null;
-      _newPlayerIndex = null;
-      _editingPlayers = false;
-      _selectedCell = null;
-    });
-  }
-
   void _applyPlayerEditing(GolfScoreModel model) {
     final GolfScoreModel? draft = _playerEditsDraft;
     if (draft == null) {
@@ -540,7 +530,7 @@ class _GolfScoreScreenState extends State<GolfScoreScreen> {
           alignment: Alignment.topCenter,
           child: Column(
             mainAxisSize: MainAxisSize.min,
-            spacing: ConstLayout.paddingM,
+            spacing: ConstLayout.sizeXL,
             children: [
               SizedBox(
                 width: rowWidth,
@@ -578,22 +568,22 @@ class _GolfScoreScreenState extends State<GolfScoreScreen> {
                   },
                 ),
               ),
-              Row(
-                mainAxisSize: MainAxisSize.min,
-                spacing: columnGap,
+              // Compact buttons, so adding players costs one row of height.
+              Wrap(
+                alignment: WrapAlignment.center,
+                spacing: ConstLayout.sizeM,
+                runSpacing: ConstLayout.sizeS,
                 children: [
-                  _buildAddPlayerTile(
+                  _buildAddPlayerButton(
                     key: const Key('scoreKeeper.addPlayer'),
-                    tooltip: localizations.addAnotherPlayer,
-                    icon: Icons.add,
-                    width: tileWidth,
+                    label: localizations.addAnotherPlayer,
+                    icon: Icons.person_add,
                     onPressed: () => _addPlayer(scoreModel),
                   ),
-                  _buildAddPlayerTile(
+                  _buildAddPlayerButton(
                     key: const Key('scoreKeeper.invitePlayerWithQr'),
-                    tooltip: localizations.invitePlayerWithQr,
+                    label: localizations.invitePlayerWithQr,
                     icon: Icons.qr_code,
-                    width: tileWidth,
                     onPressed: () => _invitePlayerWithQr(scoreModel),
                   ),
                 ],
@@ -605,26 +595,27 @@ class _GolfScoreScreenState extends State<GolfScoreScreen> {
     );
   }
 
-  /// Builds a dashed placeholder tile used for the add-player actions.
-  Widget _buildAddPlayerTile({
+  /// Builds one of the add-player buttons under the player cards.
+  Widget _buildAddPlayerButton({
     required Key key,
-    required String tooltip,
+    required String label,
     required IconData icon,
-    required double width,
     required VoidCallback onPressed,
   }) {
-    return SizedBox(
-      width: width,
-      height: PlayerEditTile.tileHeight,
-      child: CustomPaint(
-        painter: _DashedBorderPainter(
-          color: Theme.of(context).colorScheme.outline,
-        ),
-        child: IconButton(
-          key: key,
-          tooltip: tooltip,
-          icon: Icon(icon),
-          onPressed: onPressed,
+    return MyButtonRectangle.secondary(
+      key: key,
+      onTap: onPressed,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: ConstLayout.paddingL),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          spacing: ConstLayout.sizeS,
+          children: [
+            Icon(icon, size: ConstLayout.iconS),
+            Flexible(
+              child: FittedBox(fit: BoxFit.scaleDown, child: TextLabel(label)),
+            ),
+          ],
         ),
       ),
     );
@@ -904,72 +895,97 @@ class _GolfScoreScreenState extends State<GolfScoreScreen> {
     final Widget? keypadPane = _editingPlayers
         ? null
         : _buildKeypadPane(scoreModel);
-    return Screen(
-      title: l10n.scoreSheetTitle(gameTypeLabel(storedModel.gameType, l10n)),
-      isWaiting: false,
-      spanFold: true,
-      onRefresh: _editingPlayers ? null : () => confirmNewGame(storedModel),
-      toolbarActions: _editingPlayers
-          ? const []
-          : [
-              IconButton(
-                key: const Key('scoreKeeper.editPlayers'),
-                tooltip: l10n.editPlayers,
-                icon: const Icon(Icons.edit),
-                onPressed: () => _beginPlayerEditing(scoreModel),
-              ),
-            ],
-      child: RawKeyboardListener(
-        focusNode: _keyboardFocusNode,
-        onKey: _handleKeyEvent,
-        autofocus: true,
-        child: GestureDetector(
-          behavior: HitTestBehavior.translucent,
-          onTap: () {
-            setState(() {
-              _selectedCell = null;
-            });
-          },
-          // The keypad gets its own pane beside the sheet in landscape, and
-          // across the fold of a folded foldable; otherwise it shows inline
-          // under the rounds.
-          child: FoldAwarePanes(
-            primary: _buildSheet(
-              scoreModel,
-              ranks,
-              l10n,
-              storedModel,
-              colorScheme,
-              inlineKeypad: false,
-            ),
-            secondary: keypadPane,
-            flat:
-                keypadPane != null &&
-                    ResponsiveLayout.of(context).prefersSideBySide
-                ? Row(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      Expanded(
-                        child: _buildSheet(
-                          scoreModel,
-                          ranks,
-                          l10n,
-                          storedModel,
-                          colorScheme,
-                          inlineKeypad: false,
-                        ),
-                      ),
-                      keypadPane,
-                    ],
-                  )
-                : _buildSheet(
-                    scoreModel,
-                    ranks,
-                    l10n,
-                    storedModel,
-                    colorScheme,
-                    inlineKeypad: true,
+    return PopScope(
+      canPop: !_editingPlayers,
+      onPopInvokedWithResult: (bool didPop, Object? _) {
+        if (!didPop) {
+          _applyPlayerEditing(storedModel);
+        }
+      },
+      child: Screen(
+        // The table name is the title, saving the room a header row took.
+        title: _tableName(storedModel).isEmpty
+            ? l10n.newTable
+            : GameTable.quoted(_tableName(storedModel)),
+        isWaiting: false,
+        spanFold: true,
+        onRefresh: _editingPlayers ? null : () => confirmNewGame(storedModel),
+        // One pencil edits everything on the sheet: the players, and the
+        // table name from a pencil by the title. Going back keeps the changes.
+        onBack: _editingPlayers ? () => _applyPlayerEditing(storedModel) : null,
+        // Renaming is rare, so in edit mode it is a small pencil by the
+        // title.
+        titleAction: _editingPlayers
+            ? IconButton(
+                key: const Key('scoreKeeper.renameTable'),
+                tooltip: l10n.tableRename,
+                icon: const Icon(Icons.edit, size: ConstLayout.iconS),
+                onPressed: () => _renameTable(storedModel),
+              )
+            : null,
+        toolbarActions: _editingPlayers
+            ? const []
+            : [
+                if (_activeScoreSession case final ScoreSession session)
+                  IconButton(
+                    key: const Key('scoreKeeper.showQr'),
+                    tooltip: l10n.scanQrToJoin,
+                    icon: const Icon(Icons.qr_code),
+                    onPressed: () => _showScoreSessionQrCode(session),
                   ),
+                IconButton(
+                  key: const Key('scoreKeeper.edit'),
+                  tooltip: l10n.editPlayers,
+                  icon: const Icon(Icons.edit),
+                  onPressed: () => _beginPlayerEditing(scoreModel),
+                ),
+              ],
+        child: RawKeyboardListener(
+          focusNode: _keyboardFocusNode,
+          onKey: _handleKeyEvent,
+          autofocus: true,
+          child: GestureDetector(
+            behavior: HitTestBehavior.translucent,
+            onTap: () {
+              setState(() {
+                _selectedCell = null;
+              });
+            },
+            // The keypad gets its own pane beside the sheet in landscape, and
+            // across the fold of a folded foldable; otherwise it shows inline
+            // under the rounds.
+            child: FoldAwarePanes(
+              primary: _buildSheet(
+                scoreModel,
+                ranks,
+                colorScheme,
+                inlineKeypad: false,
+              ),
+              secondary: keypadPane,
+              flat:
+                  keypadPane != null &&
+                      ResponsiveLayout.of(context).prefersSideBySide
+                  ? Row(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Expanded(
+                          child: _buildSheet(
+                            scoreModel,
+                            ranks,
+                            colorScheme,
+                            inlineKeypad: false,
+                          ),
+                        ),
+                        keypadPane,
+                      ],
+                    )
+                  : _buildSheet(
+                      scoreModel,
+                      ranks,
+                      colorScheme,
+                      inlineKeypad: true,
+                    ),
+            ),
           ),
         ),
       ),
@@ -1002,69 +1018,58 @@ class _GolfScoreScreenState extends State<GolfScoreScreen> {
   Widget _buildSheet(
     GolfScoreModel scoreModel,
     List<int> ranks,
-    AppLocalizations l10n,
-    GolfScoreModel storedModel,
     ColorScheme colorScheme, {
     required bool inlineKeypad,
   }) {
+    if (_editingPlayers) {
+      return _buildEditSheet(scoreModel, ranks);
+    }
     return Center(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          _buildTableHeader(storedModel, l10n),
-          if (_editingPlayers)
-            _buildPlayersHeader(scoreModel, ranks)
-          else
-            FittedBox(child: _buildPlayersHeader(scoreModel, ranks)),
+          FittedBox(child: _buildPlayersHeader(scoreModel, ranks)),
           Expanded(
-            child: _editingPlayers
-                ? const SizedBox.expand()
-                : SingleChildScrollView(
-                    controller: _scrollController,
-                    padding: Screen.withBottomInset(context, EdgeInsets.zero),
-                    child: FittedBox(
-                      child: Column(
-                        children: [
-                          _buildRounds(context, scoreModel, ranks),
-                          if (inlineKeypad && _selectedCell != null)
-                            _buildKeyboardAndCameraSection(scoreModel),
-                          _buildAddOrRemoveRow(
-                            context,
-                            scoreModel,
-                            colorScheme,
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-          ),
-          if (_editingPlayers)
-            Padding(
-              padding: Screen.withBottomInset(
-                context,
-                const EdgeInsets.only(bottom: ConstLayout.paddingL),
-              ),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                spacing: ConstLayout.sizeM,
-                children: [
-                  MyButtonRectangle.secondary(
-                    width: ConstLayout.dialogButtonWidth,
-                    height: ConstLayout.dialogButtonHeight,
-                    onTap: _cancelPlayerEditing,
-                    child: TextLabel(l10n.cancel),
-                  ),
-                  MyButtonRectangle.primary(
-                    width: ConstLayout.dialogButtonWidth,
-                    height: ConstLayout.dialogButtonHeight,
-                    onTap: () => _applyPlayerEditing(storedModel),
-                    child: TextLabel(l10n.apply),
-                  ),
-                ],
+            child: SingleChildScrollView(
+              controller: _scrollController,
+              padding: Screen.withBottomInset(context, EdgeInsets.zero),
+              child: FittedBox(
+                child: Column(
+                  children: [
+                    _buildRounds(context, scoreModel, ranks),
+                    if (inlineKeypad && _selectedCell != null)
+                      _buildKeyboardAndCameraSection(scoreModel),
+                    _buildAddOrRemoveRow(context, scoreModel, colorScheme),
+                  ],
+                ),
               ),
             ),
+          ),
         ],
       ),
+    );
+  }
+
+  /// Edit mode: the players and the ways to add them, in one scroll. Going
+  /// back keeps the changes.
+  Widget _buildEditSheet(GolfScoreModel scoreModel, List<int> ranks) {
+    return LayoutBuilder(
+      builder: (BuildContext _, BoxConstraints constraints) {
+        final EdgeInsets padding = Screen.withBottomInset(
+          context,
+          const EdgeInsets.all(ConstLayout.paddingL),
+        );
+        // Centered in the space when it fits; scrolls when it does not.
+        return SingleChildScrollView(
+          padding: padding,
+          child: ConstrainedBox(
+            constraints: BoxConstraints(
+              minHeight: max(0, constraints.maxHeight - padding.vertical),
+            ),
+            child: Center(child: _buildPlayersHeader(scoreModel, ranks)),
+          ),
+        );
+      },
     );
   }
 
@@ -1168,44 +1173,9 @@ class _GolfScoreScreenState extends State<GolfScoreScreen> {
     showGameClosedDialog(context, names[winnerIndex]);
   }
 
-  /// Table name with a rename button; on a shared sheet, tapping the name
-  /// shows the QR invitation again.
-  Widget _buildTableHeader(GolfScoreModel model, AppLocalizations l10n) {
-    final ScoreSession? session = _activeScoreSession;
-    final String name = _groupTable?.name ?? model.tableName;
-    return Padding(
-      padding: const EdgeInsets.only(top: ConstLayout.paddingM),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        spacing: ConstLayout.sizeS,
-        children: [
-          Flexible(
-            child: InkWell(
-              onTap: session == null
-                  ? null
-                  : () => _showScoreSessionQrCode(session),
-              child: Padding(
-                padding: const EdgeInsets.all(ConstLayout.paddingS),
-                child: TextLabel(
-                  name.isEmpty ? l10n.newTable : l10n.tableLabel(name),
-                  key: const Key('scoreKeeper.tableName'),
-                  overflow: TextOverflow.ellipsis,
-                  color: TextColor.accent,
-                ),
-              ),
-            ),
-          ),
-          if (!_editingPlayers)
-            IconButton(
-              key: const Key('scoreKeeper.renameTable'),
-              tooltip: l10n.tableRename,
-              icon: const Icon(Icons.edit, size: ConstLayout.iconXS),
-              onPressed: () => _renameTable(model),
-            ),
-        ],
-      ),
-    );
-  }
+  /// The name of the players' table, or of the sheet before it has one.
+  String _tableName(GolfScoreModel model) =>
+      _groupTable?.name ?? model.tableName;
 
   /// Looks up the table for the sheet's current players when they change.
   ///
@@ -1324,47 +1294,19 @@ class _GolfScoreScreenState extends State<GolfScoreScreen> {
 
   /// Displays an existing score-session invitation for additional players.
   Future<void> _showScoreSessionQrCode(ScoreSession session) async {
-    await showDialog<void>(
+    final AppLocalizations localizations = AppLocalizations.of(context);
+    // The shared invite card puts the QR code beside its text, so it fits a
+    // phone in landscape.
+    await showAppBottomSheet<void>(
       context: context,
-      builder: (BuildContext dialogContext) {
-        final AppLocalizations localizations = AppLocalizations.of(
-          dialogContext,
-        );
-        return Dialog(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(
-              maxWidth: ConstLayout.mainMenuMaxWidth,
-            ),
-            child: Padding(
-              padding: const EdgeInsets.all(ConstLayout.paddingL),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  TextTitle(
-                    localizations.tableLabel(session.tableName),
-                    align: TextAlign.center,
-                  ),
-                  const SizedBox(height: ConstLayout.sizeM),
-                  QrImageView(
-                    data: session.inviteUrl,
-                    size: ConstLayout.scoreQrCodeSize,
-                    backgroundColor: Colors.white,
-                  ),
-                  const SizedBox(height: ConstLayout.sizeM),
-                  TextBody(localizations.scanQrToJoin, align: TextAlign.center),
-                  const SizedBox(height: ConstLayout.sizeM),
-                  MyButtonRectangle.secondary(
-                    width: ConstLayout.dialogButtonWidth,
-                    height: ConstLayout.dialogButtonHeight,
-                    onTap: () => Navigator.of(dialogContext).pop(),
-                    child: TextLabel(localizations.done),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        );
-      },
+      builder: (BuildContext _) => SingleChildScrollView(
+        padding: const EdgeInsets.all(ConstLayout.paddingL),
+        child: InviteCard(
+          inviteUrl: session.inviteUrl,
+          tableName: session.tableName,
+          hint: localizations.lobbyInviteHint,
+        ),
+      ),
     );
   }
 
@@ -1604,41 +1546,4 @@ class _GolfScoreScreenState extends State<GolfScoreScreen> {
       unawaited(ScoreSessionService.updateScore(session.id, row, col, value));
     }
   }
-}
-
-class _DashedBorderPainter extends CustomPainter {
-  const _DashedBorderPainter({required this.color});
-
-  final Color color;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final Paint paint = Paint()
-      ..color = color
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = ConstLayout.strokeS;
-    final Path border = Path()
-      ..addRRect(
-        RRect.fromRectAndRadius(
-          Offset.zero & size,
-          const Radius.circular(ConstLayout.radiusS),
-        ),
-      );
-    for (final metric in border.computeMetrics()) {
-      for (
-        double start = 0;
-        start < metric.length;
-        start += ConstLayout.sizeM
-      ) {
-        canvas.drawPath(
-          metric.extractPath(start, start + ConstLayout.sizeS),
-          paint,
-        );
-      }
-    }
-  }
-
-  @override
-  bool shouldRepaint(_DashedBorderPainter oldDelegate) =>
-      color != oldDelegate.color;
 }

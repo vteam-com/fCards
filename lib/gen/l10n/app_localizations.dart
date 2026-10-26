@@ -121,12 +121,6 @@ abstract class AppLocalizations {
   /// **'Apple sign-in failed.'**
   String get appleSignInFailed;
 
-  /// No description provided for @apply.
-  ///
-  /// In en, this message translates to:
-  /// **'Apply'**
-  String get apply;
-
   /// DO NOT TRANSLATE. This is the official brand name.
   ///
   /// In en, this message translates to:
@@ -1092,12 +1086,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No score sheet found for that table name.'**
   String get scoreSheetNotFound;
-
-  /// No description provided for @scoreSheetTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'{game} Score Sheet'**
-  String scoreSheetTitle(String game);
 
   /// No description provided for @selectAStatus.
   ///

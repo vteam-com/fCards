@@ -39,6 +39,7 @@ class Screen extends StatefulWidget {
     this.spanFold = false,
     this.onBack,
     this.showAvatar = true,
+    this.titleAction,
     this.extendBodyToBottomEdge = true,
     required this.isWaiting,
   });
@@ -83,6 +84,10 @@ class Screen extends StatefulWidget {
 
   /// Title text shown in the app bar
   final String title;
+
+  /// Optional small action shown right after the title, such as the pencil
+  /// that renames what the title names.
+  final Widget? titleAction;
 
   /// Optional actions displayed before the refresh button in the app bar.
   final List<Widget> toolbarActions;
@@ -220,9 +225,17 @@ class _ScreenState extends State<Screen> with SingleTickerProviderStateMixin {
             decoration: BoxDecoration(gradient: AppTheme.menuSurfaceGradient()),
             child: const SizedBox.expand(),
           ),
-          title: FittedBox(
-            fit: BoxFit.scaleDown,
-            child: TextTitle(widget.title, color: TextColor.accent),
+          title: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Flexible(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: TextTitle(widget.title, color: TextColor.accent),
+                ),
+              ),
+              ?widget.titleAction,
+            ],
           ),
           actions: [
             ...widget.toolbarActions,

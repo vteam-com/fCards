@@ -18,9 +18,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appleSignInFailed => 'Apple sign-in failed.';
 
   @override
-  String get apply => 'Apply';
-
-  @override
   String get appTitle => 'VTeam Cards';
 
   @override
@@ -565,11 +562,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get scoreSheetNotFound => 'No score sheet found for that table name.';
-
-  @override
-  String scoreSheetTitle(String game) {
-    return '$game Score Sheet';
-  }
 
   @override
   String get selectAStatus => 'Select a status';

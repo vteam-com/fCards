@@ -18,9 +18,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get appleSignInFailed => 'Échec de la connexion Apple.';
 
   @override
-  String get apply => 'Appliquer';
-
-  @override
   String get appTitle => 'VTeam Cards';
 
   @override
@@ -572,11 +569,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get scoreSheetNotFound =>
       'Aucune feuille de score trouvée pour ce nom de table.';
-
-  @override
-  String scoreSheetTitle(String game) {
-    return 'Feuille de score $game';
-  }
 
   @override
   String get selectAStatus => 'Sélectionnez un statut';

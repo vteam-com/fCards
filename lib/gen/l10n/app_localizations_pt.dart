@@ -18,9 +18,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get appleSignInFailed => 'Falha ao iniciar sessao com Apple.';
 
   @override
-  String get apply => 'Aplicar';
-
-  @override
   String get appTitle => 'VTeam Cards';
 
   @override
@@ -575,11 +572,6 @@ class AppLocalizationsPt extends AppLocalizations {
       'Nenhuma folha encontrada com esse nome de mesa.';
 
   @override
-  String scoreSheetTitle(String game) {
-    return 'Folha de pontos de $game';
-  }
-
-  @override
   String get selectAStatus => 'Seleciona um estado';
 
   @override
@@ -698,9 +690,6 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get appleSignInFailed => 'Falha ao iniciar sessao com Apple.';
-
-  @override
-  String get apply => 'Aplicar';
 
   @override
   String get appTitle => 'VTeam Cards';
@@ -1255,11 +1244,6 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   @override
   String get scoreSheetNotFound =>
       'Nenhuma folha encontrada com esse nome de mesa.';
-
-  @override
-  String scoreSheetTitle(String game) {
-    return 'Folha de pontos de $game';
-  }
 
   @override
   String get selectAStatus => 'Seleciona um estado';
