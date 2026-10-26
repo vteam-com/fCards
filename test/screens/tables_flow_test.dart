@@ -5,8 +5,10 @@ import 'package:cards/models/game/memory_table_store.dart';
 import 'package:cards/models/game/score_sheet_setup.dart';
 import 'package:cards/models/game/table_service.dart';
 import 'package:cards/screens/leaderboard/leaderboard_screen.dart';
+import 'package:cards/screens/tables/join_table_screen.dart';
 import 'package:cards/screens/tables/lobby_screen.dart';
 import 'package:cards/screens/tables/start_table_screen.dart';
+import 'package:cards/widgets/helpers/input_keyboard.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -293,5 +295,45 @@ void main() {
     await _settle(tester);
     expect(find.text('Game Rules'), findsOneWidget);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('join: typing filters the open tables, no A-Z keyboard', (
+    WidgetTester tester,
+  ) async {
+    tester.view.physicalSize = const Size(390, 700);
+    tester.view.devicePixelRatio = 1.0;
+    tester.view.padding = const FakeViewPadding(bottom: 21);
+    addTearDown(tester.view.reset);
+    await TableService.openLobby(
+      gameType: GameStyles.frenchCards9,
+      cards: CardMedium.virtual,
+      name: 'SWIFT WALRUS',
+    );
+    await TableService.openLobby(
+      gameType: GameStyles.skyjo,
+      cards: CardMedium.virtual,
+      name: 'COSY ROCKET',
+    );
+    await tester.pumpWidget(_app(const JoinTableScreen()));
+    await _settle(tester);
+
+    expect(find.byType(InputKeyboard), findsNothing);
+    expect(find.text('"SWIFT WALRUS"'), findsOneWidget);
+    expect(find.text('"COSY ROCKET"'), findsOneWidget);
+    // The tables scroll to the bottom edge of the screen.
+    expect(tester.getRect(find.byType(ListView)).bottom, 700);
+
+    final Finder field = find.descendant(
+      of: find.byKey(const Key('joinTable.search')),
+      matching: find.byType(TextField),
+    );
+    await tester.enterText(field, 'cosy');
+    await _settle(tester);
+    expect(find.text('"SWIFT WALRUS"'), findsNothing);
+    expect(find.text('"COSY ROCKET"'), findsOneWidget);
+
+    await tester.enterText(field, 'zzz');
+    await _settle(tester);
+    expect(find.text('No table found with that name.'), findsOneWidget);
   });
 }

@@ -9,7 +9,9 @@ import 'package:cards/widgets/tables/table_summary.dart';
 import 'package:cards/widgets/text/app_text.dart';
 import 'package:flutter/material.dart';
 
-/// Finds a virtual-card table to join, by its name or among the open ones.
+/// Finds a virtual-card table to join: a search field pinned at the top
+/// filters the open tables as the player types, and submitting looks up a
+/// table by its exact name when it is not listed.
 class JoinTableScreen extends StatefulWidget {
   /// Creates the join screen.
   const JoinTableScreen({super.key});
@@ -20,6 +22,7 @@ class JoinTableScreen extends StatefulWidget {
 
 class _JoinTableScreenState extends State<JoinTableScreen> {
   late Future<List<GameLobby>> _openLobbies;
+  String _query = '';
   final TextEditingController _searchController = TextEditingController();
   @override
   void initState() {
@@ -44,65 +47,82 @@ class _JoinTableScreenState extends State<JoinTableScreen> {
           cards: CardMedium.virtual,
         ),
       ),
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.all(ConstLayout.paddingM),
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(
-              maxWidth: ConstLayout.mainMenuMaxWidth,
-            ),
-            child: Column(
-              spacing: ConstLayout.sizeM,
-              children: [
-                TextHero(
-                  localizations.selectTableToJoin,
-                  align: TextAlign.center,
-                ),
-                EditBox(
-                  label: localizations.findTableByName,
+      extendBodyToBottomEdge: true,
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(
+            maxWidth: ConstLayout.mainMenuMaxWidth,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              // The search stays at the top while the tables scroll.
+              Padding(
+                padding: const EdgeInsets.all(ConstLayout.paddingM),
+                child: EditBox(
+                  key: const Key('joinTable.search'),
+                  hint: localizations.findTableByName,
+                  prefixIcon: const Icon(Icons.search),
                   controller: _searchController,
+                  onChanged: (String query) => setState(() => _query = query),
                   onSubmitted: _search,
                   errorStatus: '',
-                  rightSideChild: IconButton(
-                    onPressed: _search,
-                    icon: const Icon(Icons.search),
-                  ),
+                  showKeyboard: false,
+                  rightSideChild: null,
                 ),
-                FutureBuilder<List<GameLobby>>(
-                  future: _openLobbies,
-                  builder:
-                      (BuildContext _, AsyncSnapshot<List<GameLobby>> snap) {
-                        if (snap.connectionState != ConnectionState.done) {
-                          return const CircularProgressIndicator();
-                        }
-                        final List<GameLobby> lobbies =
-                            snap.data ?? <GameLobby>[];
-                        if (lobbies.isEmpty) {
-                          return TextBody(localizations.noOpenTables);
-                        }
-                        return Column(
-                          spacing: ConstLayout.sizeS,
-                          children: [
-                            for (final GameLobby lobby in lobbies)
-                              MyButtonRectangle.menu(
-                                key: Key('joinTable.lobby.${lobby.id}'),
-                                icon: Icons.table_restaurant,
-                                label: GameTable.quoted(lobby.name),
-                                subLabel: gameTypeLabel(
-                                  lobby.gameType,
-                                  localizations,
-                                ),
-                                onTap: () => _open(lobby),
-                              ),
-                          ],
-                        );
-                      },
-                ),
-              ],
-            ),
+              ),
+              Expanded(child: _buildTables(localizations)),
+            ],
           ),
         ),
       ),
+    );
+  }
+
+  /// Open tables whose name contains the typed text, scrolling to the
+  /// bottom edge of the screen.
+  Widget _buildTables(AppLocalizations localizations) {
+    return FutureBuilder<List<GameLobby>>(
+      future: _openLobbies,
+      builder: (BuildContext _, AsyncSnapshot<List<GameLobby>> snapshot) {
+        if (snapshot.connectionState != ConnectionState.done) {
+          return const Center(child: CircularProgressIndicator());
+        }
+        final String query = _query.trim().toUpperCase();
+        final List<GameLobby> lobbies = (snapshot.data ?? <GameLobby>[])
+            .where((GameLobby lobby) => lobby.name.contains(query))
+            .toList();
+        return ListView(
+          padding: EdgeInsets.fromLTRB(
+            ConstLayout.paddingM,
+            0,
+            ConstLayout.paddingM,
+            MediaQuery.paddingOf(context).bottom + ConstLayout.paddingM,
+          ),
+          children: [
+            TextLabel(localizations.selectTableToJoin, color: TextColor.accent),
+            const SizedBox(height: ConstLayout.sizeM),
+            if (lobbies.isEmpty)
+              TextBody(
+                query.isEmpty
+                    ? localizations.noOpenTables
+                    : localizations.tableNotFound,
+                color: TextColor.muted,
+              ),
+            for (final GameLobby lobby in lobbies)
+              Padding(
+                padding: const EdgeInsets.only(bottom: ConstLayout.sizeS),
+                child: MyButtonRectangle.menu(
+                  key: Key('joinTable.lobby.${lobby.id}'),
+                  icon: Icons.table_restaurant,
+                  label: GameTable.quoted(lobby.name),
+                  subLabel: gameTypeLabel(lobby.gameType, localizations),
+                  onTap: () => _open(lobby),
+                ),
+              ),
+          ],
+        );
+      },
     );
   }
 

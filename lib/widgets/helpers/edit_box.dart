@@ -30,7 +30,11 @@ class EditBox extends StatefulWidget {
     this.onChanged,
     this.showKeyboard = true,
     this.autofocus = false,
+    this.hint,
   });
+
+  /// Placeholder shown in the empty field.
+  final String? hint;
 
   /// Whether the field takes focus, opening the keyboard, when shown.
   final bool autofocus;
@@ -133,6 +137,7 @@ class _EditBoxState extends State<EditBox> {
                     color: TextColor.accent,
                   ),
                   decoration: InputDecoration(
+                    hintText: widget.hint,
                     prefixIcon: widget.prefixIcon,
                     border: InputBorder.none,
                     enabledBorder: InputBorder.none,
