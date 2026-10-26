@@ -7,6 +7,7 @@ import 'package:cards/models/game/backend_model.dart';
 import 'package:cards/models/game/card_medium.dart';
 import 'package:cards/models/game/game_lobby.dart';
 import 'package:cards/models/game/score_sheet_setup.dart';
+import 'package:cards/screens/account/account_screen.dart';
 import 'package:cards/screens/debug/hig_screen.dart';
 import 'package:cards/screens/game/card_scan_screen.dart';
 import 'package:cards/screens/game/corrections_review_screen.dart';
@@ -114,6 +115,7 @@ class MyApp extends StatelessWidget {
             },
             '/corrections': (BuildContext _) => const CorrectionsReviewScreen(),
             '/hig': (BuildContext _) => const HigScreen(),
+            '/account': (BuildContext _) => const AccountScreen(),
             '/leaderboard': (BuildContext context) => LeaderboardScreen(
               initialTableKey:
                   ModalRoute.of(context)?.settings.arguments as String?,

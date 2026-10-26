@@ -7,28 +7,17 @@ import 'package:cards/models/app/auth_service.dart';
 import 'package:cards/models/app/constants_animation.dart';
 import 'package:cards/models/app/constants_layout.dart';
 import 'package:cards/models/app/identity_service.dart';
-import 'package:cards/models/app/locale_controller.dart';
-import 'package:cards/models/app/reviewer_access.dart';
 import 'package:cards/models/game/backend_model.dart';
-import 'package:cards/models/game/leaderboard_service.dart';
 import 'package:cards/models/version.dart';
-import 'package:cards/utils/logger.dart';
 import 'package:cards/widgets/buttons/my_button_rectangle.dart';
-import 'package:cards/widgets/helpers/app_bottom_sheet.dart';
-import 'package:cards/widgets/helpers/avatar_profile_dialog.dart';
-import 'package:cards/widgets/helpers/google_mark_icon.dart';
-import 'package:cards/widgets/helpers/initials_dialog.dart';
 import 'package:cards/widgets/helpers/player_avatar.dart';
 import 'package:cards/widgets/helpers/responsive_layout.dart';
 import 'package:cards/widgets/text/app_text.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:share_plus/share_plus.dart';
-
-enum _AccountSignInProvider { google, apple }
 
 /// A scaffold widget that provides a common screen layout with app bar and background
 class Screen extends StatefulWidget {
@@ -49,6 +38,7 @@ class Screen extends StatefulWidget {
     this.showVersion = false,
     this.spanFold = false,
     this.onBack,
+    this.showAvatar = true,
     this.extendBodyToBottomEdge = true,
     required this.isWaiting,
   });
@@ -68,6 +58,10 @@ class Screen extends StatefulWidget {
 
   /// When true, displays a loading indicator instead of the main content
   final bool isWaiting;
+
+  /// Whether the app bar shows the player's avatar, which opens their
+  /// account; false on the account screen itself.
+  final bool showAvatar;
 
   /// Replaces the app bar's back button action, for screens with steps that
   /// go back one step before leaving; null keeps the default back button.
@@ -273,7 +267,7 @@ class _ScreenState extends State<Screen> with SingleTickerProviderStateMixin {
               ),
 
             /// USER AVATAR
-            if (Firebase.apps.isNotEmpty)
+            if (widget.showAvatar && Firebase.apps.isNotEmpty)
               StreamBuilder<User?>(
                 stream: AuthService.authStateChanges(),
                 builder: (BuildContext _, AsyncSnapshot<User?> snapshot) {
@@ -400,7 +394,7 @@ class _ScreenState extends State<Screen> with SingleTickerProviderStateMixin {
     final bool hasInitials = initials != null;
 
     return GestureDetector(
-      onTap: () => _showAccountMenu(user),
+      onTap: _openAccount,
       child: PlayerAvatar(
         radius: ConstLayout.radiusL,
         photoUrl: user.isAnonymous ? null : user.photoURL,
@@ -539,85 +533,6 @@ class _ScreenState extends State<Screen> with SingleTickerProviderStateMixin {
     );
   }
 
-  /// Opens the initials dialog and persists the new value.
-  ///
-  /// Pre-populates with stored initials when available, otherwise derives them
-  /// from [user]'s display name or email as a starting suggestion.
-  Future<void> _changeInitials({User? user}) async {
-    final existing = await IdentityService.getStoredInitials();
-    if (!mounted) return;
-    final String prefill = (existing != null && existing.isNotEmpty)
-        ? existing
-        : Screen.avatarFallbackInitials(
-            displayName: user?.displayName,
-            email: user?.email,
-          );
-    final String? result = await showAppBottomSheet<String>(
-      context: context,
-      builder: (_) => InitialsDialog(initialValue: prefill),
-    );
-    if (result == null || result.isEmpty) return;
-    await IdentityService.saveInitials(result);
-    _loadGuestInitials();
-  }
-
-  /// Lets the user pick a sign-in provider when multiple account flows exist.
-  Future<_AccountSignInProvider?> _chooseAccountSignInProvider(
-    AppLocalizations localizations,
-  ) async {
-    if (!AuthService.supportsAppleSignIn) {
-      return _AccountSignInProvider.google;
-    }
-
-    return showDialog<_AccountSignInProvider>(
-      context: context,
-      builder: (BuildContext dialogContext) {
-        return SimpleDialog(
-          title: Text(localizations.signIn),
-          children: [
-            SimpleDialogOption(
-              onPressed: () => Navigator.of(
-                dialogContext,
-              ).pop(_AccountSignInProvider.google),
-              child: Row(
-                spacing: ConstLayout.sizeM,
-                children: [
-                  const GoogleMarkIcon(),
-                  Expanded(child: Text(localizations.identitySignInWithGoogle)),
-                ],
-              ),
-            ),
-            SimpleDialogOption(
-              onPressed: () =>
-                  Navigator.of(dialogContext).pop(_AccountSignInProvider.apple),
-              child: Row(
-                spacing: ConstLayout.sizeM,
-                children: [
-                  Icon(Icons.apple, size: ConstLayout.iconS),
-                  Expanded(child: Text(localizations.identitySignInWithApple)),
-                ],
-              ),
-            ),
-            SimpleDialogOption(
-              onPressed: () => Navigator.of(dialogContext).pop(),
-              child: Text(localizations.cancel),
-            ),
-          ],
-        );
-      },
-    );
-  }
-
-  /// Streams whether the Corrections admin tool should be offered.
-  ///
-  /// The tool is web-only and limited to signed-in reviewers.
-  Stream<bool> _correctionsAccessStream() {
-    if (isRunningOffLine || !kIsWeb) {
-      return Stream<bool>.value(false);
-    }
-    return reviewerAccessStream();
-  }
-
   /// Builds the waiting-state loading indicator used by [Screen].
   Widget _displayWaiting() {
     return SizedBox(
@@ -662,6 +577,12 @@ class _ScreenState extends State<Screen> with SingleTickerProviderStateMixin {
     if (mounted) setState(() => _guestInitials = initials);
   }
 
+  /// Opens the account screen, then picks up initials changed there.
+  Future<void> _openAccount() async {
+    await Navigator.pushNamed(context, '/account');
+    await _loadGuestInitials();
+  }
+
   /// Computes orbital alignment coordinates for ambient overlay animations.
   Alignment _orbitAlignment({
     required double progress,
@@ -680,128 +601,5 @@ class _ScreenState extends State<Screen> with SingleTickerProviderStateMixin {
   void _retryBackend() {
     BackendHealth.instance.reset();
     widget.onRefresh?.call();
-  }
-
-  /// Opens the account profile dialog showing user info and settings.
-  Future<void> _showAccountMenu(User user) async {
-    final String currentLocaleTag = LocaleController.localeTagFor(
-      Localizations.localeOf(context),
-    );
-    final Future<List<LeaderboardStanding>> standings =
-        LeaderboardService.standings(user.uid);
-    await showAppBottomSheet<void>(
-      context: context,
-      builder: (BuildContext bottomSheetContext) => StreamBuilder<bool>(
-        stream: _correctionsAccessStream(),
-        builder: (BuildContext _, AsyncSnapshot<bool> reviewerSnapshot) =>
-            AvatarProfileDialog(
-              user: user,
-              guestInitials: _guestInitials,
-              currentLocaleTag: currentLocaleTag,
-              onInitialsChanged: (String initials) async {
-                await IdentityService.saveInitials(initials);
-                await _loadGuestInitials();
-              },
-              onLocaleChanged: LocaleController.setLocaleTag,
-              onSignInTap: () {
-                Navigator.of(bottomSheetContext).pop();
-                _signIn();
-              },
-              onSignOutTap: () {
-                Navigator.of(bottomSheetContext).pop();
-                _signOut();
-              },
-              onEditInitialsTap: () {
-                Navigator.of(bottomSheetContext).pop();
-                _changeInitials(user: user);
-              },
-              standings: standings,
-              onLeaderboardTap: () {
-                Navigator.of(bottomSheetContext).pop();
-                Navigator.pushNamed(context, '/leaderboard');
-              },
-              onHigTap: kDebugMode
-                  ? () {
-                      Navigator.of(bottomSheetContext).pop();
-                      Navigator.pushNamed(context, '/hig');
-                    }
-                  : null,
-              onCorrectionsTap: reviewerSnapshot.data == true
-                  ? () {
-                      Navigator.of(bottomSheetContext).pop();
-                      Navigator.pushNamed(context, '/corrections');
-                    }
-                  : null,
-            ),
-      ),
-    );
-  }
-
-  /// Shows auth errors without leaving the current screen.
-  void _showAuthError(String message) {
-    logger.e('Auth error: $message');
-    if (!mounted) {
-      return;
-    }
-
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(SnackBar(content: Text(message)));
-  }
-
-  /// Signs in from the avatar account menu.
-  Future<void> _signIn() async {
-    final AppLocalizations localizations = AppLocalizations.of(context);
-
-    final _AccountSignInProvider? provider = await _chooseAccountSignInProvider(
-      localizations,
-    );
-    if (!mounted || provider == null) {
-      return;
-    }
-
-    try {
-      switch (provider) {
-        case _AccountSignInProvider.google:
-          await AuthService.signInWithGoogle();
-          break;
-        case _AccountSignInProvider.apple:
-          await AuthService.signInWithApple();
-          break;
-      }
-    } on FirebaseAuthException catch (error) {
-      if (error.code == 'sign_in_canceled') {
-        return;
-      }
-
-      _showAuthError(
-        error.message ??
-            (provider == _AccountSignInProvider.apple
-                ? localizations.appleSignInFailed
-                : localizations.googleSignInFailed),
-      );
-    } catch (_) {
-      _showAuthError(
-        provider == _AccountSignInProvider.apple
-            ? localizations.appleSignInFailed
-            : localizations.googleSignInFailed,
-      );
-    }
-  }
-
-  /// Signs out and restores the anonymous guest session.
-  Future<void> _signOut() async {
-    final AppLocalizations localizations = AppLocalizations.of(context);
-    try {
-      await Screen.signOutToHome(
-        context: context,
-        signOut: AuthService.signOut,
-        ensureSignedIn: AuthService.ensureSignedIn,
-      );
-    } on FirebaseAuthException catch (error) {
-      _showAuthError(error.message ?? localizations.signOutFailed);
-    } catch (_) {
-      _showAuthError(localizations.signOutFailed);
-    }
   }
 }

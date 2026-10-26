@@ -6,6 +6,7 @@ import 'package:cards/models/app/hig.dart';
 import 'package:cards/widgets/buttons/my_button_rectangle.dart';
 import 'package:cards/widgets/buttons/my_button_round.dart';
 import 'package:cards/widgets/helpers/app_divider.dart';
+import 'package:cards/widgets/helpers/app_panel.dart';
 import 'package:cards/widgets/helpers/screen.dart';
 import 'package:cards/widgets/text/app_text.dart';
 import 'package:flutter/material.dart';
@@ -99,33 +100,26 @@ class HigScreen extends StatelessWidget {
   /// Builds one shape: its widget name, size and weight, then a sample in
   /// each of the four colors.
   Widget _buildTextShapeRow(TextShape shape) {
-    // Each shape sits on its own semi-transparent panel.
-    return Container(
-      margin: const EdgeInsets.only(bottom: ConstLayout.paddingL),
-      padding: const EdgeInsets.all(ConstLayout.paddingL),
-      decoration: BoxDecoration(
-        color: Colors.black.withAlpha(ConstLayout.alphaM),
-        borderRadius: BorderRadius.circular(ConstLayout.radiusL),
-        border: Border.all(
-          color: Colors.white.withAlpha(ConstLayout.alphaH),
-          width: ConstLayout.strokeXXS,
-        ),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          _buildCaption(
-            '${_widgetName(shape)} · size ${shape.size.toStringAsFixed(0)}'
-            ' · weight ${shape.weight.value}',
-          ),
-          ...TextColor.values.map(
-            (TextColor color) => _textSample(
-              shape,
-              '${color.name} · ${_HigScreenConstants.sample}',
-              color,
+    // Each shape sits on its own panel.
+    return Padding(
+      padding: const EdgeInsets.only(bottom: ConstLayout.paddingL),
+      child: AppPanel(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            _buildCaption(
+              '${_widgetName(shape)} · size ${shape.size.toStringAsFixed(0)}'
+              ' · weight ${shape.weight.value}',
             ),
-          ),
-        ],
+            ...TextColor.values.map(
+              (TextColor color) => _textSample(
+                shape,
+                '${color.name} · ${_HigScreenConstants.sample}',
+                color,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
