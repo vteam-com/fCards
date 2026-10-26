@@ -28,6 +28,11 @@ class AppTheme {
   static const String fontFamily = TextShape.fontFamily;
   static final onSurface = colorScheme.onSurface;
   static final surfaceBackground = colorScheme.surface;
+  // Dividers use the muted text color so they stay visible on the table.
+  static final dividerColor = onSurface.withAlpha(
+    ConstAnimation.mutedTextAlpha,
+  );
+
   // Hints use the muted text alpha so they keep WCAG AA contrast.
   static final onSurfaceHint = onSurface.withAlpha(
     ConstAnimation.mutedTextAlpha,
@@ -106,6 +111,12 @@ class AppTheme {
       cardColor: surfaceBackground,
       textTheme: sizedTextTheme,
       hintColor: onSurfaceHint,
+      // Dividers Material draws itself match AppDivider.
+      dividerTheme: DividerThemeData(
+        color: dividerColor,
+        thickness: ConstLayout.strokeXS,
+        space: ConstLayout.sizeL,
+      ),
       textSelectionTheme: TextSelectionThemeData(
         cursorColor: colorScheme.secondary,
         selectionColor: colorScheme.secondary.withAlpha(ConstLayout.alphaM),

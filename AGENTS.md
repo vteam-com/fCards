@@ -26,6 +26,7 @@ The visual identity of this app relies heavily on a classic casino table top car
 - Each takes one of four colors: `TextColor.normal` (default), `muted`, `accent`, `alert`.
 - Where a widget needs a `TextStyle` (text fields, rich text, dropdowns), use `appTextStyle(context, TextShape.x, color: TextColor.y)`.
 - Do **NOT** write `TextStyle(`, `fontSize:` or `fontWeight:`; `tool/check_font_sizes.sh` fails the build. Only `lib/models/app/text_shape.dart` and the card artwork in `lib/widgets/cards/` are exempt.
+- Dividers: always `AppDivider` (`lib/widgets/helpers/app_divider.dart`), never a raw `Divider`; the same check enforces it.
 - The debug-only **HIG Styles** screen (avatar sheet, debug builds) shows every shape, color and button style.
 
 ### Layout & Spacing

@@ -7,6 +7,7 @@ import 'package:cards/models/game/leaderboard_service.dart';
 import 'package:cards/widgets/buttons/my_button_rectangle.dart';
 import 'package:cards/widgets/text/app_text.dart';
 import 'package:cards/widgets/helpers/dialog.dart';
+import 'package:cards/widgets/helpers/app_divider.dart';
 import 'package:flutter/material.dart';
 
 /// Layout values for the game over dialog.
@@ -81,7 +82,7 @@ void showGameOverDialog(
         mainAxisSize: MainAxisSize.min,
         children: [
           columnHeaders(localizations),
-          Divider(),
+          const AppDivider(),
           ...gameModel.players.map((player) => playerStats(player)),
         ],
       ),

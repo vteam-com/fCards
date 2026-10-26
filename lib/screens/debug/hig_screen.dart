@@ -5,6 +5,7 @@ import 'package:cards/models/app/constants_layout.dart';
 import 'package:cards/models/app/hig.dart';
 import 'package:cards/widgets/buttons/my_button_rectangle.dart';
 import 'package:cards/widgets/buttons/my_button_round.dart';
+import 'package:cards/widgets/helpers/app_divider.dart';
 import 'package:cards/widgets/helpers/screen.dart';
 import 'package:cards/widgets/text/app_text.dart';
 import 'package:flutter/material.dart';
@@ -89,7 +90,7 @@ class HigScreen extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           TextTitle(title, color: TextColor.accent),
-          const Divider(),
+          const AppDivider(),
         ],
       ),
     );

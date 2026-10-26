@@ -10,6 +10,7 @@ import 'package:cards/models/game/table_service.dart';
 import 'package:cards/screens/welcome/join_score_sheet_dialog.dart';
 import 'package:cards/utils/logger.dart';
 import 'package:cards/widgets/buttons/my_button_rectangle.dart';
+import 'package:cards/widgets/helpers/app_divider.dart';
 import 'package:cards/widgets/helpers/google_mark_icon.dart';
 import 'package:cards/widgets/helpers/screen.dart';
 import 'package:cards/widgets/text/app_text.dart';
@@ -268,7 +269,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
           subLabel: localizations.playInPersonHint,
           onTap: () => _showStep(_WelcomeStep.playInPerson),
         ),
-        Divider(),
+        const AppDivider(),
         MyButtonRectangle.menu(
           key: const Key('welcome.leaderboard'),
           label: localizations.leaderboard,

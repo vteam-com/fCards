@@ -1,7 +1,7 @@
 Reading tracefile coverage/lcov.info.
 Summary coverage rate:
-  source files: 107
-  lines.......: 46.7% (3673 of 7862 lines)
+  source files: 108
+  lines.......: 46.8% (3679 of 7868 lines)
   functions...: no data found
 Message summary:
   no messages were reported
