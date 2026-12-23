@@ -79,7 +79,7 @@ class TfliteService {
 
   /// Loads the TFLite model and labels file from Flutter assets.
   Future<void> loadModel() async {
-    logger.i('TFLite: loading model from ${_defaultModelPath}');
+    logger.i('TFLite: loading model from $_defaultModelPath');
     _interpreter?.close();
     _interpreter = await Interpreter.fromAsset(_defaultModelPath);
     logger.i('TFLite: model loaded successfully');

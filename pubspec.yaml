@@ -28,28 +28,28 @@ environment:
 # the latest version available on pub.dev. To see which dependencies have newer
 # versions available, run `flutter pub outdated`.
 dependencies:
-  animate_do: 5.1.0
-  camera: 0.12.1
-  firebase_auth: 7.0.1
-  firebase_core: 5.1.0
-  firebase_database: 13.0.1
+  animate_do: 5.4.1
+  camera: 0.12.2
+  firebase_auth: 7.2.0
+  firebase_core: 5.3.0
+  firebase_database: 13.2.0
   flutter:
     sdk: flutter
-  flutter_svg: ^2.3.0
+  flutter_svg: 2.5.1
   google_sign_in: ^7.2.0
   flutter_localizations:
     sdk: flutter
-  flutter_markdown_plus: ^1.0.4
+  flutter_markdown_plus: 1.1.0
   image_picker: ^1.2.0
-  image: ^4.8.0
+  image: 4.14.0
   intl: ^0.20.2
   logger: ^2.6.2
-  mockito: ^5.6.3
-  path_provider: ^2.1.5
+  mockito: 5.9.1
+  path_provider: 2.1.7
   share_plus: ^13.1.0
   shared_preferences: ^2.5.4
   the_splash: 0.3.1
-  tflite_core: ^0.12.11
+  tflite_core: 0.12.14
   universal_platform: ^1.1.0
   url_launcher: ^6.3.2
   web: ^1.1.1
