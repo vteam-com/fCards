@@ -258,13 +258,12 @@ class _LobbyScreenState extends State<LobbyScreen> {
       _loading = false;
     });
     setPlayersInRoom(widget.lobbyId, _players);
-    _lobbySubscription = TableService.watchLobby(widget.lobbyId).listen((
-      GameLobby? updated,
-    ) {
-      if (updated != null && mounted) {
-        setState(() => _lobby = updated);
-      }
-    });
+    _lobbySubscription = TableService.watchLobby(widget.lobbyId)
+        .listen((GameLobby? updated) {
+          if (updated != null && mounted) {
+            setState(() => _lobby = updated);
+          }
+        });
     if (!isRunningOffLine) {
       _playersSubscription = onBackendInviteesUpdated(widget.lobbyId, (
         List<String> invitees,

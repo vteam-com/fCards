@@ -189,9 +189,8 @@ void main() {
       ];
 
       expect(
-        LeaderboardEntry.rank(
-          entries,
-        ).map((LeaderboardEntry entry) => entry.playerKey),
+        LeaderboardEntry.rank(entries)
+            .map((LeaderboardEntry entry) => entry.playerKey),
         <String>['c', 'b', 'a'],
       );
     });

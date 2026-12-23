@@ -7,8 +7,8 @@ import 'package:cards/models/game/game_constants.dart';
 import 'package:cards/models/game/game_model.dart';
 import 'package:cards/models/game/game_styles.dart';
 import 'package:cards/widgets/cards/card_widget.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
 /// File: game_style.dart

@@ -128,9 +128,9 @@ class _AccountScreenState extends State<AccountScreen> {
           title: Text(localizations.signIn),
           children: [
             SimpleDialogOption(
-              onPressed: () => Navigator.of(
-                dialogContext,
-              ).pop(_AccountSignInProvider.google),
+              onPressed: () =>
+                  Navigator.of(dialogContext)
+                      .pop(_AccountSignInProvider.google),
               child: Row(
                 spacing: ConstLayout.sizeM,
                 children: [
@@ -180,9 +180,8 @@ class _AccountScreenState extends State<AccountScreen> {
   void _showAuthError(String message) {
     logger.e('Auth error: $message');
     if (!mounted) return;
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(SnackBar(content: Text(message)));
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(message)));
   }
 
   /// Signs in with the provider the player picks.

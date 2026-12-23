@@ -89,12 +89,12 @@ class _GameScreenState extends State<GameScreen> {
   _activeSwapAnimationEvent;
   static const int _firebaseUpdateDebounceMs = 1500;
 
-  /// Number of panes the players are split across on a folded foldable.
-  static const int _foldPaneCount = 2;
-
   /// Timer to debounce Firebase updates after local changes.
   /// Prevents stale Firebase data from overwriting local changes during async push.
   Timer? _firebaseUpdateDebounceTimer;
+
+  /// Number of panes the players are split across on a folded foldable.
+  static const int _foldPaneCount = 2;
 
   /// Whether the current game's game over dialog was already shown.
   bool _isGameOverShown = false;
@@ -102,7 +102,6 @@ class _GameScreenState extends State<GameScreen> {
 
   /// List of GlobalKeys for each player widget, used for scrolling.
   List<GlobalKey> _playerKeys = [];
-
   late StreamSubscription _streamSubscription;
   Timer? _swapAnimationCleanupTimer;
   int _swapAnimationRunId = 0;
@@ -232,7 +231,7 @@ class _GameScreenState extends State<GameScreen> {
 
   /// Wraps the regular game layout with a transient overlay that animates the
   /// swapped-out hidden card vertically toward the top area of the screen.
-  Widget _buildLayoutWithSwapAnimation(final Widget layout) {
+  Widget _buildLayoutWithSwapAnimation(Widget layout) {
     return Stack(
       children: [
         layout,
@@ -247,12 +246,12 @@ class _GameScreenState extends State<GameScreen> {
                 ),
                 curve: Curves.easeOutCubic,
                 builder: (BuildContext _, double animationValue, Widget? _) {
-                  final double viewportHeight = MediaQuery.of(
-                    context,
-                  ).size.height;
-                  final double viewportWidth = MediaQuery.of(
-                    context,
-                  ).size.width;
+                  final double viewportHeight = MediaQuery.of(context)
+                      .size
+                      .height;
+                  final double viewportWidth = MediaQuery.of(context)
+                      .size
+                      .width;
                   final Offset? origin = _activeSwapAnimationEvent!.origin;
                   final double endTop = ConstLayout.sizeL;
                   final double startTop =
@@ -372,7 +371,7 @@ class _GameScreenState extends State<GameScreen> {
   }
 
   /// Converts a Firebase snapshot payload into the in-memory game model.
-  void _dataSnapshotToGameModel(final DataSnapshot snapshot) {
+  void _dataSnapshotToGameModel(DataSnapshot snapshot) {
     if (!snapshot.exists) {
       return;
     }
@@ -501,24 +500,6 @@ class _GameScreenState extends State<GameScreen> {
     });
   }
 
-  /// Declares the winner and shows the game over dialog once per game.
-  ///
-  /// Runs for local moves and for backend updates alike: the player who
-  /// makes the last move has their own echo of it ignored by the debounce,
-  /// so waiting for the backend alone never ended the game on their device.
-  void _showGameOverOnce() {
-    if (widget.gameModel.gameState != GameStates.gameOver) {
-      _isGameOverShown = false;
-      return;
-    }
-    if (_isGameOverShown) {
-      return;
-    }
-    _isGameOverShown = true;
-    widget.gameModel.endedOn = DateTime.now();
-    showGameOverDialog(context, widget.gameModel);
-  }
-
   /// Refreshes the game state by fetching the latest data from Firebase.
   ///
   /// Sets the loading state to true, retrieves the game data from the
@@ -549,6 +530,24 @@ class _GameScreenState extends State<GameScreen> {
         curve: Curves.easeInOut,
       );
     });
+  }
+
+  /// Declares the winner and shows the game over dialog once per game.
+  ///
+  /// Runs for local moves and for backend updates alike: the player who
+  /// makes the last move has their own echo of it ignored by the debounce,
+  /// so waiting for the backend alone never ended the game on their device.
+  void _showGameOverOnce() {
+    if (widget.gameModel.gameState != GameStates.gameOver) {
+      _isGameOverShown = false;
+      return;
+    }
+    if (_isGameOverShown) {
+      return;
+    }
+    _isGameOverShown = true;
+    widget.gameModel.endedOn = DateTime.now();
+    showGameOverDialog(context, widget.gameModel);
   }
 
   void _syncPlayerKeys() {

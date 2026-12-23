@@ -89,7 +89,7 @@ Future<void> useFirebase() async {
 ///
 /// @param roomId The ID of the room to retrieve the player list for.
 /// @return A Future that completes with a list of player names in the room.
-Future<List<String>> getPlayersInRoom(final String roomId) async {
+Future<List<String>> getPlayersInRoom(String roomId) async {
   if (isRunningOffLine) {
     return _offlineDemoPlayerNames;
   }
@@ -135,7 +135,7 @@ Future<List<String>> getPlayersInRoom(final String roomId) async {
 ///
 /// @param room The ID of the room to update the player list for.
 /// @param playersNames The set of player names to set in the room.
-void setPlayersInRoom(final String room, final Set<String> playersNames) {
+void setPlayersInRoom(String room, Set<String> playersNames) {
   if (isRunningOffLine) {
     return;
   }
@@ -178,7 +178,7 @@ void setPlayersInRoom(final String room, final Set<String> playersNames) {
 ///     list of invitees changes.
 /// @return A [StreamSubscription] that can be used to cancel the listener.
 StreamSubscription onBackendInviteesUpdated(
-  final String roomId,
+  String roomId,
   void Function(List<String>) onInviteesNamesChanged,
 ) {
   return withFirebaseStreamTimeout(
@@ -186,7 +186,7 @@ StreamSubscription onBackendInviteesUpdated(
         .ref('$_firebaseRoomsNode/$roomId/invitees')
         .onValue,
   ).listen(
-    (final DatabaseEvent event) {
+    (DatabaseEvent event) {
       onInviteesNamesChanged(getInviteesFromDataSnapshot(event.snapshot));
     },
     onError: (Object error) {
@@ -197,7 +197,7 @@ StreamSubscription onBackendInviteesUpdated(
 
 /// Extracts the list of invitees from a Firebase DataSnapshot scoped to
 /// the `rooms/$roomId/invitees` path.
-List<String> getInviteesFromDataSnapshot(final DataSnapshot snapshot) {
+List<String> getInviteesFromDataSnapshot(DataSnapshot snapshot) {
   if (!snapshot.exists) {
     return [];
   }

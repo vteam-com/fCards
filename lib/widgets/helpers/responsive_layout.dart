@@ -187,9 +187,8 @@ class _FoldAwarePanesState extends State<FoldAwarePanes> {
     double extent,
   ) {
     // Panes never cross the fold, so their content must not try to avoid it.
-    final MediaQueryData paneData = MediaQuery.of(
-      context,
-    ).copyWith(displayFeatures: const <DisplayFeature>[]);
+    final MediaQueryData paneData = MediaQuery.of(context)
+        .copyWith(displayFeatures: const <DisplayFeature>[]);
     Widget pane(Widget child) => MediaQuery(data: paneData, child: child);
 
     final Widget? secondary = widget.secondary;

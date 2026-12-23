@@ -86,7 +86,7 @@ class CardFaceFrenchWidget extends StatelessWidget {
   }
 
   ///
-  Widget buildSuitSymbol({final double size = ConstLayout.textS}) {
+  Widget buildSuitSymbol({double size = ConstLayout.textS}) {
     assert(
       size == ConstLayout.textS ||
           size == ConstLayout.textM ||
@@ -293,7 +293,7 @@ class CardFaceFrenchWidget extends StatelessWidget {
   }
 
   ///
-  Widget figureCards(final String text) {
+  Widget figureCards(String text) {
     return Center(
       child: Padding(
         padding: const EdgeInsets.only(top: ConstCardValue.cardOffset30),

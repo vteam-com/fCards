@@ -5,9 +5,9 @@ import 'package:cards/models/game/game_model.dart';
 import 'package:cards/models/game/game_result.dart';
 import 'package:cards/models/game/leaderboard_service.dart';
 import 'package:cards/widgets/buttons/my_button_rectangle.dart';
-import 'package:cards/widgets/text/app_text.dart';
-import 'package:cards/widgets/helpers/dialog.dart';
 import 'package:cards/widgets/helpers/app_divider.dart';
+import 'package:cards/widgets/helpers/dialog.dart';
+import 'package:cards/widgets/text/app_text.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Layout values for the game over dialog.
@@ -19,10 +19,7 @@ class _GameOverDialogConstants {
 
 /// Displays a game over dialog with the final game results and options to play again or exit.
 /// The function sorts the players from lowest to highest score, marks the player with the lowest score as the winner, records the win, and updates the game history. It then creates a dialog with the player stats and buttons to play again or exit the game.
-void showGameOverDialog(
-  final BuildContext context,
-  final GameModel gameModel,
-) async {
+void showGameOverDialog(BuildContext context, GameModel gameModel) async {
   // sort from lowest to hightest score
   gameModel.players.sort(
     (a, b) => a.sumOfRevealedCards.compareTo(b.sumOfRevealedCards),
@@ -113,7 +110,7 @@ void showGameOverDialog(
 ///
 /// Every device in the room calls this; each one links only its own signed-in
 /// player to their account, and the service merges the reports.
-Future<void> _recordLeaderboardResult(final GameModel gameModel) async {
+Future<void> _recordLeaderboardResult(GameModel gameModel) async {
   final String? uid = AuthService.currentUser?.uid;
   final List<String> names = gameModel.getPlayersNames();
   final GameResult result = GameResult.fromScores(

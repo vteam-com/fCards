@@ -429,9 +429,8 @@ class _CorrectionsReviewScreenState extends State<CorrectionsReviewScreen> {
     if (!mounted) {
       return;
     }
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(SnackBar(content: Text(message)));
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(message)));
   }
 
   TextColor _statusColor(TrainingCorrectionReviewStatus status) {

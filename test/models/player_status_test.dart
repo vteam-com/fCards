@@ -22,17 +22,14 @@ void main() {
       },
     );
 
-    test(
-      'fromJson creates PlayerStatus with empty strings when fields are missing',
-      () {
-        final json = <String, dynamic>{};
+    test('fromJson creates PlayerStatus with empty strings when fields are missing', () {
+      final json = <String, dynamic>{};
 
-        final result = PlayerStatus.fromJson(json);
+      final result = PlayerStatus.fromJson(json);
 
-        expect(result.emoji, '');
-        expect(result.phrase, '');
-      },
-    );
+      expect(result.emoji, '');
+      expect(result.phrase, '');
+    });
 
     test(
       'fromJson creates PlayerStatus with empty strings when fields are null',

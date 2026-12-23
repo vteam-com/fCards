@@ -96,7 +96,7 @@ class PlayerZoneCtaWidget extends StatelessWidget {
   /// Draw Card [DECK]   [DISCARD] or here
   ///  here ->                     <-
   ///
-  Widget ctaPickCardFromPiles(final BuildContext context) {
+  Widget ctaPickCardFromPiles(BuildContext context) {
     final AppLocalizations localizations = AppLocalizations.of(context);
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
@@ -202,9 +202,7 @@ class PlayerZoneCtaWidget extends StatelessWidget {
   ///
   /// [DECK]   [DISCARDED]
   ///
-  Widget ctaSwapTopDeckCardWithAnyCardsInHandOrDiscard(
-    final BuildContext context,
-  ) {
+  Widget ctaSwapTopDeckCardWithAnyCardsInHandOrDiscard(BuildContext context) {
     final AppLocalizations localizations = AppLocalizations.of(context);
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceEvenly,

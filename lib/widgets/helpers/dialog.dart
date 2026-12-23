@@ -35,9 +35,9 @@ import 'package:material_ui/material_ui.dart';
 /// );
 ///
 void myDialog({
-  required final BuildContext context,
-  required final String title,
-  required final Widget content,
+  required BuildContext context,
+  required String title,
+  required Widget content,
   List<Widget> buttons = const [],
 }) {
   if (buttons.isEmpty) {

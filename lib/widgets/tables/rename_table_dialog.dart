@@ -27,9 +27,8 @@ Future<String?> renameTableWithFeedback({
     return null;
   }
   if (result == TableRenameResult.taken) {
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(SnackBar(content: Text(localizations.tableNameTaken)));
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(localizations.tableNameTaken)));
     return null;
   }
   return result == TableRenameResult.renamed ? name.trim().toUpperCase() : null;

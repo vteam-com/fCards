@@ -43,7 +43,7 @@ class GameModel with ChangeNotifier {
     required this.roomName,
     required this.roomHistory,
     required this.loginUserName,
-    required final List<String> names,
+    required List<String> names,
     required this.cardsToDeal,
     required this.deck,
     bool isNewGame = false,
@@ -181,13 +181,12 @@ class GameModel with ChangeNotifier {
         final refPlayers = FirebaseDatabase.instance.ref().child(
           '$_preferenceStorageSectionRooms/$roomName',
         );
-        withFirebaseRequestTimeout(() => refPlayers.set(toJson())).catchError((
-          Object error,
-        ) {
-          if (!_isPermissionDeniedError(error)) {
-            debugPrint('pushGameModelToBackend failed: $error');
-          }
-        });
+        withFirebaseRequestTimeout(() => refPlayers.set(toJson()))
+            .catchError((Object error) {
+              if (!_isPermissionDeniedError(error)) {
+                debugPrint('pushGameModelToBackend failed: $error');
+              }
+            });
       }
     }
   }
@@ -319,7 +318,7 @@ class GameModel with ChangeNotifier {
   /// [index] The index of the player to set as active.
   /// Updates the playerIdPlaying field and sets isActivePlayer flag
   /// to true for the selected player and false for all other players.
-  void setActivePlayer(final int index) {
+  void setActivePlayer(int index) {
     playerIdPlaying = index;
     for (int index = 0; index < players.length; index++) {
       players[index].isActivePlayer = (index == playerIdPlaying);
@@ -357,7 +356,7 @@ class GameModel with ChangeNotifier {
   }
 
   /// Returns the name of the player at the given index.
-  String getPlayerName(final int index) {
+  String getPlayerName(int index) {
     if (index < 0 || index >= players.length) {
       return _fallbackLocalizations.noOne;
     }
@@ -399,7 +398,7 @@ class GameModel with ChangeNotifier {
   ///
   /// [nameOfPlayer] The name of the player to get the win dates for.
   /// Returns a list of [DateTime] objects representing the dates when the player won.
-  List<DateTime> getWinsForPlayerName(final String nameOfPlayer) {
+  List<DateTime> getWinsForPlayerName(String nameOfPlayer) {
     List<DateTime> list = [];
     for (var game in roomHistory) {
       if (game.playersNames.first == nameOfPlayer) {
@@ -455,9 +454,9 @@ class GameModel with ChangeNotifier {
   /// [cardSource] The source card that was dropped.
   /// [cardTarget] The target card that the source card was dropped on.
   void onDropCardOnCard(
-    final BuildContext context,
-    final CardModel cardSource,
-    final CardModel cardTarget, {
+    BuildContext context,
+    CardModel cardSource,
+    CardModel cardTarget, {
     Offset? swapOrigin,
   }) {
     if (identical(cardSource, cardTarget)) {
@@ -528,8 +527,8 @@ class GameModel with ChangeNotifier {
   /// [playerIndex] is the index of the player whose hand is being modified.
   /// [cardIndex] is the index of the card in the player's hand to swap.
   ({int discardedValue, int drawnValue})? swapCardWithTopPile(
-    final PlayerModel player,
-    final int cardIndex, {
+    PlayerModel player,
+    int cardIndex, {
     Offset? swapOrigin,
   }) {
     if (!player.hand.validIndex(cardIndex)) {
@@ -588,7 +587,7 @@ class GameModel with ChangeNotifier {
   /// [cardIndex] is the index of the card being revealed.
   void revealCard(
     BuildContext context,
-    final PlayerModel player,
+    PlayerModel player,
     int cardIndex, {
     Offset? swapOrigin,
   }) {
@@ -625,7 +624,7 @@ class GameModel with ChangeNotifier {
   }
 
   /// Handles the logic for flipping a card during the [GameStates.revealOneHiddenCard] game state.
-  bool handleFlipOneCardState(final PlayerModel player, final int cardIndex) {
+  bool handleFlipOneCardState(PlayerModel player, int cardIndex) {
     if (gameState == GameStates.revealOneHiddenCard &&
         player.hand[cardIndex].isRevealed == false) {
       // reveal the card
@@ -638,8 +637,8 @@ class GameModel with ChangeNotifier {
 
   /// Handles the logic for flipping and swapping a card during the 'flipAndSwap' game state.
   bool handleFlipAndSwapState(
-    final PlayerModel player,
-    final int cardIndex, {
+    PlayerModel player,
+    int cardIndex, {
     Offset? swapOrigin,
   }) {
     if (gameState == GameStates.swapTopDeckCardWithAnyCardsInHandOrDiscard ||
@@ -662,7 +661,7 @@ class GameModel with ChangeNotifier {
   }
 
   /// Checks if all cards are revealed for a specific player.
-  bool areAllCardRevealed(final int playerIndex) {
+  bool areAllCardRevealed(int playerIndex) {
     return players[playerIndex].areAllCardsRevealed();
   }
 
@@ -768,10 +767,7 @@ class GameModel with ChangeNotifier {
   ///
   /// If the game is running offline, this method will notify any listeners of the change.
   /// Otherwise, it will push the updated game model to the backend.
-  void updatePlayerStatus(
-    final PlayerModel player,
-    final PlayerStatus newStatus,
-  ) {
+  void updatePlayerStatus(PlayerModel player, PlayerStatus newStatus) {
     // Update the player's status
     player.status = newStatus;
     if (isRunningOffLine) {

@@ -83,7 +83,7 @@ class CardWidget extends StatelessWidget {
 final double _dragOperationOpacity = 0.8;
 
 ///
-Widget dragSource(final CardModel card) {
+Widget dragSource(CardModel card) {
   return Draggable<CardModel>(
     data: card,
     feedback: Opacity(

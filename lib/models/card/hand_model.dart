@@ -23,7 +23,7 @@ class HandModel {
   ///
   /// The [columns] and [rows] parameters define the grid layout of the hand.
   /// The [cards] parameter provides the initial list of cards to populate the hand.
-  HandModel(this.columns, this.rows, final List<CardModel> cards) {
+  HandModel(this.columns, this.rows, List<CardModel> cards) {
     _list.clear();
     _list.addAll(cards);
   }
@@ -90,7 +90,7 @@ class HandModel {
   /// This method searches the list of cards in the hand and returns the index
   /// of the first occurrence of the specified [CardModel]. If the card is not
   /// found in the hand, -1 is returned.
-  int indexOf(final CardModel card) {
+  int indexOf(CardModel card) {
     return _list.indexOf(card);
   }
 
@@ -113,7 +113,7 @@ class HandModel {
   /// Adds a card to the hand.
   ///
   /// The [card] parameter specifies the [CardModel] to be added.
-  void add(final CardModel card) {
+  void add(CardModel card) {
     _list.add(card);
   }
 

@@ -18,10 +18,7 @@ class DeckModel {
   ///
   /// @param json The JSON map representing the deck.
   /// @param gameStyle The game style to use for the deck.
-  factory DeckModel.fromJson(
-    final Map<String, dynamic> json,
-    final GameStyles gameStyle,
-  ) {
+  factory DeckModel.fromJson(Map<String, dynamic> json, GameStyles gameStyle) {
     final DeckModel newDeck = DeckModel(
       numberOfDecks: json['numberOfDecks'] ?? 1,
       gameStyle: gameStyle,

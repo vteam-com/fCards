@@ -75,8 +75,8 @@ class PlayerHeaderWidget extends StatelessWidget {
 
   ///
   void showHistory(
-    final BuildContext context,
-    final List<DateTime> listOfWinsForThisPlayer,
+    BuildContext context,
+    List<DateTime> listOfWinsForThisPlayer,
   ) {
     final AppLocalizations localizations = AppLocalizations.of(context);
     myDialog(

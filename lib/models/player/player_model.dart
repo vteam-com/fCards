@@ -46,10 +46,10 @@ class PlayerModel {
   ///   PlayerModel: A new `PlayerModel` instance initialized with the data from
   ///       the JSON map.
   factory PlayerModel.fromJson({
-    required final Map<String, dynamic> json,
-    required final int columns,
-    required final int rows,
-    required final bool skyjoLogic,
+    required Map<String, dynamic> json,
+    required int columns,
+    required int rows,
+    required bool skyjoLogic,
   }) {
     // Create a new PlayerModel instance with the parsed data.
     final PlayerModel instance = PlayerModel(

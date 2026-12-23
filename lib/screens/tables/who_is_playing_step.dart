@@ -134,16 +134,15 @@ class _WhoIsPlayingStepState extends State<WhoIsPlayingStep> {
     for (final String player in typedBeforeOpen) {
       await ScoreSessionService.addManualPlayer(session.id, player);
     }
-    _stateSubscription = ScoreSessionService.scoreState(session.id).listen((
-      ScoreSessionState state,
-    ) {
-      if (!mounted) return;
-      setState(() {
-        _players = List<String>.from(state.playerNames);
-        _playerIds = List<String>.from(state.playerIds);
-      });
-      _report();
-    });
+    _stateSubscription = ScoreSessionService.scoreState(session.id)
+        .listen((ScoreSessionState state) {
+          if (!mounted) return;
+          setState(() {
+            _players = List<String>.from(state.playerNames);
+            _playerIds = List<String>.from(state.playerIds);
+          });
+          _report();
+        });
   }
 
   /// Removes the player at [index] from the list and the shared sheet.

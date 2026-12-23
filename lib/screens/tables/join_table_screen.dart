@@ -145,9 +145,8 @@ class _JoinTableScreenState extends State<JoinTableScreen> {
     );
     if (!mounted) return;
     if (found.isEmpty) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(localizations.tableNotFound)));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(localizations.tableNotFound)));
       return;
     }
     _open(found.first);

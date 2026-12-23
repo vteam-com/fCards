@@ -20,9 +20,9 @@ import 'package:cards/screens/welcome/welcome_screen.dart';
 import 'package:cards/utils/logger.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:firebase_core/firebase_core.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_localizations/flutter_localizations.dart'
     hide GlobalMaterialLocalizations, GlobalCupertinoLocalizations;
+import 'package:material_ui/material_ui.dart';
 
 /// Longest wait for the Firebase SDK to initialize before going offline.
 const int _firebaseInitTimeoutSeconds = 13;
@@ -107,9 +107,9 @@ class MyApp extends StatelessWidget {
             '/score/start': (BuildContext _) =>
                 const StartTableScreen(cards: CardMedium.physical),
             '/score': (BuildContext context) {
-              final Object? arguments = ModalRoute.of(
-                context,
-              )?.settings.arguments;
+              final Object? arguments = ModalRoute.of(context)
+                  ?.settings
+                  .arguments;
               return GolfScoreScreen(
                 sessionId: arguments is String ? arguments : null,
                 setup: arguments is ScoreSheetSetup ? arguments : null,

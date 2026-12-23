@@ -33,14 +33,14 @@ class DateTimeWidget extends StatelessWidget {
   }
 
   /// Builds a zero-padded medium numeric segment for the date/time display.
-  Widget _buildMediumText(final num value) {
+  Widget _buildMediumText(num value) {
     return TextTitle(
       value.toString().padLeft(ConstLayout.dateCharacterLeftSpacePadding, '0'),
     );
   }
 
   /// Builds a zero-padded small numeric segment for the date display.
-  Widget _buildSmallText(final num value) {
+  Widget _buildSmallText(num value) {
     return TextLabel(
       value.toString().padLeft(ConstLayout.dateCharacterLeftSpacePadding, '0'),
     );

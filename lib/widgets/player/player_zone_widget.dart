@@ -78,7 +78,7 @@ class PlayerZoneWidget extends StatelessWidget {
   }
 
   /// Builds the zone body with header, CTA row, and hand grid.
-  Widget _buildContent(final BuildContext context) {
+  Widget _buildContent(BuildContext context) {
     return Column(
       mainAxisSize: MainAxisSize.min,
       mainAxisAlignment: MainAxisAlignment.spaceBetween,

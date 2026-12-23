@@ -202,9 +202,8 @@ void main() {
       );
 
       expect(
-        (await TableService.tablesForPlayer(
-          'uid',
-        )).map((GameTable table) => table.id),
+        (await TableService.tablesForPlayer('uid'))
+            .map((GameTable table) => table.id),
         <String>[newer.id, older.id],
       );
       expect(

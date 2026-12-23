@@ -16,6 +16,8 @@ import 'package:cards/models/game/score_session_closure.dart';
 import 'package:cards/models/game/score_session_participant.dart';
 import 'package:cards/models/game/score_session_service.dart';
 import 'package:cards/models/game/score_session_state.dart';
+import 'package:cards/models/game/score_sheet_setup.dart';
+import 'package:cards/models/game/table_service.dart';
 import 'package:cards/screens/game/card_scan_screen.dart';
 import 'package:cards/screens/keepscore/close_game_sheet.dart';
 import 'package:cards/widgets/buttons/button_icon_label.dart';
@@ -23,19 +25,17 @@ import 'package:cards/widgets/buttons/my_button_rectangle.dart';
 import 'package:cards/widgets/buttons/my_button_round.dart';
 import 'package:cards/widgets/helpers/app_bottom_sheet.dart';
 import 'package:cards/widgets/helpers/centered_scroll_view.dart';
-import 'package:cards/widgets/text/app_text.dart';
 import 'package:cards/widgets/helpers/initials_dialog.dart';
 import 'package:cards/widgets/helpers/input_keyboard.dart';
 import 'package:cards/widgets/helpers/responsive_layout.dart';
 import 'package:cards/widgets/helpers/screen.dart';
 import 'package:cards/widgets/player/player_edit_tile.dart';
 import 'package:cards/widgets/player/player_header.dart';
-import 'package:cards/models/game/score_sheet_setup.dart';
-import 'package:cards/models/game/table_service.dart';
 import 'package:cards/widgets/tables/invite_card.dart';
 import 'package:cards/widgets/tables/rename_table_dialog.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:cards/widgets/text/app_text.dart';
 import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
 
 enum _NewGameAction { saveResult, clearScores, startWithQr }
 
@@ -55,36 +55,36 @@ class GolfScoreScreen extends StatefulWidget {
 }
 
 class _GolfScoreScreenState extends State<GolfScoreScreen> {
-  BuildContext? _cellContext;
-  final FocusNode _keyboardFocusNode = FocusNode();
-  final Set<LogicalKeyboardKey> _keysPressed = {};
-  late Future<GolfScoreModel> _scoreModelFuture;
-  final ScrollController _scrollController = ScrollController();
-  Map<String, int>? _selectedCell;
   ScoreSession? _activeScoreSession;
-  final List<ScoreSessionParticipant> _scoreSessionParticipants = [];
-  final List<String> _scoreSessionPlayerIds = [];
-  bool _editingPlayers = false;
-  GolfScoreModel? _playerEditsDraft;
-  List<String>? _playerEditsDraftIds;
-  int? _newPlayerIndex;
-  StreamSubscription<List<ScoreSessionParticipant>>?
-  _scoreSessionParticipantsSubscription;
-  StreamSubscription<ScoreSessionState>? _scoreSessionStateSubscription;
-  StreamSubscription<ScoreSessionClosure?>? _scoreSessionClosureSubscription;
-
-  /// Follows the shared sheet's lobby, whose table the host decides.
-  StreamSubscription<GameLobby?>? _lobbySubscription;
 
   /// Closure already shown (or present when joining), so it is not re-shown.
   String? _announcedClosureId;
+  BuildContext? _cellContext;
   bool _closureStreamPrimed = false;
+  bool _editingPlayers = false;
 
   /// Table where exactly the sheet's players play its game, when one exists.
   GameTable? _groupTable;
 
   /// Table id [_groupTable] was looked up for.
   String? _groupTableLookupId;
+  final FocusNode _keyboardFocusNode = FocusNode();
+  final Set<LogicalKeyboardKey> _keysPressed = {};
+
+  /// Follows the shared sheet's lobby, whose table the host decides.
+  StreamSubscription<GameLobby?>? _lobbySubscription;
+  int? _newPlayerIndex;
+  GolfScoreModel? _playerEditsDraft;
+  List<String>? _playerEditsDraftIds;
+  late Future<GolfScoreModel> _scoreModelFuture;
+  StreamSubscription<ScoreSessionClosure?>? _scoreSessionClosureSubscription;
+  final List<ScoreSessionParticipant> _scoreSessionParticipants = [];
+  StreamSubscription<List<ScoreSessionParticipant>>?
+  _scoreSessionParticipantsSubscription;
+  final List<String> _scoreSessionPlayerIds = [];
+  StreamSubscription<ScoreSessionState>? _scoreSessionStateSubscription;
+  final ScrollController _scrollController = ScrollController();
+  Map<String, int>? _selectedCell;
   final double columnGap = ConstLayout.sizeS;
   final double columnWidth = ConstLayout.golfColumnWidth;
   @override
@@ -249,85 +249,6 @@ class _GolfScoreScreenState extends State<GolfScoreScreen> {
     });
   }
 
-  void _movePlayer(GolfScoreModel model, int fromIndex, int toIndex) {
-    if (fromIndex == toIndex) {
-      return;
-    }
-    setState(() {
-      model.movePlayer(fromIndex, toIndex);
-      _newPlayerIndex = null;
-      final List<String>? draftIds = _playerEditsDraftIds;
-      if (draftIds != null && draftIds.length == model.playerNames.length) {
-        draftIds.insert(toIndex, draftIds.removeAt(fromIndex));
-      }
-      _selectedCell = null;
-    });
-  }
-
-  Future<void> _confirmRemovePlayer(
-    GolfScoreModel model,
-    int playerIndex,
-  ) async {
-    final AppLocalizations localizations = AppLocalizations.of(context);
-    final bool? confirmed = await showDialog<bool>(
-      context: context,
-      builder: (BuildContext dialogContext) => AlertDialog(
-        title: TextTitle(localizations.removePlayer),
-        content: TextBody(
-          localizations.removePlayerConfirmation(
-            model.playerNames[playerIndex],
-          ),
-        ),
-        actions: [
-          MyButtonRectangle.secondary(
-            width: ConstLayout.dialogButtonWidth,
-            height: ConstLayout.dialogButtonHeight,
-            onTap: () => Navigator.of(dialogContext).pop(false),
-            child: TextLabel(localizations.cancel),
-          ),
-          MyButtonRectangle.danger(
-            width: ConstLayout.dialogButtonWidth,
-            height: ConstLayout.dialogButtonHeight,
-            onTap: () => Navigator.of(dialogContext).pop(true),
-            child: TextLabel(localizations.remove),
-          ),
-        ],
-      ),
-    );
-    if (!mounted || confirmed != true) {
-      return;
-    }
-    setState(() {
-      model.removePlayerAt(playerIndex);
-      _playerEditsDraftIds?.removeAt(playerIndex);
-      _newPlayerIndex = null;
-    });
-  }
-
-  void _beginPlayerEditing(GolfScoreModel model) {
-    setState(() {
-      _playerEditsDraft = GolfScoreModel(
-        playerNames: List<String>.from(model.playerNames),
-        scores: model.scores
-            .map((List<int> round) => List<int>.from(round))
-            .toList(),
-        persistChanges: false,
-      );
-      _playerEditsDraftIds = List<String>.from(_scoreSessionPlayerIds);
-      for (
-        int index = _playerEditsDraftIds!.length;
-        index < model.playerNames.length;
-        index++
-      ) {
-        _playerEditsDraftIds!.add(
-          '${manualPlayerIdPrefix}_${DateTime.now().microsecondsSinceEpoch}_$index',
-        );
-      }
-      _editingPlayers = true;
-      _selectedCell = null;
-    });
-  }
-
   void _applyPlayerEditing(GolfScoreModel model) {
     final GolfScoreModel? draft = _playerEditsDraft;
     if (draft == null) {
@@ -361,11 +282,35 @@ class _GolfScoreScreenState extends State<GolfScoreScreen> {
     });
   }
 
+  void _beginPlayerEditing(GolfScoreModel model) {
+    setState(() {
+      _playerEditsDraft = GolfScoreModel(
+        playerNames: List<String>.from(model.playerNames),
+        scores: model.scores
+            .map((List<int> round) => List<int>.from(round))
+            .toList(),
+        persistChanges: false,
+      );
+      _playerEditsDraftIds = List<String>.from(_scoreSessionPlayerIds);
+      for (
+        int index = _playerEditsDraftIds!.length;
+        index < model.playerNames.length;
+        index++
+      ) {
+        _playerEditsDraftIds!.add(
+          '${manualPlayerIdPrefix}_${DateTime.now().microsecondsSinceEpoch}_$index',
+        );
+      }
+      _editingPlayers = true;
+      _selectedCell = null;
+    });
+  }
+
   /// Builds controls for adding/removing rounds and current round count.
   Widget _buildAddOrRemoveRow(
-    final BuildContext context,
-    final GolfScoreModel scoreModel,
-    final ColorScheme _ /* colorScheme*/,
+    BuildContext context,
+    GolfScoreModel scoreModel,
+    ColorScheme _ /* colorScheme*/,
   ) {
     final AppLocalizations localizations = AppLocalizations.of(context);
     return IntrinsicWidth(
@@ -443,63 +388,27 @@ class _GolfScoreScreenState extends State<GolfScoreScreen> {
     );
   }
 
-  /// Builds the inline keypad, with the camera scanner as its last key, for
-  /// editing the selected score.
-  Widget _buildKeyboardAndCameraSection(GolfScoreModel scoreModel) {
-    return InputKeyboard(
-      onKeyPressed: (key) => _handleKeyPress(key, scoreModel),
-      footer: MyButtonRound(
-        key: const Key('scoreKeeper.cameraScan'),
-        onTap: () => _openCameraScanner(scoreModel),
-        size: ConstLayout.iconL,
-        child: const Icon(Icons.camera_alt),
-      ),
+  /// Builds one of the add-player buttons under the player cards.
+  Widget _buildAddPlayerButton({
+    required Key key,
+    required String label,
+    required IconData icon,
+    required VoidCallback onPressed,
+  }) {
+    return MyButtonRectangle.secondary(
+      key: key,
+      height: ConstLayout.dialogButtonHeight,
+      onTap: onPressed,
+      child: ButtonIconLabel(icon: icon, label: label),
     );
   }
 
-  /// Builds the loading state or an error message when score data cannot be read.
-  Widget _buildLoadingOrErrorContent(
-    AsyncSnapshot<GolfScoreModel> snapshot,
-    AppLocalizations l10n,
-  ) {
-    final bool isWaiting = snapshot.connectionState == ConnectionState.waiting;
-
-    return Screen(
-      title: l10n.startScoreSheet,
-      isWaiting: isWaiting,
-      child: Center(
-        child: isWaiting
-            ? CircularProgressIndicator()
-            : TextBody(
-                l10n.errorLoadingScores(snapshot.error.toString()),
-                color: TextColor.alert,
-              ),
-      ),
-    );
-  }
-
-  /// Builds the player header row with rank, score, and player actions.
-  Widget _buildPlayersHeader(
-    final GolfScoreModel scoreModel,
-    final List<int> ranks,
-  ) {
-    if (_editingPlayers) {
-      return _buildEditablePlayersHeader(scoreModel);
-    }
-
-    return Padding(
-      padding: const EdgeInsets.only(top: ConstLayout.paddingM),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        spacing: columnGap,
-        children: [
-          for (int i = 0; i < scoreModel.playerNames.length; i++)
-            SizedBox(
-              width: columnWidth,
-              child: _playerHeader(scoreModel, ranks, i),
-            ),
-        ],
-      ),
+  /// Edit mode: the players and the ways to add them, in one scroll. Going
+  /// back keeps the changes.
+  Widget _buildEditSheet(GolfScoreModel scoreModel, List<int> ranks) {
+    return CenteredScrollView(
+      padding: const EdgeInsets.all(ConstLayout.paddingL),
+      child: _buildPlayersHeader(scoreModel, ranks),
     );
   }
 
@@ -596,102 +505,60 @@ class _GolfScoreScreenState extends State<GolfScoreScreen> {
     );
   }
 
-  /// Builds one of the add-player buttons under the player cards.
-  Widget _buildAddPlayerButton({
-    required Key key,
-    required String label,
-    required IconData icon,
-    required VoidCallback onPressed,
-  }) {
-    return MyButtonRectangle.secondary(
-      key: key,
-      height: ConstLayout.dialogButtonHeight,
-      onTap: onPressed,
-      child: ButtonIconLabel(icon: icon, label: label),
+  /// Builds the inline keypad, with the camera scanner as its last key, for
+  /// editing the selected score.
+  Widget _buildKeyboardAndCameraSection(GolfScoreModel scoreModel) {
+    return InputKeyboard(
+      onKeyPressed: (key) => _handleKeyPress(key, scoreModel),
+      footer: MyButtonRound(
+        key: const Key('scoreKeeper.cameraScan'),
+        onTap: () => _openCameraScanner(scoreModel),
+        size: ConstLayout.iconL,
+        child: const Icon(Icons.camera_alt),
+      ),
     );
   }
 
-  /// Shows the table QR code so players can join the draft being edited.
+  /// Builds the keypad pane shown beside or across the fold from the sheet.
   ///
-  /// Creates a shared table seeded with the draft players when none is active.
-  Future<void> _invitePlayerWithQr(GolfScoreModel draft) async {
-    ScoreSession? session = _activeScoreSession;
-    if (session == null) {
-      final GolfScoreModel storedModel = await _scoreModelFuture;
-      final String? identity = await IdentityService.resolveIdentityName();
-      final List<String> draftIds = _playerEditsDraftIds ?? [];
-      final GameLobby lobby = await TableService.openLobby(
-        gameType: storedModel.gameType,
-        cards: CardMedium.physical,
-        table: _groupTable,
-        name: storedModel.tableName,
-      );
-      session = await ScoreSessionService.createSession(
-        identity ?? '',
-        lobby: lobby,
-        initialState: draftIds.length == draft.playerNames.length
-            ? ScoreSessionState(
-                playerIds: List<String>.from(draftIds),
-                playerNames: List<String>.from(draft.playerNames),
-                scores: draft.scores
-                    .map((List<int> round) => List<int>.from(round))
-                    .toList(),
-              )
-            : null,
-      );
-      if (!mounted || session == null) {
-        return;
-      }
-      _watchScoreSession(session, storedModel);
-    }
-    await _showScoreSessionQrCode(session);
-  }
-
-  /// Appends players who joined the shared table while the draft is open.
-  void _mergeJoinedPlayersIntoDraft(
-    ScoreSessionState state,
-    List<String> previousPlayerIds,
-  ) {
-    final GolfScoreModel? draft = _playerEditsDraft;
-    final List<String>? draftIds = _playerEditsDraftIds;
-    if (draft == null || draftIds == null) {
-      return;
-    }
-    for (int index = 0; index < state.playerIds.length; index++) {
-      final String playerId = state.playerIds[index];
-      if (previousPlayerIds.contains(playerId) || draftIds.contains(playerId)) {
-        continue;
-      }
-      draft.addPlayer(state.playerNames[index]);
-      draftIds.add(playerId);
-    }
-  }
-
-  Future<void> _editPlayerInitials(
-    GolfScoreModel model,
-    int playerIndex,
-  ) async {
-    final String? initials = await showAppBottomSheet<String>(
-      context: context,
-      builder: (_) =>
-          InitialsDialog(initialValue: model.playerNames[playerIndex]),
+  /// The pane keeps its width while no cell is selected so the sheet does not
+  /// rescale each time the keypad comes and goes.
+  Widget _buildKeypadPane(GolfScoreModel scoreModel) {
+    return SizedBox(
+      width: ConstLayout.keypadPaneWidth,
+      child: _selectedCell == null
+          ? null
+          : Padding(
+              padding: Screen.withBottomInset(context, EdgeInsets.zero),
+              child: Center(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: _buildKeyboardAndCameraSection(scoreModel),
+                ),
+              ),
+            ),
     );
-    if (!mounted || initials == null) {
-      return;
-    }
-    setState(() => model.renamePlayer(playerIndex, initials));
-    final ScoreSession? session = _activeScoreSession;
-    if (!_editingPlayers &&
-        session != null &&
-        playerIndex < _scoreSessionPlayerIds.length) {
-      unawaited(
-        ScoreSessionService.renamePlayer(
-          session.id,
-          _scoreSessionPlayerIds[playerIndex],
-          initials,
-        ),
-      );
-    }
+  }
+
+  /// Builds the loading state or an error message when score data cannot be read.
+  Widget _buildLoadingOrErrorContent(
+    AsyncSnapshot<GolfScoreModel> snapshot,
+    AppLocalizations l10n,
+  ) {
+    final bool isWaiting = snapshot.connectionState == ConnectionState.waiting;
+
+    return Screen(
+      title: l10n.startScoreSheet,
+      isWaiting: isWaiting,
+      child: Center(
+        child: isWaiting
+            ? CircularProgressIndicator()
+            : TextBody(
+                l10n.errorLoadingScores(snapshot.error.toString()),
+                color: TextColor.alert,
+              ),
+      ),
+    );
   }
 
   Widget _buildPlayerEditTile(
@@ -713,72 +580,30 @@ class _GolfScoreScreenState extends State<GolfScoreScreen> {
     );
   }
 
-  String _playerInitials(
-    String playerName,
-    ScoreSessionParticipant? participant,
-  ) {
-    final String storedName = playerName.trim();
-    if (storedName.length <= PlayerHeaderConstants.playerAcronymLength) {
-      return storedName.toUpperCase();
+  /// Builds the player header row with rank, score, and player actions.
+  Widget _buildPlayersHeader(GolfScoreModel scoreModel, List<int> ranks) {
+    if (_editingPlayers) {
+      return _buildEditablePlayersHeader(scoreModel);
     }
-    final String fullName = participant?.fullName.trim() ?? '';
-    final String name = fullName.isEmpty ? storedName : fullName;
-    final List<String> parts = name
-        .split(RegExp(r'\s+'))
-        .where((String part) => part.isNotEmpty)
-        .toList();
-    if (parts.length > 1) {
-      return parts
-          .take(PlayerHeaderConstants.playerAcronymLength)
-          .map((String part) => part.characters.first)
-          .join()
-          .toUpperCase();
-    }
-    return name.characters
-        .take(PlayerHeaderConstants.playerAcronymLength)
-        .toString()
-        .toUpperCase();
-  }
 
-  Widget _playerHeader(GolfScoreModel scoreModel, List<int> ranks, int i) {
-    return PlayerHeader(
-      key: ValueKey('scoreKeeper.player.$i'),
-      playerName: scoreModel.playerNames[i],
-      playerIndex: i,
-      rank: ranks[i],
-      numberOfPlayers: scoreModel.playerNames.length,
-      totalScore: scoreModel.getPlayerTotalScore(i),
-      editingEnabled: _editingPlayers,
-      editOnCreate: _newPlayerIndex == i,
-      onNameChanged: (newName) {
-        setState(() {
-          scoreModel.renamePlayer(i, newName);
-        });
-      },
-      onPlayerRemoved: () {
-        setState(() {
-          scoreModel.removePlayerAt(i);
-          _playerEditsDraftIds?.removeAt(i);
-          _newPlayerIndex = null;
-          _selectedCell = null;
-        });
-      },
-      onPlayerAdded: () => _addPlayer(scoreModel),
-      onLongPress: () => _editPlayerInitials(scoreModel, i),
-      participantFirebaseId: _participantAt(i)?.firebaseId,
-      participantAvatarUrl: _participantAt(i)?.avatarUrl,
-      participantEmail: _participantAt(i)?.email,
-      participantOAuthType: _participantAt(i)?.oAuthType,
-      participantTitle: _participantAt(i)?.title,
+    return Padding(
+      padding: const EdgeInsets.only(top: ConstLayout.paddingM),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        spacing: columnGap,
+        children: [
+          for (int i = 0; i < scoreModel.playerNames.length; i++)
+            SizedBox(
+              width: columnWidth,
+              child: _playerHeader(scoreModel, ranks, i),
+            ),
+        ],
+      ),
     );
   }
 
   /// Builds the round-by-round score grid with selectable score cells.
-  Widget _buildRounds(
-    final BuildContext _,
-    final dynamic scoreModel,
-    final dynamic ranks,
-  ) {
+  Widget _buildRounds(BuildContext _, dynamic scoreModel, dynamic ranks) {
     List<Widget> widgets = [
       for (int i = 0; i < scoreModel.scores.length; i++)
         Row(
@@ -977,27 +802,6 @@ class _GolfScoreScreenState extends State<GolfScoreScreen> {
     );
   }
 
-  /// Builds the keypad pane shown beside or across the fold from the sheet.
-  ///
-  /// The pane keeps its width while no cell is selected so the sheet does not
-  /// rescale each time the keypad comes and goes.
-  Widget _buildKeypadPane(GolfScoreModel scoreModel) {
-    return SizedBox(
-      width: ConstLayout.keypadPaneWidth,
-      child: _selectedCell == null
-          ? null
-          : Padding(
-              padding: Screen.withBottomInset(context, EdgeInsets.zero),
-              child: Center(
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: _buildKeyboardAndCameraSection(scoreModel),
-                ),
-              ),
-            ),
-    );
-  }
-
   /// Builds the table header, players and rounds, with the keypad under the
   /// rounds when [inlineKeypad] is true.
   Widget _buildSheet(
@@ -1035,13 +839,15 @@ class _GolfScoreScreenState extends State<GolfScoreScreen> {
     );
   }
 
-  /// Edit mode: the players and the ways to add them, in one scroll. Going
-  /// back keeps the changes.
-  Widget _buildEditSheet(GolfScoreModel scoreModel, List<int> ranks) {
-    return CenteredScrollView(
-      padding: const EdgeInsets.all(ConstLayout.paddingL),
-      child: _buildPlayersHeader(scoreModel, ranks),
-    );
+  void _clearScores(GolfScoreModel model) {
+    setState(() {
+      model.clearScores();
+      _selectedCell = null;
+    });
+    final ScoreSession? session = _activeScoreSession;
+    if (session != null) {
+      unawaited(ScoreSessionService.clearScores(session.id));
+    }
   }
 
   /// Confirms the closed game's single winner, saves it to the leaderboards,
@@ -1144,9 +950,72 @@ class _GolfScoreScreenState extends State<GolfScoreScreen> {
     showGameClosedDialog(context, names[winnerIndex]);
   }
 
-  /// The name of the players' table, or of the sheet before it has one.
-  String _tableName(GolfScoreModel model) =>
-      _groupTable?.name ?? model.tableName;
+  Future<void> _confirmRemovePlayer(
+    GolfScoreModel model,
+    int playerIndex,
+  ) async {
+    final AppLocalizations localizations = AppLocalizations.of(context);
+    final bool? confirmed = await showDialog<bool>(
+      context: context,
+      builder: (BuildContext dialogContext) => AlertDialog(
+        title: TextTitle(localizations.removePlayer),
+        content: TextBody(
+          localizations.removePlayerConfirmation(
+            model.playerNames[playerIndex],
+          ),
+        ),
+        actions: [
+          MyButtonRectangle.secondary(
+            width: ConstLayout.dialogButtonWidth,
+            height: ConstLayout.dialogButtonHeight,
+            onTap: () => Navigator.of(dialogContext).pop(false),
+            child: TextLabel(localizations.cancel),
+          ),
+          MyButtonRectangle.danger(
+            width: ConstLayout.dialogButtonWidth,
+            height: ConstLayout.dialogButtonHeight,
+            onTap: () => Navigator.of(dialogContext).pop(true),
+            child: TextLabel(localizations.remove),
+          ),
+        ],
+      ),
+    );
+    if (!mounted || confirmed != true) {
+      return;
+    }
+    setState(() {
+      model.removePlayerAt(playerIndex);
+      _playerEditsDraftIds?.removeAt(playerIndex);
+      _newPlayerIndex = null;
+    });
+  }
+
+  Future<void> _editPlayerInitials(
+    GolfScoreModel model,
+    int playerIndex,
+  ) async {
+    final String? initials = await showAppBottomSheet<String>(
+      context: context,
+      builder: (_) =>
+          InitialsDialog(initialValue: model.playerNames[playerIndex]),
+    );
+    if (!mounted || initials == null) {
+      return;
+    }
+    setState(() => model.renamePlayer(playerIndex, initials));
+    final ScoreSession? session = _activeScoreSession;
+    if (!_editingPlayers &&
+        session != null &&
+        playerIndex < _scoreSessionPlayerIds.length) {
+      unawaited(
+        ScoreSessionService.renamePlayer(
+          session.id,
+          _scoreSessionPlayerIds[playerIndex],
+          initials,
+        ),
+      );
+    }
+  }
 
   /// Looks up the table for the sheet's current players when they change.
   ///
@@ -1171,224 +1040,28 @@ class _GolfScoreScreenState extends State<GolfScoreScreen> {
     });
   }
 
-  /// Renames the players' table when it exists, otherwise the sheet's
-  /// proposed name (and its shared lobby).
-  Future<void> _renameTable(GolfScoreModel model) async {
-    final GameTable? table = _groupTable;
-    final ScoreSession? session = _activeScoreSession;
-    final String? name = await renameTableWithFeedback(
-      context: context,
-      currentName: table?.name ?? model.tableName,
-      rename: (String name) async {
-        if (table != null) {
-          return TableService.renameTable(table.id, name);
-        }
-        final GameLobby? lobby = session == null
-            ? null
-            : await TableService.getLobby(session.id);
-        return lobby != null
-            ? TableService.renameLobby(lobby, name)
-            : TableService.checkNewName(name);
-      },
-    );
-    if (name == null || !mounted) {
-      return;
-    }
-    setState(() {
-      model.setTableName(name);
-      _groupTableLookupId = null;
-    });
-  }
-
-  void _clearScores(GolfScoreModel model) {
-    setState(() {
-      model.clearScores();
-      _selectedCell = null;
-    });
-    final ScoreSession? session = _activeScoreSession;
-    if (session != null) {
-      unawaited(ScoreSessionService.clearScores(session.id));
-    }
-  }
-
-  Future<void> _joinScoreSessionFromLink(GolfScoreModel model) async {
-    final String? sessionId =
-        widget.sessionId ??
-        widget.setup?.sessionId ??
-        ScoreSessionService.sessionIdFromUri(Uri.base);
-    if (sessionId == null || sessionId.isEmpty) {
-      return;
-    }
-    final ScoreSession? session = await ScoreSessionService.getSession(
-      sessionId,
-    );
-    if (session == null) {
-      return;
-    }
-    final GameLobby? lobby = await TableService.getLobby(sessionId);
-    if (lobby != null) {
-      model
-        ..gameType = lobby.gameType
-        ..setTableName(lobby.name);
-    }
-    final String? identity = await IdentityService.resolveIdentityName();
-    await ScoreSessionService.joinSession(sessionId, identity ?? '');
-    if (mounted) {
-      _watchScoreSession(session, model);
-    }
-  }
-
-  Future<void> _startNewGameWithQr(GolfScoreModel model) async {
-    final String? identity = await IdentityService.resolveIdentityName();
-    final GameLobby lobby = await TableService.openLobby(
-      gameType: model.gameType,
-      cards: CardMedium.physical,
-      table: _groupTable,
-      name: model.tableName,
-    );
-    final ScoreSession? session = await ScoreSessionService.createSession(
-      identity ?? '',
-      lobby: lobby,
-    );
-    if (!mounted || session == null) {
-      return;
-    }
-
-    _watchScoreSession(session, model);
-    await WidgetsBinding.instance.endOfFrame;
-    if (!mounted) {
-      return;
-    }
-
-    await _showScoreSessionQrCode(session);
-  }
-
-  /// Displays an existing score-session invitation for additional players.
-  Future<void> _showScoreSessionQrCode(ScoreSession session) async {
-    final AppLocalizations localizations = AppLocalizations.of(context);
-    // The shared invite card puts the QR code beside its text, so it fits a
-    // phone in landscape.
-    await showAppBottomSheet<void>(
-      context: context,
-      builder: (BuildContext _) => SingleChildScrollView(
-        padding: const EdgeInsets.all(ConstLayout.paddingL),
-        child: InviteCard(
-          inviteUrl: session.inviteUrl,
-          tableName: session.tableName,
-          hint: localizations.lobbyInviteHint,
-        ),
-      ),
-    );
-  }
-
   /// Shows the table the host attached to the shared sheet's lobby, or the
   /// lobby's proposed name while the host is still gathering players.
   void _followLobby(ScoreSession session, GolfScoreModel model) {
     _lobbySubscription?.cancel();
-    _lobbySubscription = TableService.watchLobby(session.id).listen((
-      GameLobby? lobby,
-    ) async {
-      if (lobby == null) {
-        return;
-      }
-      final String? tableId = lobby.tableId;
-      final GameTable? table = tableId == null
-          ? null
-          : await TableService.getTable(tableId);
-      if (!mounted || _activeScoreSession?.id != session.id) {
-        return;
-      }
-      setState(() {
-        _groupTable = table;
-        _groupTableLookupId = table?.id;
-        model.setTableName(table?.name ?? lobby.name);
-      });
-    });
-  }
-
-  void _watchScoreSession(ScoreSession session, GolfScoreModel model) {
-    _scoreSessionParticipantsSubscription?.cancel();
-    _scoreSessionStateSubscription?.cancel();
-    _scoreSessionClosureSubscription?.cancel();
-    _closureStreamPrimed = false;
-    _scoreSessionClosureSubscription = ScoreSessionService.closures(
-      session.id,
-    ).listen(_onScoreSessionClosure);
-    setState(() {
-      _activeScoreSession = session;
-      _scoreSessionParticipants.clear();
-      _scoreSessionPlayerIds.clear();
-      _groupTable = null;
-      _groupTableLookupId = null;
-    });
-    _followLobby(session, model);
-    _scoreSessionParticipantsSubscription =
-        ScoreSessionService.participants(session.id).listen((
-          List<ScoreSessionParticipant> participants,
-        ) {
-          if (!mounted) {
+    _lobbySubscription = TableService.watchLobby(session.id)
+        .listen((GameLobby? lobby) async {
+          if (lobby == null) {
+            return;
+          }
+          final String? tableId = lobby.tableId;
+          final GameTable? table = tableId == null
+              ? null
+              : await TableService.getTable(tableId);
+          if (!mounted || _activeScoreSession?.id != session.id) {
             return;
           }
           setState(() {
-            _scoreSessionParticipants
-              ..clear()
-              ..addAll(participants);
+            _groupTable = table;
+            _groupTableLookupId = table?.id;
+            model.setTableName(table?.name ?? lobby.name);
           });
         });
-    _scoreSessionStateSubscription = ScoreSessionService.scoreState(session.id)
-        .listen((ScoreSessionState state) {
-          if (!mounted) {
-            return;
-          }
-          setState(() {
-            _mergeJoinedPlayersIntoDraft(
-              state,
-              List<String>.from(_scoreSessionPlayerIds),
-            );
-            _scoreSessionPlayerIds
-              ..clear()
-              ..addAll(state.playerIds);
-            model.applySharedState(
-              names: state.playerNames,
-              sharedScores: state.scores,
-            );
-            if (_selectedCell != null &&
-                (_selectedCell!['row']! >= model.scores.length ||
-                    _selectedCell!['col']! >= model.playerNames.length)) {
-              _selectedCell = null;
-            }
-          });
-        });
-  }
-
-  /// Shows another participant's closed game once; the closure already
-  /// present when joining is only remembered.
-  void _onScoreSessionClosure(ScoreSessionClosure? closure) {
-    final bool primed = _closureStreamPrimed;
-    _closureStreamPrimed = true;
-    if (closure == null || closure.gameId == _announcedClosureId) {
-      return;
-    }
-    _announcedClosureId = closure.gameId;
-    if (primed && mounted) {
-      showGameClosedDialog(context, closure.winnerName);
-    }
-  }
-
-  ScoreSessionParticipant? _participantAt(int playerIndex) {
-    final List<String> playerIds =
-        _playerEditsDraftIds ?? _scoreSessionPlayerIds;
-    if (playerIndex >= playerIds.length) {
-      return null;
-    }
-    final String playerId = playerIds[playerIndex];
-    for (final ScoreSessionParticipant participant
-        in _scoreSessionParticipants) {
-      if (participant.firebaseId == playerId) {
-        return participant;
-      }
-    }
-    return null;
   }
 
   /// Returns a score color based on leaderboard rank and player count.
@@ -1489,6 +1162,118 @@ class _GolfScoreScreenState extends State<GolfScoreScreen> {
     });
   }
 
+  /// Shows the table QR code so players can join the draft being edited.
+  ///
+  /// Creates a shared table seeded with the draft players when none is active.
+  Future<void> _invitePlayerWithQr(GolfScoreModel draft) async {
+    ScoreSession? session = _activeScoreSession;
+    if (session == null) {
+      final GolfScoreModel storedModel = await _scoreModelFuture;
+      final String? identity = await IdentityService.resolveIdentityName();
+      final List<String> draftIds = _playerEditsDraftIds ?? [];
+      final GameLobby lobby = await TableService.openLobby(
+        gameType: storedModel.gameType,
+        cards: CardMedium.physical,
+        table: _groupTable,
+        name: storedModel.tableName,
+      );
+      session = await ScoreSessionService.createSession(
+        identity ?? '',
+        lobby: lobby,
+        initialState: draftIds.length == draft.playerNames.length
+            ? ScoreSessionState(
+                playerIds: List<String>.from(draftIds),
+                playerNames: List<String>.from(draft.playerNames),
+                scores: draft.scores
+                    .map((List<int> round) => List<int>.from(round))
+                    .toList(),
+              )
+            : null,
+      );
+      if (!mounted || session == null) {
+        return;
+      }
+      _watchScoreSession(session, storedModel);
+    }
+    await _showScoreSessionQrCode(session);
+  }
+
+  Future<void> _joinScoreSessionFromLink(GolfScoreModel model) async {
+    final String? sessionId =
+        widget.sessionId ??
+        widget.setup?.sessionId ??
+        ScoreSessionService.sessionIdFromUri(Uri.base);
+    if (sessionId == null || sessionId.isEmpty) {
+      return;
+    }
+    final ScoreSession? session = await ScoreSessionService.getSession(
+      sessionId,
+    );
+    if (session == null) {
+      return;
+    }
+    final GameLobby? lobby = await TableService.getLobby(sessionId);
+    if (lobby != null) {
+      model
+        ..gameType = lobby.gameType
+        ..setTableName(lobby.name);
+    }
+    final String? identity = await IdentityService.resolveIdentityName();
+    await ScoreSessionService.joinSession(sessionId, identity ?? '');
+    if (mounted) {
+      _watchScoreSession(session, model);
+    }
+  }
+
+  /// Appends players who joined the shared table while the draft is open.
+  void _mergeJoinedPlayersIntoDraft(
+    ScoreSessionState state,
+    List<String> previousPlayerIds,
+  ) {
+    final GolfScoreModel? draft = _playerEditsDraft;
+    final List<String>? draftIds = _playerEditsDraftIds;
+    if (draft == null || draftIds == null) {
+      return;
+    }
+    for (int index = 0; index < state.playerIds.length; index++) {
+      final String playerId = state.playerIds[index];
+      if (previousPlayerIds.contains(playerId) || draftIds.contains(playerId)) {
+        continue;
+      }
+      draft.addPlayer(state.playerNames[index]);
+      draftIds.add(playerId);
+    }
+  }
+
+  void _movePlayer(GolfScoreModel model, int fromIndex, int toIndex) {
+    if (fromIndex == toIndex) {
+      return;
+    }
+    setState(() {
+      model.movePlayer(fromIndex, toIndex);
+      _newPlayerIndex = null;
+      final List<String>? draftIds = _playerEditsDraftIds;
+      if (draftIds != null && draftIds.length == model.playerNames.length) {
+        draftIds.insert(toIndex, draftIds.removeAt(fromIndex));
+      }
+      _selectedCell = null;
+    });
+  }
+
+  /// Shows another participant's closed game once; the closure already
+  /// present when joining is only remembered.
+  void _onScoreSessionClosure(ScoreSessionClosure? closure) {
+    final bool primed = _closureStreamPrimed;
+    _closureStreamPrimed = true;
+    if (closure == null || closure.gameId == _announcedClosureId) {
+      return;
+    }
+    _announcedClosureId = closure.gameId;
+    if (primed && mounted) {
+      showGameClosedDialog(context, closure.winnerName);
+    }
+  }
+
   /// Opens the AI camera scanner and sets the detected score in the active cell.
   Future<void> _openCameraScanner(GolfScoreModel model) async {
     await Navigator.push(
@@ -1499,6 +1284,111 @@ class _GolfScoreScreenState extends State<GolfScoreScreen> {
         ),
       ),
     );
+  }
+
+  ScoreSessionParticipant? _participantAt(int playerIndex) {
+    final List<String> playerIds =
+        _playerEditsDraftIds ?? _scoreSessionPlayerIds;
+    if (playerIndex >= playerIds.length) {
+      return null;
+    }
+    final String playerId = playerIds[playerIndex];
+    for (final ScoreSessionParticipant participant
+        in _scoreSessionParticipants) {
+      if (participant.firebaseId == playerId) {
+        return participant;
+      }
+    }
+    return null;
+  }
+
+  Widget _playerHeader(GolfScoreModel scoreModel, List<int> ranks, int i) {
+    return PlayerHeader(
+      key: ValueKey('scoreKeeper.player.$i'),
+      playerName: scoreModel.playerNames[i],
+      playerIndex: i,
+      rank: ranks[i],
+      numberOfPlayers: scoreModel.playerNames.length,
+      totalScore: scoreModel.getPlayerTotalScore(i),
+      editingEnabled: _editingPlayers,
+      editOnCreate: _newPlayerIndex == i,
+      onNameChanged: (newName) {
+        setState(() {
+          scoreModel.renamePlayer(i, newName);
+        });
+      },
+      onPlayerRemoved: () {
+        setState(() {
+          scoreModel.removePlayerAt(i);
+          _playerEditsDraftIds?.removeAt(i);
+          _newPlayerIndex = null;
+          _selectedCell = null;
+        });
+      },
+      onPlayerAdded: () => _addPlayer(scoreModel),
+      onLongPress: () => _editPlayerInitials(scoreModel, i),
+      participantFirebaseId: _participantAt(i)?.firebaseId,
+      participantAvatarUrl: _participantAt(i)?.avatarUrl,
+      participantEmail: _participantAt(i)?.email,
+      participantOAuthType: _participantAt(i)?.oAuthType,
+      participantTitle: _participantAt(i)?.title,
+    );
+  }
+
+  String _playerInitials(
+    String playerName,
+    ScoreSessionParticipant? participant,
+  ) {
+    final String storedName = playerName.trim();
+    if (storedName.length <= PlayerHeaderConstants.playerAcronymLength) {
+      return storedName.toUpperCase();
+    }
+    final String fullName = participant?.fullName.trim() ?? '';
+    final String name = fullName.isEmpty ? storedName : fullName;
+    final List<String> parts = name
+        .split(RegExp(r'\s+'))
+        .where((String part) => part.isNotEmpty)
+        .toList();
+    if (parts.length > 1) {
+      return parts
+          .take(PlayerHeaderConstants.playerAcronymLength)
+          .map((String part) => part.characters.first)
+          .join()
+          .toUpperCase();
+    }
+    return name.characters
+        .take(PlayerHeaderConstants.playerAcronymLength)
+        .toString()
+        .toUpperCase();
+  }
+
+  /// Renames the players' table when it exists, otherwise the sheet's
+  /// proposed name (and its shared lobby).
+  Future<void> _renameTable(GolfScoreModel model) async {
+    final GameTable? table = _groupTable;
+    final ScoreSession? session = _activeScoreSession;
+    final String? name = await renameTableWithFeedback(
+      context: context,
+      currentName: table?.name ?? model.tableName,
+      rename: (String name) async {
+        if (table != null) {
+          return TableService.renameTable(table.id, name);
+        }
+        final GameLobby? lobby = session == null
+            ? null
+            : await TableService.getLobby(session.id);
+        return lobby != null
+            ? TableService.renameLobby(lobby, name)
+            : TableService.checkNewName(name);
+      },
+    );
+    if (name == null || !mounted) {
+      return;
+    }
+    setState(() {
+      model.setTableName(name);
+      _groupTableLookupId = null;
+    });
   }
 
   /// Sets the active cell value directly (used after camera detection).
@@ -1516,5 +1406,104 @@ class _GolfScoreScreenState extends State<GolfScoreScreen> {
     if (session != null) {
       unawaited(ScoreSessionService.updateScore(session.id, row, col, value));
     }
+  }
+
+  /// Displays an existing score-session invitation for additional players.
+  Future<void> _showScoreSessionQrCode(ScoreSession session) async {
+    final AppLocalizations localizations = AppLocalizations.of(context);
+    // The shared invite card puts the QR code beside its text, so it fits a
+    // phone in landscape.
+    await showAppBottomSheet<void>(
+      context: context,
+      builder: (BuildContext _) => SingleChildScrollView(
+        padding: const EdgeInsets.all(ConstLayout.paddingL),
+        child: InviteCard(
+          inviteUrl: session.inviteUrl,
+          tableName: session.tableName,
+          hint: localizations.lobbyInviteHint,
+        ),
+      ),
+    );
+  }
+
+  Future<void> _startNewGameWithQr(GolfScoreModel model) async {
+    final String? identity = await IdentityService.resolveIdentityName();
+    final GameLobby lobby = await TableService.openLobby(
+      gameType: model.gameType,
+      cards: CardMedium.physical,
+      table: _groupTable,
+      name: model.tableName,
+    );
+    final ScoreSession? session = await ScoreSessionService.createSession(
+      identity ?? '',
+      lobby: lobby,
+    );
+    if (!mounted || session == null) {
+      return;
+    }
+
+    _watchScoreSession(session, model);
+    await WidgetsBinding.instance.endOfFrame;
+    if (!mounted) {
+      return;
+    }
+
+    await _showScoreSessionQrCode(session);
+  }
+
+  /// The name of the players' table, or of the sheet before it has one.
+  String _tableName(GolfScoreModel model) =>
+      _groupTable?.name ?? model.tableName;
+  void _watchScoreSession(ScoreSession session, GolfScoreModel model) {
+    _scoreSessionParticipantsSubscription?.cancel();
+    _scoreSessionStateSubscription?.cancel();
+    _scoreSessionClosureSubscription?.cancel();
+    _closureStreamPrimed = false;
+    _scoreSessionClosureSubscription = ScoreSessionService.closures(session.id)
+        .listen(_onScoreSessionClosure);
+    setState(() {
+      _activeScoreSession = session;
+      _scoreSessionParticipants.clear();
+      _scoreSessionPlayerIds.clear();
+      _groupTable = null;
+      _groupTableLookupId = null;
+    });
+    _followLobby(session, model);
+    _scoreSessionParticipantsSubscription =
+        ScoreSessionService.participants(session.id)
+            .listen((List<ScoreSessionParticipant> participants) {
+              if (!mounted) {
+                return;
+              }
+              setState(() {
+                _scoreSessionParticipants
+                  ..clear()
+                  ..addAll(participants);
+              });
+            });
+    _scoreSessionStateSubscription = ScoreSessionService.scoreState(session.id)
+        .listen((ScoreSessionState state) {
+          if (!mounted) {
+            return;
+          }
+          setState(() {
+            _mergeJoinedPlayersIntoDraft(
+              state,
+              List<String>.from(_scoreSessionPlayerIds),
+            );
+            _scoreSessionPlayerIds
+              ..clear()
+              ..addAll(state.playerIds);
+            model.applySharedState(
+              names: state.playerNames,
+              sharedScores: state.scores,
+            );
+            if (_selectedCell != null &&
+                (_selectedCell!['row']! >= model.scores.length ||
+                    _selectedCell!['col']! >= model.playerNames.length)) {
+              _selectedCell = null;
+            }
+          });
+        });
   }
 }

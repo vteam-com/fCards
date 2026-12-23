@@ -194,15 +194,12 @@ class AuthService {
     } on FirebaseException catch (error) {
       throw FirebaseAuthException(
         code: 'network-error',
-        message:
-            error.message ??
-            'Unable to connect to Firebase. Please check your internet connection.',
+        message: error.message ?? 'Unable to connect to Firebase. Please check your internet connection.',
       );
     } catch (_) {
       throw FirebaseAuthException(
         code: 'network-error',
-        message:
-            'Unable to connect to Firebase. Please check your internet connection.',
+        message: 'Unable to connect to Firebase. Please check your internet connection.',
       );
     }
   }

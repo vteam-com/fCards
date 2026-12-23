@@ -13,9 +13,9 @@ import 'package:cards/widgets/buttons/my_button_rectangle.dart';
 import 'package:cards/widgets/helpers/player_avatar.dart';
 import 'package:cards/widgets/helpers/responsive_layout.dart';
 import 'package:cards/widgets/text/app_text.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
-import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:share_plus/share_plus.dart';
 
@@ -169,9 +169,8 @@ class Screen extends StatefulWidget {
     if (!context.mounted) {
       return;
     }
-    Navigator.of(
-      context,
-    ).pushNamedAndRemoveUntil('/', (Route<dynamic> _) => false);
+    Navigator.of(context)
+        .pushNamedAndRemoveUntil('/', (Route<dynamic> _) => false);
   }
 
   /// Returns [padding] plus the bottom inset of the screen (the home

@@ -32,9 +32,6 @@ class EditBox extends StatefulWidget {
     this.hint,
   }) : errorStatus = '';
 
-  /// Placeholder shown in the empty field.
-  final String? hint;
-
   /// Whether the field takes focus, opening the keyboard, when shown.
   final bool autofocus;
 
@@ -43,6 +40,12 @@ class EditBox extends StatefulWidget {
 
   /// The error text to display (currently unused).
   final String errorStatus;
+
+  /// Share of the row the text field gets for each share of the label.
+  static const int fieldFlex = 2;
+
+  /// Placeholder shown in the empty field.
+  final String? hint;
 
   /// The text to display as the label for the input field.
   final String? label;
@@ -64,10 +67,6 @@ class EditBox extends StatefulWidget {
   /// Defaults to `true`. Set to `false` for contexts where a native keyboard
   /// or no keyboard is preferred (e.g., search boxes in constrained layouts).
   final bool showKeyboard;
-
-  /// Share of the row the text field gets for each share of the label.
-  static const int fieldFlex = 2;
-
   @override
   State<EditBox> createState() => _EditBoxState();
 }
@@ -119,7 +118,7 @@ class _EditBoxState extends State<EditBox> {
                   onSubmitted: (_) {
                     widget.onSubmitted();
                   },
-                  onChanged: (final String text) {
+                  onChanged: (String text) {
                     final String uppercaseText = text.toUpperCase();
                     widget.controller.value = widget.controller.value.copyWith(
                       text: uppercaseText,

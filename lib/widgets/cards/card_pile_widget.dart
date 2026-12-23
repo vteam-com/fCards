@@ -62,7 +62,7 @@ class CardPileWidget extends StatelessWidget {
   }
 
   /// Builds the stacked unplayed deck with optional top-card reveal/drag.
-  Widget _buildPileUnplayedCards(final BuildContext context) {
+  Widget _buildPileUnplayedCards(BuildContext context) {
     final AppLocalizations localizations =
         Localizations.of<AppLocalizations>(context, AppLocalizations) ??
         AppLocalizationsEn();

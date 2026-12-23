@@ -436,9 +436,8 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
 
   void _showSnackBar(String message) {
     if (!mounted) return;
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(SnackBar(content: Text(message)));
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(message)));
   }
 
   /// Switches to [step], e.g. from the play-mode pick to its Start / Join list.
