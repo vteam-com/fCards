@@ -4,7 +4,7 @@ import 'package:cards/models/card/card_model.dart';
 import 'package:cards/widgets/cards/card_face_french_widget.dart';
 import 'package:cards/widgets/cards/card_face_skyjo_widget.dart';
 import 'package:cards/widgets/helpers/wiggle_widget.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A widget that displays a playing card or a placeholder.
 ///

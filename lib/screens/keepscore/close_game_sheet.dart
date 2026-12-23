@@ -4,7 +4,7 @@ import 'package:cards/widgets/buttons/my_button_rectangle.dart';
 import 'package:cards/widgets/helpers/app_bottom_sheet.dart';
 import 'package:cards/widgets/helpers/dialog.dart';
 import 'package:cards/widgets/text/app_text.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Opacity of the Close Game button until a winner is picked.
 const double _disabledOpacity = 0.5;

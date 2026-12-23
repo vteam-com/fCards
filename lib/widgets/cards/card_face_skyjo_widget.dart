@@ -5,7 +5,7 @@ import 'package:cards/models/app/constants_layout.dart';
 import 'package:cards/models/card/card_model.dart';
 import 'package:cards/widgets/cards/card_face_french_widget.dart';
 import 'package:cards/widgets/cards/card_face_text.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 const String _skyjoCardFontFamily = 'Comic Sans MS';
 

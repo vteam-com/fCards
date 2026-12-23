@@ -4,7 +4,7 @@ import 'package:cards/models/app/constants_layout.dart';
 import 'package:cards/models/card/card_dimensions.dart';
 import 'package:cards/models/card/card_model.dart';
 import 'package:cards/widgets/cards/card_widget.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 ///
 class CardPileWidget extends StatelessWidget {

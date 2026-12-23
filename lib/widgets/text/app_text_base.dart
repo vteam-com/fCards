@@ -1,5 +1,5 @@
 import 'package:cards/models/app/text_shape.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Returns the style of [shape] in [color], for widgets that take a style
 /// rather than a child, such as text fields, rich text and dropdowns.

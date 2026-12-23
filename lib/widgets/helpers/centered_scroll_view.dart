@@ -1,7 +1,7 @@
 import 'dart:math';
 
 import 'package:cards/widgets/helpers/screen.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Scrolls [child] when it is taller than the screen, and centers it
 /// vertically when it fits. Reaches the bottom edge, with [padding] plus the

@@ -4,7 +4,7 @@ import 'package:cards/models/game/game_styles.dart';
 import 'package:cards/screens/game/game_style.dart';
 import 'package:cards/widgets/helpers/app_bottom_sheet.dart';
 import 'package:cards/widgets/text/app_text.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Shows the rules of [gameStyle] in a bottom sheet, so they stay one tap
 /// away without taking room on the screen.

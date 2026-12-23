@@ -1,7 +1,7 @@
 import 'package:cards/models/app/app_theme.dart';
 import 'package:cards/models/app/constants_animation.dart';
 import 'package:cards/models/app/constants_layout.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A base widget for glass-like buttons: a pill (or a circle when [isRound])
 /// with a lightly transparent gradient, a thin white rim and a ripple.

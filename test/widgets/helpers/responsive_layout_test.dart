@@ -1,7 +1,7 @@
 import 'dart:ui';
 
 import 'package:cards/widgets/helpers/responsive_layout.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/test_helpers.dart';

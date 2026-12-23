@@ -2,7 +2,7 @@ import 'package:cards/models/app/app_theme.dart';
 import 'package:cards/models/app/constants_animation.dart';
 import 'package:cards/models/app/constants_layout.dart';
 import 'package:cards/widgets/text/app_text.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// One choice of an [AppSelectorButtons]: its [value], its [label], an
 /// optional [icon], and an optional widget [key] (for tests).

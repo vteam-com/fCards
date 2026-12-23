@@ -7,7 +7,7 @@ import 'package:cards/widgets/helpers/edit_box.dart';
 import 'package:cards/widgets/helpers/screen.dart';
 import 'package:cards/widgets/tables/table_summary.dart';
 import 'package:cards/widgets/text/app_text.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Finds a virtual-card table to join: a search field pinned at the top
 /// filters the open tables as the player types, and submitting looks up a

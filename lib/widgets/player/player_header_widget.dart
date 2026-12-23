@@ -4,7 +4,7 @@ import 'package:cards/widgets/helpers/date_importance.dart';
 import 'package:cards/widgets/helpers/dialog.dart';
 import 'package:cards/widgets/player/status_picker.dart';
 import 'package:cards/widgets/text/app_text.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 ///
 class PlayerHeaderWidget extends StatelessWidget {

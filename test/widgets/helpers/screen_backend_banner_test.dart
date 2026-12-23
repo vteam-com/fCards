@@ -1,6 +1,6 @@
 import 'package:cards/models/game/backend_model.dart';
 import 'package:cards/widgets/helpers/screen.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 

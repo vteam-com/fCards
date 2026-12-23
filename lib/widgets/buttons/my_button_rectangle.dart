@@ -4,7 +4,7 @@ import 'package:cards/models/app/app_theme.dart';
 import 'package:cards/models/app/constants_layout.dart';
 import 'package:cards/widgets/buttons/my_button.dart';
 import 'package:cards/widgets/text/app_text.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A pill-shaped glass-like button with a lightly transparent gradient, a
 /// thin rim and a ripple on tap. The child widget is centered inside it.

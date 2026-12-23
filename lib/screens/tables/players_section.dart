@@ -6,7 +6,7 @@ import 'package:cards/widgets/helpers/app_bottom_sheet.dart';
 import 'package:cards/widgets/helpers/edit_box.dart';
 import 'package:cards/widgets/tables/player_pill.dart';
 import 'package:cards/widgets/text/app_text.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The players gathered at a table: their count, a pill for each (the
 /// player using this device, [me], highlighted and not removable), and a

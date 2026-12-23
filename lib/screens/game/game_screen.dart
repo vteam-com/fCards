@@ -16,7 +16,7 @@ import 'package:cards/widgets/helpers/screen.dart';
 import 'package:cards/widgets/player/player_zone_widget.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_database/firebase_database.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Returns true when [error] represents a Firebase permission denial.
 bool _isPermissionDeniedError(Object error) {

@@ -1,6 +1,6 @@
 import 'package:cards/models/app/app_theme.dart';
 import 'package:cards/models/app/constants_layout.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Shows content in the app's shared dismissible bottom-sheet surface.
 Future<T?> showAppBottomSheet<T>({

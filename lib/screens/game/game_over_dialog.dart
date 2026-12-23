@@ -8,7 +8,7 @@ import 'package:cards/widgets/buttons/my_button_rectangle.dart';
 import 'package:cards/widgets/text/app_text.dart';
 import 'package:cards/widgets/helpers/dialog.dart';
 import 'package:cards/widgets/helpers/app_divider.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Layout values for the game over dialog.
 class _GameOverDialogConstants {

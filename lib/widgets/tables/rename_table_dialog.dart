@@ -4,7 +4,7 @@ import 'package:cards/models/app/constants_layout.dart';
 import 'package:cards/models/game/table_rename_result.dart';
 import 'package:cards/widgets/buttons/my_button_rectangle.dart';
 import 'package:cards/widgets/text/app_text.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Asks for a new table name, saves it with [rename], and reports conflicts.
 ///

@@ -3,7 +3,7 @@ import 'package:cards/models/app/constants_layout.dart';
 import 'package:cards/models/card/card_model.dart';
 import 'package:cards/models/game/game_styles.dart';
 import 'package:cards/widgets/buttons/my_button_rectangle.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 const double _miniCardWidth = ConstLayout.sizeM;
 const double _miniCardHeight = ConstLayout.sizeL;

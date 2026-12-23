@@ -15,7 +15,7 @@ import 'package:cards/widgets/helpers/screen.dart';
 import 'package:cards/widgets/tables/game_type_option.dart';
 import 'package:cards/widgets/tables/rename_table_dialog.dart';
 import 'package:cards/widgets/text/app_text.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Starts a game: pick the game type, then
 ///

@@ -1,6 +1,6 @@
 import 'package:cards/models/app/constants_layout.dart';
 import 'package:cards/widgets/text/app_text.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The content of a button that shows an [icon] before its [label]. A long
 /// label wraps onto a second line first, and only shrinks if two lines still

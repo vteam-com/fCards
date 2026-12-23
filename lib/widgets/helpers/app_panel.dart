@@ -1,5 +1,5 @@
 import 'package:cards/models/app/constants_layout.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A semi-transparent rounded panel that groups related content on the
 /// table top, with a thin white rim like the app's glass buttons.

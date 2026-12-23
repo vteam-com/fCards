@@ -1,7 +1,7 @@
 import 'package:cards/models/game/leaderboard_service.dart';
 import 'package:cards/widgets/helpers/account_details.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/test_helpers.dart';

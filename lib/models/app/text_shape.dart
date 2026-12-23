@@ -1,6 +1,6 @@
 import 'package:cards/models/app/constants_animation.dart';
 import 'package:cards/models/app/constants_layout.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The five text shapes of the app, largest first. A shape is one size and
 /// one weight; every piece of UI text uses exactly one of them.

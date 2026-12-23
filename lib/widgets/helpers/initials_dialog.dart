@@ -5,7 +5,7 @@ import 'package:cards/models/app/constants_layout.dart';
 import 'package:cards/widgets/helpers/input_keyboard.dart';
 import 'package:cards/widgets/text/app_text.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 /// A dialog that collects up to two initials using an OTP-style two-slot input.

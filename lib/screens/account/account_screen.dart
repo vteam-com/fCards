@@ -14,7 +14,7 @@ import 'package:cards/widgets/helpers/initials_dialog.dart';
 import 'package:cards/widgets/helpers/screen.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 enum _AccountSignInProvider { google, apple }
 

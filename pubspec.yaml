@@ -54,6 +54,8 @@ dependencies:
   url_launcher: ^6.3.2
   web: ^1.1.1
   qr_flutter: 4.1.0
+  material_ui: ^1.14.0
+  cupertino_ui: ^1.1.8
 
 dependency_overrides:
   # Patched copy: GoogleSignIn-iOS 10 so Swift Package Manager can resolve it

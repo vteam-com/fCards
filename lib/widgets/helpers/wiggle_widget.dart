@@ -2,7 +2,7 @@ import 'dart:math';
 
 import 'package:cards/models/app/constants_animation.dart';
 import 'package:cards/models/app/constants_layout.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Whether the [WiggleWidget] should wiggle or not.
 class WiggleWidget extends StatefulWidget {

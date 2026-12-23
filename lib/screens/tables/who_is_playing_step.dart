@@ -13,7 +13,7 @@ import 'package:cards/models/game/table_service.dart';
 import 'package:cards/screens/tables/players_section.dart';
 import 'package:cards/widgets/tables/invite_card.dart';
 import 'package:cards/widgets/text/app_text.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Physical-card step 2: gathers the players of a new score sheet.
 ///

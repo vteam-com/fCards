@@ -34,7 +34,7 @@ import 'package:cards/models/game/score_sheet_setup.dart';
 import 'package:cards/models/game/table_service.dart';
 import 'package:cards/widgets/tables/invite_card.dart';
 import 'package:cards/widgets/tables/rename_table_dialog.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 enum _NewGameAction { saveResult, clearScores, startWithQr }

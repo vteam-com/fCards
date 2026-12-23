@@ -6,7 +6,7 @@ import 'package:cards/widgets/helpers/input_keyboard.dart';
 import 'package:cards/widgets/helpers/player_avatar.dart';
 import 'package:cards/widgets/text/app_text.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 /// Constants for player header widget dimensions and styling

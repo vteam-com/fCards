@@ -10,7 +10,7 @@ import 'package:cards/models/app/tflite_rank_parser.dart';
 import 'package:cards/widgets/buttons/my_button_rectangle.dart';
 import 'package:cards/widgets/helpers/responsive_layout.dart';
 import 'package:cards/widgets/text/app_text.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 const double _half = 2.0;
 const double _correctionCardWidth = 89.0;

@@ -1,6 +1,6 @@
 import 'package:cards/models/app/app_theme.dart';
 import 'package:cards/models/app/constants_layout.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The app's one divider: a 1-point line in the muted text color, so it
 /// stays visible on the table top, with the same space around it everywhere.

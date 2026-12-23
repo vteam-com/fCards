@@ -18,9 +18,11 @@ import 'package:cards/screens/tables/lobby_screen.dart';
 import 'package:cards/screens/tables/start_table_screen.dart';
 import 'package:cards/screens/welcome/welcome_screen.dart';
 import 'package:cards/utils/logger.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:firebase_core/firebase_core.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter_localizations/flutter_localizations.dart'
+    hide GlobalMaterialLocalizations, GlobalCupertinoLocalizations;
 
 /// Longest wait for the Firebase SDK to initialize before going offline.
 const int _firebaseInitTimeoutSeconds = 13;

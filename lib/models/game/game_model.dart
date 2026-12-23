@@ -9,7 +9,7 @@ import 'package:cards/models/game/game_styles.dart';
 import 'package:cards/models/player/player_model.dart';
 import 'package:firebase_database/firebase_database.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // Exports
 export 'package:cards/models/game/deck_model.dart';
