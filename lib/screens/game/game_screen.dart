@@ -44,7 +44,7 @@ class GameScreen extends StatefulWidget {
   final GameModel gameModel;
 
   @override
-  GameScreenState createState() => GameScreenState();
+  State<GameScreen> createState() => _GameScreenState();
 }
 
 /// Widget for the main game screen.
@@ -84,7 +84,7 @@ class GameScreen extends StatefulWidget {
 ///   gameModel: myGameModel,
 /// )
 /// ```  /// Stream subscription for listening to changes in the Firebase database.
-class GameScreenState extends State<GameScreen> {
+class _GameScreenState extends State<GameScreen> {
   ({CardModel discardedCard, Offset? origin, bool wasHidden})?
   _activeSwapAnimationEvent;
   static const int _firebaseUpdateDebounceMs = 1500;

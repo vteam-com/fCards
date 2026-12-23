@@ -16,11 +16,11 @@ class WiggleWidget extends StatefulWidget {
   final bool wiggle;
 
   @override
-  WiggleWidgetState createState() => WiggleWidgetState();
+  State<WiggleWidget> createState() => _WiggleWidgetState();
 }
 
 ///
-class WiggleWidgetState extends State<WiggleWidget>
+class _WiggleWidgetState extends State<WiggleWidget>
     with SingleTickerProviderStateMixin {
   AnimationController? _controller;
 
