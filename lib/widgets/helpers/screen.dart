@@ -516,8 +516,6 @@ class _ScreenState extends State<Screen> with SingleTickerProviderStateMixin {
                   progress: progress,
                   phaseX: ConstLayout.sizeS / ConstLayout.sizeM,
                   phaseY: ConstLayout.sizeXS / ConstLayout.sizeS,
-                  amplitudeX: ConstLayout.scaleSmall,
-                  amplitudeY: ConstLayout.scaleTiny,
                 ),
                 diameter:
                     circleSizeHuge /
@@ -532,8 +530,6 @@ class _ScreenState extends State<Screen> with SingleTickerProviderStateMixin {
                   phaseY:
                       (ConstLayout.sizeXS / ConstLayout.sizeS) /
                       ConstAnimation.tableTopSecondaryCircleDivisor,
-                  amplitudeX: ConstLayout.scaleSmall,
-                  amplitudeY: ConstLayout.scaleTiny,
                 ),
                 diameter:
                     circleSizeHuge /
@@ -601,12 +597,12 @@ class _ScreenState extends State<Screen> with SingleTickerProviderStateMixin {
     required double progress,
     required double phaseX,
     required double phaseY,
-    required double amplitudeX,
-    required double amplitudeY,
   }) {
     final double fullTurn = math.pi * ConstLayout.strokeS;
-    final double x = math.sin((progress + phaseX) * fullTurn) * amplitudeX;
-    final double y = math.cos((progress + phaseY) * fullTurn) * amplitudeY;
+    final double x =
+        math.sin((progress + phaseX) * fullTurn) * ConstLayout.scaleSmall;
+    final double y =
+        math.cos((progress + phaseY) * fullTurn) * ConstLayout.scaleTiny;
     return Alignment(x, y);
   }
 

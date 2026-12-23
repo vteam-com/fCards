@@ -6,7 +6,6 @@ import 'package:material_ui/material_ui.dart';
 Future<T?> showAppBottomSheet<T>({
   required BuildContext context,
   required WidgetBuilder builder,
-  bool isScrollControlled = true,
 }) {
   final ColorScheme colorScheme = Theme.of(context).colorScheme;
   const BorderRadius borderRadius = BorderRadius.vertical(
@@ -17,7 +16,7 @@ Future<T?> showAppBottomSheet<T>({
     backgroundColor: Colors.transparent,
     enableDrag: true,
     isDismissible: true,
-    isScrollControlled: isScrollControlled,
+    isScrollControlled: true,
     useSafeArea: false,
     // The sheet sits flush on the bottom edge; only its content stays above
     // the home indicator.

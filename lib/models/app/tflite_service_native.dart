@@ -78,16 +78,13 @@ class TfliteService {
   bool get isLoaded => _interpreter != null && _labels.isNotEmpty;
 
   /// Loads the TFLite model and labels file from Flutter assets.
-  Future<void> loadModel({
-    String modelPath = _defaultModelPath,
-    String labelsPath = _defaultLabelsPath,
-  }) async {
-    logger.i('TFLite: loading model from $modelPath');
+  Future<void> loadModel() async {
+    logger.i('TFLite: loading model from ${_defaultModelPath}');
     _interpreter?.close();
-    _interpreter = await Interpreter.fromAsset(modelPath);
+    _interpreter = await Interpreter.fromAsset(_defaultModelPath);
     logger.i('TFLite: model loaded successfully');
 
-    final raw = await rootBundle.loadString(labelsPath);
+    final raw = await rootBundle.loadString(_defaultLabelsPath);
     _labels = raw
         .trim()
         .split('\n')

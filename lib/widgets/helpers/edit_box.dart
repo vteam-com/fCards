@@ -24,14 +24,13 @@ class EditBox extends StatefulWidget {
     this.label,
     required this.controller,
     required this.onSubmitted,
-    required this.errorStatus,
     required this.rightSideChild,
     this.prefixIcon,
     this.onChanged,
     this.showKeyboard = true,
     this.autofocus = false,
     this.hint,
-  });
+  }) : errorStatus = '';
 
   /// Placeholder shown in the empty field.
   final String? hint;

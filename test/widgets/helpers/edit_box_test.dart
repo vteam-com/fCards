@@ -31,7 +31,6 @@ void main() {
             child: EditBox(
               controller: controller,
               onSubmitted: () {},
-              errorStatus: '',
               rightSideChild: null,
               onChanged: onChanged,
             ),
@@ -129,7 +128,6 @@ void main() {
               label: 'Find a table by name',
               controller: controller,
               onSubmitted: () {},
-              errorStatus: '',
               rightSideChild: IconButton(
                 icon: const Icon(Icons.search),
                 onPressed: () {},

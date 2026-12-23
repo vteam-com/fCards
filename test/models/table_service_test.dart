@@ -176,9 +176,7 @@ void main() {
         isEmpty,
       );
       expect(
-        (await TableService.recentLobbies(
-          cards: CardMedium.virtual,
-        )).map((GameLobby lobby) => lobby.id),
+        (await TableService.recentLobbies()).map((GameLobby lobby) => lobby.id),
         <String>[fresh.id],
       );
     });

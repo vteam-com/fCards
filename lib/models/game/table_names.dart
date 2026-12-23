@@ -77,8 +77,8 @@ const List<String> _nouns = <String>[
 /// Generates friendly two-word table names such as `LUCKY OTTER`.
 class TableNames {
   /// Returns a random two-word name.
-  static String generate([Random? random]) {
-    final Random source = random ?? Random();
+  static String generate() {
+    final Random source = Random();
     return '${_adjectives[source.nextInt(_adjectives.length)]} '
         '${_nouns[source.nextInt(_nouns.length)]}';
   }

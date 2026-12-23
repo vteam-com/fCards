@@ -68,13 +68,13 @@ class AppLogger {
   }
 
   /// Log info message - shown in all builds
-  void i(String message, [Object? error, StackTrace? stackTrace]) {
-    _instance.i(message, error: error, stackTrace: stackTrace);
+  void i(String message) {
+    _instance.i(message, error: null, stackTrace: null);
   }
 
   /// Log warning message - shown in all builds
-  void w(String message, [Object? error, StackTrace? stackTrace]) {
-    _instance.w(message, error: error, stackTrace: stackTrace);
+  void w(String message) {
+    _instance.w(message, error: null, stackTrace: null);
   }
 
   /// Log error message - shown in all builds

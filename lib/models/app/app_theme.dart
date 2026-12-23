@@ -55,14 +55,11 @@ class AppTheme {
   );
 
   /// Builds the shared green chrome used by the main menu buttons.
-  static LinearGradient menuSurfaceGradient({
-    Alignment begin = Alignment.topCenter,
-    Alignment end = Alignment.bottomCenter,
-  }) => surfaceGradient(
+  static LinearGradient menuSurfaceGradient() => surfaceGradient(
     topColor: buttonGradientTop,
     bottomColor: buttonGradientBottom,
-    begin: begin,
-    end: end,
+    begin: Alignment.topCenter,
+    end: Alignment.bottomCenter,
   );
 
   /// Builds the themed `ThemeData` used across the app.

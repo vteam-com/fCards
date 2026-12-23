@@ -62,7 +62,6 @@ class CardFaceFrenchWidget extends StatelessWidget {
             _frenchCardJokerLabel,
             fontSize: ConstLayout.textL,
             align: TextAlign.center,
-            bold: true,
             color: color,
           ),
         );
@@ -72,30 +71,15 @@ class CardFaceFrenchWidget extends StatelessWidget {
         return Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            CardFaceText(
-              card.rank,
-              fontSize: ConstLayout.textL,
-              bold: true,
-              color: color,
-            ),
-            CardFaceText(
-              card.suit,
-              fontSize: ConstLayout.textS,
-              bold: true,
-              color: color,
-            ),
+            CardFaceText(card.rank, fontSize: ConstLayout.textL, color: color),
+            CardFaceText(card.suit, fontSize: ConstLayout.textS, color: color),
           ],
         );
       default:
         return Row(
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
-            CardFaceText(
-              card.rank,
-              fontSize: ConstLayout.textL,
-              bold: true,
-              color: color,
-            ),
+            CardFaceText(card.rank, fontSize: ConstLayout.textL, color: color),
           ],
         );
     }
@@ -302,7 +286,6 @@ class CardFaceFrenchWidget extends StatelessWidget {
           card.value.toString(),
           fontSize: ConstLayout.textM,
           align: TextAlign.right,
-          bold: true,
           color: getSuitColor(card.suit),
         ),
       ],

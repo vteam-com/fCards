@@ -5,7 +5,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 /// A compact Google-style mark for sign-in entry points.
 class GoogleMarkIcon extends StatelessWidget {
   /// Creates a Google-style sign-in icon.
-  const GoogleMarkIcon({super.key, this.size = ConstLayout.iconS});
+  const GoogleMarkIcon({super.key}) : size = ConstLayout.iconS;
   static const String _assetPath = 'assets/images/google.svg';
 
   /// The square size of the rendered icon.

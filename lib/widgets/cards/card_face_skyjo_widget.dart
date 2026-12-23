@@ -73,7 +73,6 @@ class CardFaceSkyjoWidget extends CardFaceFrenchWidget {
           fontSize: ConstLayout.textM,
           align: TextAlign.center,
           color: Colors.black,
-          bold: true,
         ),
       ],
     );

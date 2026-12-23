@@ -740,12 +740,7 @@ class _GolfScoreScreenState extends State<GolfScoreScreen> {
         .toUpperCase();
   }
 
-  Widget _playerHeader(
-    GolfScoreModel scoreModel,
-    List<int> ranks,
-    int i, {
-    bool? editOnCreate,
-  }) {
+  Widget _playerHeader(GolfScoreModel scoreModel, List<int> ranks, int i) {
     return PlayerHeader(
       key: ValueKey('scoreKeeper.player.$i'),
       playerName: scoreModel.playerNames[i],
@@ -754,7 +749,7 @@ class _GolfScoreScreenState extends State<GolfScoreScreen> {
       numberOfPlayers: scoreModel.playerNames.length,
       totalScore: scoreModel.getPlayerTotalScore(i),
       editingEnabled: _editingPlayers,
-      editOnCreate: editOnCreate ?? _newPlayerIndex == i,
+      editOnCreate: _newPlayerIndex == i,
       onNameChanged: (newName) {
         setState(() {
           scoreModel.renamePlayer(i, newName);

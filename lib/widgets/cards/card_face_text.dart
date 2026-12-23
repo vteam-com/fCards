@@ -35,8 +35,8 @@ class CardFaceText extends StatelessWidget {
     required this.fontSize,
     this.color,
     this.align,
-    this.bold = false,
-  }) : assert(
+  }) : bold = true,
+       assert(
          fontSize == ConstLayout.textS ||
              fontSize == ConstLayout.textM ||
              fontSize == ConstLayout.textL,

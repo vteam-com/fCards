@@ -114,7 +114,6 @@ class _PlayersSectionState extends State<PlayersSection> {
                 prefixIcon: const Icon(Icons.person_add),
                 controller: _nameController,
                 onSubmitted: submit,
-                errorStatus: '',
                 showKeyboard: false,
                 autofocus: true,
                 rightSideChild: IconButton(

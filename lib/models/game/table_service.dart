@@ -216,13 +216,11 @@ class TableService {
   }
 
   /// Most recently opened lobbies using [cards].
-  static Future<List<GameLobby>> recentLobbies({
-    required CardMedium cards,
-  }) async {
+  static Future<List<GameLobby>> recentLobbies() async {
     try {
       return _sortedLobbies(
         await store.latest(_lobbiesNode, _createdAtChild, _recentLobbyLimit),
-        cards,
+        CardMedium.virtual,
       );
     } catch (error) {
       logger.w('recentLobbies failed: $error');

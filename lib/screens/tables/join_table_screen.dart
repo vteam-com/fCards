@@ -27,7 +27,7 @@ class _JoinTableScreenState extends State<JoinTableScreen> {
   @override
   void initState() {
     super.initState();
-    _openLobbies = TableService.recentLobbies(cards: CardMedium.virtual);
+    _openLobbies = TableService.recentLobbies();
   }
 
   @override
@@ -42,11 +42,8 @@ class _JoinTableScreenState extends State<JoinTableScreen> {
     return Screen(
       isWaiting: false,
       title: localizations.joinGameTitle,
-      onRefresh: () => setState(
-        () => _openLobbies = TableService.recentLobbies(
-          cards: CardMedium.virtual,
-        ),
-      ),
+      onRefresh: () =>
+          setState(() => _openLobbies = TableService.recentLobbies()),
       child: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(
@@ -65,7 +62,6 @@ class _JoinTableScreenState extends State<JoinTableScreen> {
                   controller: _searchController,
                   onChanged: (String query) => setState(() => _query = query),
                   onSubmitted: _search,
-                  errorStatus: '',
                   showKeyboard: false,
                   rightSideChild: null,
                 ),

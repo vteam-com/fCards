@@ -591,13 +591,10 @@ class GameModel with ChangeNotifier {
     final PlayerModel player,
     int cardIndex, {
     Offset? swapOrigin,
-    String? waitYourTurnMessage,
-    String? notAllowedMessage,
   }) {
     final String resolvedWaitYourTurnMessage =
-        waitYourTurnMessage ?? _fallbackLocalizations.waitYourTurn;
-    final String resolvedNotAllowedMessage =
-        notAllowedMessage ?? _fallbackLocalizations.notAllowed;
+        _fallbackLocalizations.waitYourTurn;
+    final String resolvedNotAllowedMessage = _fallbackLocalizations.notAllowed;
     if (player.isActivePlayer == false) {
       notifyCardUnavailable(context, resolvedWaitYourTurnMessage);
       return;
