@@ -604,9 +604,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get scoreSheetNotFound => 'No score sheet found for that table name.';
 
   @override
-  String get selectAStatus => 'Select a status';
-
-  @override
   String get selectTableToJoin => 'Select a Table to Join';
 
   @override
@@ -720,6 +717,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get youAreDone => 'You are done.';
+
+  @override
+  String get pileDiscard => 'Discard';
+
+  @override
+  String get pileDraw => 'Draw';
+
+  @override
+  String get statusLabel => 'Status';
 
   @override
   String get yourTurn => 'Your turn';

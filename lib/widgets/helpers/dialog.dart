@@ -61,6 +61,7 @@ void myDialog({
         title: TextTitle(title, align: TextAlign.center),
         content: content,
         actions: buttons,
+        actionsOverflowButtonSpacing: ConstLayout.sizeM,
       );
     },
   );

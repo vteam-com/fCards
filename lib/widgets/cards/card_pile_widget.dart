@@ -81,6 +81,11 @@ class CardPileWidget extends StatelessWidget {
         _stackSpread / cards.length,
       );
     }
+    // A single card lies in the middle; a full pile fills the whole box.
+    final double firstOffset = max(
+      0,
+      (_stackSpread - cards.length * cardStackOffset) / ConstLayout.strokeS,
+    );
     return Tooltip(
       message: localizations.cardCountTooltip(cards.length),
       child: SizedBox(
@@ -92,8 +97,9 @@ class CardPileWidget extends StatelessWidget {
             alignment: Alignment.center,
             children: List.generate(cards.length, (index) {
               double offset =
+                  firstOffset +
                   index.toDouble() *
-                  cardStackOffset; // Offset for stacking effect
+                      cardStackOffset; // Offset for stacking effect
               bool isTopCard = index == cards.length - 1;
               final CardModel card = cards[index];
               card.isSelectable = isTopCard && wiggleTopCard;

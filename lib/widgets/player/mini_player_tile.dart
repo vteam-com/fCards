@@ -1,8 +1,10 @@
 import 'package:cards/gen/l10n/app_localizations.dart';
+import 'package:cards/models/app/app_theme.dart';
 import 'package:cards/models/app/constants_layout.dart';
 import 'package:cards/models/game/game_model.dart';
 import 'package:cards/widgets/cards/mini_card_widget.dart';
 import 'package:cards/widgets/player/player_zone_widget.dart';
+import 'package:cards/widgets/table/on_paint.dart';
 import 'package:cards/widgets/text/app_text.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -23,12 +25,15 @@ class MiniPlayerTile extends StatelessWidget {
     required this.onTap,
   });
 
+  /// Height of the line with the name, for a body text and its border.
+  static const double _nameBarHeight = ConstLayout.iconS + ConstLayout.sizeS;
+
   /// Height of each card in the tile.
   final double cardHeight;
 
   /// Space a tile needs besides the height of its three rows of cards.
   static const double chromeHeight =
-      ConstLayout.sizeL +
+      _nameBarHeight +
       ConstLayout.paddingS +
       ConstLayout.paddingS +
       ConstLayout.sizeXS * CardModel.standardRows +
@@ -54,11 +59,16 @@ class MiniPlayerTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final AppLocalizations localizations = AppLocalizations.of(context);
-    final ThemeData theme = Theme.of(context);
     final String points = gameModel.scoreOf(player).toString();
+    final Color stateColor = playerBorderColor(gameModel, player);
+    final bool isWaiting = stateColor == AppTheme.paintFaded;
+    // The line of a waiting player is thin, and chalk white for the one
+    // whose cards show at full size.
     final Color borderColor = _isPlaying
-        ? Colors.yellow
-        : playerBorderColor(gameModel, player);
+        ? AppTheme.paint
+        : isWaiting && isViewed
+        ? AppTheme.cream
+        : stateColor;
     return Semantics(
       button: true,
       selected: isViewed,
@@ -72,25 +82,23 @@ class MiniPlayerTile extends StatelessWidget {
         child: Container(
           clipBehavior: Clip.antiAlias,
           decoration: BoxDecoration(
-            color: theme.colorScheme.primaryContainer,
-            borderRadius: BorderRadius.circular(ConstLayout.radiusS),
+            color: AppTheme.feltShade,
+            borderRadius: BorderRadius.circular(ConstLayout.radiusM),
           ),
           foregroundDecoration: BoxDecoration(
             border: Border.all(
-              color: isViewed && borderColor == Colors.transparent
-                  ? Colors.white
-                  : borderColor,
-              width: isViewed && borderColor == Colors.transparent
-                  ? ConstLayout.strokeXS
+              color: borderColor,
+              width: isWaiting && !_isPlaying
+                  ? ConstLayout.strokeS
                   : ConstLayout.strokeM,
             ),
-            borderRadius: BorderRadius.circular(ConstLayout.radiusS),
+            borderRadius: BorderRadius.circular(ConstLayout.radiusM),
           ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             spacing: ConstLayout.paddingS,
             children: [
-              _buildNameBar(theme, points),
+              _buildNameBar(points),
               // Shrinks only when the window is unusually narrow.
               Flexible(
                 child: FittedBox(fit: BoxFit.scaleDown, child: _buildHand()),
@@ -130,19 +138,15 @@ class MiniPlayerTile extends StatelessWidget {
     );
   }
 
-  /// Builds the line with the name and the points, black on yellow while
+  /// Builds the line with the name and the points, on yellow paint while
   /// this player is playing.
-  Widget _buildNameBar(ThemeData theme, String points) {
-    return Theme(
-      data: _isPlaying
-          ? theme.copyWith(
-              colorScheme: theme.colorScheme.copyWith(onSurface: Colors.black),
-            )
-          : theme,
+  Widget _buildNameBar(String points) {
+    return OnPaint(
+      isPainted: _isPlaying,
       child: Container(
-        height: ConstLayout.sizeL,
-        color: _isPlaying ? Colors.yellow : null,
-        padding: const EdgeInsets.symmetric(horizontal: ConstLayout.paddingS),
+        height: _nameBarHeight,
+        color: _isPlaying ? AppTheme.paint : null,
+        padding: const EdgeInsets.symmetric(horizontal: ConstLayout.paddingM),
         child: Row(
           spacing: ConstLayout.sizeXS,
           children: [

@@ -20,6 +20,8 @@ import 'package:cards/screens/welcome/welcome_screen.dart';
 import 'package:cards/utils/logger.dart';
 import 'package:cards/widgets/helpers/startup_gate.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart'
     hide GlobalMaterialLocalizations, GlobalCupertinoLocalizations;
 import 'package:material_ui/material_ui.dart';
@@ -30,6 +32,7 @@ import 'package:material_ui/material_ui.dart';
 /// other screen waits for the backend with [StartupGate].
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
+  LicenseRegistry.addLicense(_fontLicenses);
   unawaited(startFirebase());
   runApp(const MyApp());
 }
@@ -140,4 +143,14 @@ class MyApp extends StatelessWidget {
         deepLinkId != null &&
         deepLinkId.contains('firebaseapp.com/__/auth/');
   }
+}
+
+/// Name of the font behind the painted lettering.
+const String _paintedFontName = 'Rokkitt';
+
+/// The licence of the painted lettering, for the app's licence page.
+Stream<LicenseEntry> _fontLicenses() async* {
+  yield LicenseEntryWithLineBreaks(const <String>[
+    _paintedFontName,
+  ], await rootBundle.loadString('assets/fonts/Rokkitt/OFL.txt'));
 }

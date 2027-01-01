@@ -4,11 +4,14 @@ Welcome, Agent! This document outlines the rules, guidelines, and philosophical 
 
 ## 🎨 Design Philosophy
 
-### Arcade / Casino Table Top Theme
+### Green Felt Poker Table
 
-The visual identity of this app relies heavily on a classic casino table top card game theme.
+The app looks like a card table: green felt with lettering and lines painted on it in yellow, and a dark wood rail along the top.
 
-- **Effect**: Frosted 3D texture, raised look with blur, semi-transparent backgrounds, and subtle borders.
+- **Colors**: `lib/models/app/app_theme.dart` is the only source. `AppTheme.paint` is the yellow, `paintFaded` its worn version for secondary lines, `cream` the normal text, `feltDark`/`feltShade` the darker felt inside boxes, `railGradient` the wood.
+- **Paint, not glass**: flat fills and painted outlines. No blur, white borders, glow or drop-shadowed panels.
+- **Solid paint means "now"**: fill an area with `AppTheme.paint` only for the main action, the chosen option, the player whose turn it is or the leader. Wrap its content in `OnPaint` so text and icons turn dark.
+- **Shared pieces** in `lib/widgets/table/`: `FeltBackground`, `TableTitle` (arched lettering), `TableLine` (the curved double line), `SuitIcon`, `OnPaint`.
 - **Implementation**:
   - Use `MyButtonRectangle` (in `lib/widgets/buttons/my_button_rectangle.dart`) as the foundation for most UI actions.
   - Do **NOT** use standard Material buttons (`ElevatedButton`, `OutlinedButton`, `TextButton`) for primary UI actions unless specifically requested or inside standard dialogs where they fit better.
@@ -16,14 +19,14 @@ The visual identity of this app relies heavily on a classic casino table top car
     - `MyButtonRectangle`: Standard button for most actions.
     - `MyButtonRound`: Circular buttons (e.g., for icons).
     - `AppSelectorButtons`: Segmented control for picking one of a few options (e.g., Global | My Tables, game type, language).
-  - **Styling API**:
-    - White border opacity: `ConstAnimation.borderOpacity`
-    - Blur sigma: `ConstAnimation.blurSigma`
+    - `MyButtonRectangle.menu`: double-lined box for the main choices of a screen; `MenuRow`: plain painted row for the secondary ones.
 
 ### Text: 5 Shapes × 4 Colors
 
 - All UI text uses one of five semantic widgets from `lib/widgets/text/app_text.dart`:
-  `TextHero` (30 bold), `TextTitle` (26 bold), `TextSubtitle` (22 regular), `TextLabel` (18 bold), `TextBody` (14 regular).
+  `TextHero` (34 bold), `TextTitle` (26 bold), `TextLabel` (20 bold), `TextSubtitle` (18 regular), `TextBody` (16 regular).
+  The bold shapes use the painted lettering (`TableFont`, a Latin subset of Rokkitt Bold), the regular ones Roboto.
+- Let long text wrap. Do not scale it down to fit: it becomes unreadable on a phone.
 - Each takes one of four colors: `TextColor.normal` (default), `muted`, `accent`, `alert`.
 - Where a widget needs a `TextStyle` (text fields, rich text, dropdowns), use `appTextStyle(context, TextShape.x, color: TextColor.y)`.
 - Do **NOT** write `TextStyle(`, `fontSize:` or `fontWeight:`; `tool/check_font_sizes.sh` fails the build. Only `lib/models/app/text_shape.dart` and the card artwork in `lib/widgets/cards/` are exempt.
@@ -42,7 +45,7 @@ The visual identity of this app relies heavily on a classic casino table top car
 - **Usage Examples**:
   - `ConstLayout.sizeS`, `sizeM`, `sizeL` for spacing/sizing
   - `ConstLayout.radiusL`, `radiusM` for border radius
-  - `ConstAnimation.blurSigma`, `borderOpacity` for glass effects
+  - `ConstAnimation.mutedTextAlpha`, `disabledOpacity` for opacities
   - `ConstCardValue.skyjoMinValue`, `golfJokerValue` for card values
 
 ## 🛠️ Code Standards & Quality
@@ -95,4 +98,4 @@ When asked to prepare a release (patch, minor, or major):
 2. **Plan**: Create an `implementation_plan.md` for complex changes.
 3. **Implement**: Make changes. **Use `MyButtonRectangle` for buttons.**
 4. **Verify**: Run `./tool/check.sh`. Fix magic numbers.
-5. **Refine**: Ensure UI matches the Arcade / Table Top style.
+5. **Refine**: Ensure UI matches the green felt table style.

@@ -1,3 +1,4 @@
+import 'package:cards/models/app/app_theme.dart';
 import 'package:cards/models/app/constants_layout.dart';
 import 'package:cards/models/card/card_dimensions.dart';
 import 'package:cards/models/card/card_model.dart';
@@ -46,7 +47,7 @@ class MiniCardWidget extends StatelessWidget {
       foregroundDecoration: isHighlighted
           ? BoxDecoration(
               border: Border.all(
-                color: Colors.yellow,
+                color: AppTheme.paint,
                 width: ConstLayout.strokeM,
               ),
               borderRadius: BorderRadius.circular(ConstLayout.radiusXS),

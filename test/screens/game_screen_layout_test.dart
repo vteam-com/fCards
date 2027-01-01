@@ -19,7 +19,6 @@ DisplayFeature _hinge(Rect bounds) => DisplayFeature(
 Future<List<Rect>> _pumpGame(WidgetTester tester) async {
   final GameModel gameModel = newTestGame();
   await tester.pumpWidget(localizedApp(GameScreen(gameModel: gameModel)));
-  // The tabletop background animates forever, so pumpAndSettle never returns.
   await settle(tester);
   return tester
       .widgetList<PlayerZoneWidget>(find.byType(PlayerZoneWidget))

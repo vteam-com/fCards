@@ -1,4 +1,5 @@
 import 'package:cards/gen/l10n/app_localizations.dart';
+import 'package:cards/models/app/app_theme.dart';
 import 'package:cards/models/app/constants_layout.dart';
 import 'package:cards/models/player/player_status.dart';
 import 'package:cards/widgets/text/app_text.dart';
@@ -34,7 +35,19 @@ class _StatusPickerState extends State<StatusPicker> {
     final AppLocalizations localizations = AppLocalizations.of(context);
     return DropdownButton<PlayerStatus>(
       value: selectedStatus,
-      hint: TextBody(localizations.selectAStatus, color: TextColor.muted),
+      underline: const SizedBox.shrink(),
+      iconEnabledColor: AppTheme.cream,
+      // With no status picked the closed button says what it is for.
+      selectedItemBuilder: (BuildContext _) => [
+        for (final PlayerStatus status in playersStatuses)
+          Center(
+            child: TextBody(
+              status.emoji.isEmpty
+                  ? localizations.statusLabel
+                  : '${status.emoji} ${_statusLabel(localizations, status)}',
+            ),
+          ),
+      ],
       onChanged: (PlayerStatus? newValue) {
         setState(() {
           selectedStatus = newValue!;

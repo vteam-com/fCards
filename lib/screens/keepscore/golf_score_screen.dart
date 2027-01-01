@@ -31,6 +31,7 @@ import 'package:cards/widgets/helpers/responsive_layout.dart';
 import 'package:cards/widgets/helpers/screen.dart';
 import 'package:cards/widgets/player/player_edit_tile.dart';
 import 'package:cards/widgets/player/player_header.dart';
+import 'package:cards/widgets/table/on_paint.dart';
 import 'package:cards/widgets/tables/invite_card.dart';
 import 'package:cards/widgets/tables/rename_table_dialog.dart';
 import 'package:cards/widgets/text/app_text.dart';
@@ -60,10 +61,15 @@ class GolfScoreScreen extends StatefulWidget {
 class _GolfScoreScreenState extends State<GolfScoreScreen>
     with _ScoreSheetSession, _ScoreSheetPlayerEditing {
   BuildContext? _cellContext;
+
+  /// The painted lines between the scores.
+  static const BorderSide _gridLine = BorderSide(
+    color: AppTheme.paintFaded,
+    width: ConstLayout.strokeS,
+  );
   final FocusNode _keyboardFocusNode = FocusNode();
   final Set<LogicalKeyboardKey> _keysPressed = {};
   final ScrollController _scrollController = ScrollController();
-
   @override
   void initState() {
     super.initState();
@@ -224,12 +230,6 @@ class _GolfScoreScreenState extends State<GolfScoreScreen>
     return IntrinsicWidth(
       child: Container(
         margin: EdgeInsets.all(ConstLayout.sizeS),
-        decoration: BoxDecoration(
-          color: AppTheme.panelInputZone,
-          borderRadius: const BorderRadius.all(
-            Radius.circular(ConstLayout.radiusXL),
-          ),
-        ),
         padding: EdgeInsets.all(ConstLayout.paddingS),
         /* was 10, using 8 for consistency? Or should add 10? Using sizeS for now if close enough or add 10 */
         child: Row(
@@ -310,11 +310,14 @@ class _GolfScoreScreenState extends State<GolfScoreScreen>
   Widget _buildKeyboardAndCameraSection(GolfScoreModel scoreModel) {
     return InputKeyboard(
       onKeyPressed: (key) => _handleKeyPress(key, scoreModel),
-      footer: MyButtonRound(
+      footer: MyButtonRectangle(
         key: const Key('scoreKeeper.cameraScan'),
+        width: ConstLayout.keypadPaneWidth,
         onTap: () => _openCameraScanner(scoreModel),
-        size: ConstLayout.iconL,
-        child: const Icon(Icons.camera_alt),
+        child: ButtonIconLabel(
+          icon: Icons.camera_alt,
+          label: AppLocalizations.of(context).scanCard,
+        ),
       ),
     );
   }
@@ -368,11 +371,16 @@ class _GolfScoreScreenState extends State<GolfScoreScreen>
     }
 
     return Padding(
-      padding: const EdgeInsets.only(top: ConstLayout.paddingM),
+      padding: const EdgeInsets.only(
+        left: ConstLayout.paddingM,
+        top: ConstLayout.paddingM,
+        right: ConstLayout.paddingM,
+      ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
-        spacing: columnGap,
         children: [
+          // Keeps the names over their columns, beside the round numbers.
+          const SizedBox(width: ConstLayout.roundNumberWidth),
           for (int i = 0; i < scoreModel.playerNames.length; i++)
             SizedBox(
               width: columnWidth,
@@ -383,14 +391,21 @@ class _GolfScoreScreenState extends State<GolfScoreScreen>
     );
   }
 
-  /// Builds the round-by-round score grid with selectable score cells.
-  Widget _buildRounds(BuildContext _, dynamic scoreModel, dynamic ranks) {
+  /// Builds the painted grid of scores, one numbered row per round, with
+  /// selectable cells.
+  Widget _buildRounds(GolfScoreModel scoreModel) {
     List<Widget> widgets = [
       for (int i = 0; i < scoreModel.scores.length; i++)
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
-          spacing: columnGap,
           children: [
+            Container(
+              width: ConstLayout.roundNumberWidth,
+              height: ConstLayout.scoreRowHeight,
+              alignment: Alignment.center,
+              decoration: const BoxDecoration(border: Border(top: _gridLine)),
+              child: TextBody('${i + 1}'),
+            ),
             for (int j = 0; j < scoreModel.playerNames.length; j++)
               GestureDetector(
                 onTap: () {
@@ -433,29 +448,15 @@ class _GolfScoreScreenState extends State<GolfScoreScreen>
 
                     return Container(
                       width: columnWidth,
-                      height: ConstLayout.height40,
-                      margin: EdgeInsets.only(top: columnGap),
+                      height: ConstLayout.scoreRowHeight,
                       decoration: BoxDecoration(
-                        color: AppTheme.panelInputZone,
-                        border: Border.all(
-                          color: isSelectedCell
-                              ? Colors.yellow
-                              : Colors.transparent,
-                          width: ConstLayout.strokeS,
-                        ),
-                        borderRadius: const BorderRadius.all(
-                          Radius.circular(ConstLayout.radiusS),
-                        ),
+                        color: isSelectedCell ? AppTheme.paint : null,
+                        border: const Border(top: _gridLine, left: _gridLine),
                       ),
-                      child: Center(
-                        child: TextTitle(
-                          scoreModel.scores[i][j] == 0
-                              ? '0'
-                              : scoreModel.scores[i][j].toString(),
-                          color: _getScoreColor(
-                            ranks[j],
-                            scoreModel.playerNames.length,
-                          ),
+                      child: OnPaint(
+                        isPainted: isSelectedCell,
+                        child: Center(
+                          child: TextTitle('${scoreModel.scores[i][j]}'),
                         ),
                       ),
                     );
@@ -466,11 +467,14 @@ class _GolfScoreScreenState extends State<GolfScoreScreen>
         ),
     ];
 
-    return Column(
-      mainAxisAlignment: MainAxisAlignment.start,
-      mainAxisSize: MainAxisSize.min,
-      spacing: ConstLayout.strokeXS,
-      children: widgets,
+    return Container(
+      margin: const EdgeInsets.symmetric(horizontal: ConstLayout.paddingM),
+      decoration: const BoxDecoration(
+        border: Border(
+          bottom: BorderSide(color: AppTheme.paint, width: ConstLayout.strokeM),
+        ),
+      ),
+      child: Column(mainAxisSize: MainAxisSize.min, children: widgets),
     );
   }
 
@@ -606,7 +610,7 @@ class _GolfScoreScreenState extends State<GolfScoreScreen>
               child: FittedBox(
                 child: Column(
                   children: [
-                    _buildRounds(context, scoreModel, ranks),
+                    _buildRounds(scoreModel),
                     if (inlineKeypad && _selectedCell != null)
                       _buildKeyboardAndCameraSection(scoreModel),
                     _buildAddOrRemoveRow(context, scoreModel, colorScheme),
@@ -618,17 +622,6 @@ class _GolfScoreScreenState extends State<GolfScoreScreen>
         ],
       ),
     );
-  }
-
-  /// Returns a score color based on leaderboard rank and player count.
-  TextColor _getScoreColor(int rank, int numberOfPlayers) {
-    if (rank == 1) {
-      return TextColor.accent;
-    } else if (rank == numberOfPlayers) {
-      return TextColor.alert;
-    } else {
-      return TextColor.normal;
-    }
   }
 
   /// Handles physical keyboard input and routes supported keys to score edits.
@@ -733,6 +726,8 @@ class _GolfScoreScreenState extends State<GolfScoreScreen>
   /// Builds the header of player [i] with their rank and total score.
   Widget _playerHeader(GolfScoreModel scoreModel, List<int> ranks, int i) {
     return PlayerHeader(
+      // A table where everyone is level has no leader yet.
+      isLeading: ranks[i] == 1 && ranks.any((int rank) => rank != 1),
       key: ValueKey('scoreKeeper.player.$i'),
       playerName: scoreModel.playerNames[i],
       rank: ranks[i],

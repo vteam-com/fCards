@@ -57,27 +57,16 @@ class InputKeyboard extends StatelessWidget {
   final Function(String) onKeyPressed;
   @override
   Widget build(BuildContext context) {
-    final decoration = BoxDecoration(
-      color: Colors.black26,
-      border: Border.all(color: Colors.black26),
-      borderRadius: const BorderRadius.all(
-        Radius.circular(ConstLayout.radiusXL),
-      ),
-    );
     if (mode == InputKeyboardMode.alpha) {
       // Alpha mode: no IntrinsicWidth so the Wrap can reflow on narrow screens.
-      return Container(
-        margin: EdgeInsets.all(ConstLayout.sizeS),
-        decoration: decoration,
-        padding: EdgeInsets.all(ConstLayout.paddingS),
+      return Padding(
+        padding: const EdgeInsets.all(ConstLayout.paddingS),
         child: _buildAlphaLayout(),
       );
     }
     return IntrinsicWidth(
-      child: Container(
-        margin: EdgeInsets.all(ConstLayout.sizeS),
-        decoration: decoration,
-        padding: EdgeInsets.all(ConstLayout.paddingS),
+      child: Padding(
+        padding: const EdgeInsets.all(ConstLayout.paddingS),
         child: _buildNumericLayout(),
       ),
     );
@@ -111,7 +100,7 @@ class InputKeyboard extends StatelessWidget {
         onTap: () => onKeyPressed(text),
         child: text == keyBackspace
             ? const Icon(Icons.backspace, size: ConstLayout.iconS)
-            : TextSubtitle(text, align: TextAlign.center),
+            : TextTitle(text, align: TextAlign.center),
       ),
     );
   }

@@ -85,6 +85,7 @@ mixin _ScoreSheetPlayerEditing on _ScoreSheetSession {
   }) {
     return MyButtonRectangle.secondary(
       key: key,
+      width: ConstLayout.keypadPaneWidth,
       height: ConstLayout.dialogButtonHeight,
       onTap: onPressed,
       child: ButtonIconLabel(icon: icon, label: label),
@@ -162,7 +163,7 @@ mixin _ScoreSheetPlayerEditing on _ScoreSheetSession {
               Wrap(
                 alignment: WrapAlignment.center,
                 spacing: ConstLayout.sizeM,
-                runSpacing: ConstLayout.sizeS,
+                runSpacing: ConstLayout.sizeM,
                 children: [
                   _buildAddPlayerButton(
                     key: const Key('scoreKeeper.addPlayer'),

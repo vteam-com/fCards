@@ -6,24 +6,31 @@ import 'package:material_ui/material_ui.dart';
 /// one weight; every piece of UI text uses exactly one of them.
 enum TextShape {
   /// Screen heroes such as a table name or a final score.
-  hero(ConstLayout.textHero, FontWeight.bold),
+  hero(ConstLayout.textHero, FontWeight.bold, tableFontFamily),
 
   /// Screen and section titles, player names.
-  title(ConstLayout.textTitle, FontWeight.bold),
-
-  /// Secondary headings and prominent values.
-  subtitle(ConstLayout.textSubtitle, FontWeight.normal),
+  title(ConstLayout.textTitle, FontWeight.bold, tableFontFamily),
 
   /// Buttons, column headers and short emphasized text.
-  label(ConstLayout.textLabel, FontWeight.bold),
+  label(ConstLayout.textLabel, FontWeight.bold, tableFontFamily),
+
+  /// Instructions and other text that has to stand out while being read.
+  subtitle(ConstLayout.textSubtitle, FontWeight.normal, bodyFontFamily),
 
   /// Running text, descriptions and hints.
-  body(ConstLayout.textBody, FontWeight.normal);
+  body(ConstLayout.textBody, FontWeight.normal, bodyFontFamily);
 
-  const TextShape(this.size, this.weight);
+  const TextShape(this.size, this.weight, this.fontFamily);
 
-  /// The single font family of all UI text.
-  static const String fontFamily = 'GameFont';
+  /// The font of running text.
+  static const String bodyFontFamily = 'Roboto';
+
+  /// The font of the lettering painted on the table. It is only bundled in
+  /// bold.
+  static const String tableFontFamily = 'TableFont';
+
+  /// Font family of the shape.
+  final String fontFamily;
 
   /// Font size of the shape.
   final double size;
@@ -37,6 +44,7 @@ enum TextShape {
       fontFamily: fontFamily,
       fontSize: size,
       fontWeight: weight,
+      height: ConstLayout.textLineHeight,
       color: color,
     );
   }

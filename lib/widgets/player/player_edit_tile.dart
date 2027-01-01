@@ -151,17 +151,17 @@ class PlayerEditTile extends StatelessWidget {
                 width: ConstLayout.iconS,
                 height: ConstLayout.iconS,
                 decoration: BoxDecoration(
-                  color: Colors.grey.shade600,
+                  color: AppTheme.railBottom,
                   shape: BoxShape.circle,
                   border: Border.all(
-                    color: Colors.white.withAlpha(ConstLayout.alphaM),
+                    color: AppTheme.paint,
                     width: ConstLayout.strokeXXS,
                   ),
                 ),
                 child: const Icon(
                   Icons.remove,
                   size: ConstLayout.iconXS,
-                  color: Colors.white,
+                  color: AppTheme.cream,
                 ),
               ),
             ),

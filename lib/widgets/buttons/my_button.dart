@@ -1,12 +1,13 @@
 import 'package:cards/models/app/app_theme.dart';
 import 'package:cards/models/app/constants_animation.dart';
 import 'package:cards/models/app/constants_layout.dart';
+import 'package:cards/widgets/table/on_paint.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// A base widget for glass-like buttons: a pill (or a circle when [isRound])
-/// with a lightly transparent gradient, a thin white rim and a ripple.
+/// A base widget for buttons painted on the table: a box (or a circle when
+/// [isRound]) in a yellow line on slightly darker felt, with a ripple.
 ///
-/// An [isOutlined] button is a rim on a nearly clear fill. A button without
+/// An [isOutlined] button has a worn line and no shade. A button without
 /// [onTap] is disabled: grey, with its content dimmed.
 class MyButton extends StatelessWidget {
   /// Creates a [MyButton].
@@ -19,23 +20,20 @@ class MyButton extends StatelessWidget {
     this.padding = EdgeInsets.zero,
     this.isRound = false,
     this.isOutlined = false,
-    this.gradientTop,
-    this.gradientBottom,
+    this.fillColor,
   });
 
   /// The widget displayed at the center of the button.
   final Widget child;
 
-  /// Custom gradient bottom color (overrides default).
-  final Color? gradientBottom;
-
-  /// Custom gradient top color (overrides default).
-  final Color? gradientTop;
+  /// Color inside the line, in place of the shade on the felt. Content on
+  /// the yellow paint turns dark.
+  final Color? fillColor;
 
   /// The height of the button.
   final double? height;
 
-  /// Whether the button is drawn as an outline on a nearly clear fill.
+  /// Whether the button is only a worn line, for the less important choice.
   final bool isOutlined;
 
   /// Whether the button should be perfectly round (circular).
@@ -53,48 +51,42 @@ class MyButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bool isEnabled = onTap != null;
-    final bool showOutline = isOutlined && isEnabled;
-    // A stadium keeps fully rounded ends whatever the button's size.
-    final BorderSide rim = BorderSide(
-      color: Colors.white.withAlpha(
-        showOutline ? ConstAnimation.buttonOutlineRimAlpha : ConstLayout.alphaM,
-      ),
-      width: showOutline ? ConstLayout.strokeXS : ConstLayout.strokeXXS,
+    final Color fill = _fill(isEnabled);
+    final BorderSide line = BorderSide(
+      color: isEnabled && !isOutlined ? AppTheme.paint : AppTheme.paintFaded,
+      width: ConstLayout.strokeS,
     );
     final OutlinedBorder shape = isRound
-        ? CircleBorder(side: rim)
-        : StadiumBorder(side: rim);
-    final LinearGradient backgroundGradient = _gradient(showOutline, isEnabled);
+        ? CircleBorder(side: line)
+        : RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(ConstLayout.radiusM),
+            side: line,
+          );
 
     return Padding(
       padding: padding,
       child: SizedBox(
         width: width,
         height: height,
-        child: ClipPath(
-          clipper: ShapeBorderClipper(shape: shape),
+        child: Material(
+          color: fill,
+          shape: shape,
           clipBehavior: Clip.antiAlias,
-          child: DecoratedBox(
-            decoration: ShapeDecoration(
-              shape: shape,
-              gradient: backgroundGradient,
-            ),
-            child: Material(
-              type: MaterialType.transparency,
-              child: InkWell(
-                enableFeedback: onTap != null,
-                onTap: onTap,
-                splashColor: Colors.white.withAlpha(ConstLayout.alphaL),
-                highlightColor: Colors.white.withAlpha(ConstLayout.alphaL),
-                customBorder: shape,
-                // Labels that wrap stay centered line by line.
-                child: Center(
-                  child: Opacity(
-                    opacity: isEnabled ? 1 : ConstAnimation.disabledOpacity,
-                    child: DefaultTextStyle.merge(
-                      textAlign: TextAlign.center,
-                      child: child,
-                    ),
+          child: InkWell(
+            enableFeedback: isEnabled,
+            onTap: onTap,
+            splashColor: AppTheme.paintFaded,
+            highlightColor: AppTheme.paintFaded.withAlpha(ConstLayout.alphaM),
+            customBorder: shape,
+            // Labels that wrap stay centered line by line.
+            child: Center(
+              child: Opacity(
+                opacity: isEnabled ? 1 : ConstAnimation.disabledOpacity,
+                child: OnPaint(
+                  isPainted: fill == AppTheme.paint,
+                  child: DefaultTextStyle.merge(
+                    textAlign: TextAlign.center,
+                    child: child,
                   ),
                 ),
               ),
@@ -105,33 +97,11 @@ class MyButton extends StatelessWidget {
     );
   }
 
-  /// Background: solid grey when disabled, nearly clear when outlined, otherwise
-  /// the button's colors, lightly transparent.
-  LinearGradient _gradient(bool showOutline, bool isEnabled) {
-    if (showOutline) {
-      final Color clear = Colors.white.withAlpha(
-        ConstAnimation.buttonOutlineFillAlpha,
-      );
-      return AppTheme.surfaceGradient(
-        topColor: clear,
-        bottomColor: clear,
-        softenBottom: false,
-      );
+  /// Color inside the line: grey when disabled and clear when outlined.
+  Color _fill(bool isEnabled) {
+    if (!isEnabled) {
+      return AppTheme.buttonDisabled;
     }
-    final Color top = isEnabled
-        ? gradientTop ?? AppTheme.buttonGradientTop
-        : AppTheme.buttonDisabledTop;
-    final Color bottom = isEnabled
-        ? gradientBottom ?? AppTheme.buttonGradientBottom
-        : AppTheme.buttonDisabledBottom;
-    // Disabled grey is solid so the table top cannot tint it.
-    final int alpha = isEnabled
-        ? ConstAnimation.buttonGradientAlpha
-        : ConstLayout.alphaFull;
-    return AppTheme.surfaceGradient(
-      topColor: top.withAlpha(alpha),
-      bottomColor: bottom.withAlpha(alpha),
-      softenBottom: false,
-    );
+    return isOutlined ? Colors.transparent : fillColor ?? AppTheme.feltShade;
   }
 }

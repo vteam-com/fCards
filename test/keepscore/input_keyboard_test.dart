@@ -159,9 +159,6 @@ void main() {
           ),
         );
 
-        // Check that the keyboard container exists
-        expect(find.byType(Container), findsWidgets);
-
         // Check that buttons are properly styled
         expect(find.byType(IntrinsicWidth), findsOneWidget);
       });

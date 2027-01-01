@@ -1,8 +1,6 @@
-import 'dart:ui';
-
 import 'package:cards/gen/l10n/app_localizations.dart';
+import 'package:cards/models/app/app_theme.dart';
 import 'package:cards/models/app/auth_service.dart';
-import 'package:cards/models/app/constants_animation.dart';
 import 'package:cards/models/app/constants_layout.dart';
 import 'package:cards/models/game/game_result.dart';
 import 'package:cards/models/game/game_styles.dart';
@@ -15,6 +13,7 @@ import 'package:cards/widgets/buttons/my_button_round.dart';
 import 'package:cards/widgets/helpers/app_bottom_sheet.dart';
 import 'package:cards/widgets/helpers/player_avatar.dart';
 import 'package:cards/widgets/helpers/screen.dart';
+import 'package:cards/widgets/table/on_paint.dart';
 import 'package:cards/widgets/tables/rename_table_dialog.dart';
 import 'package:cards/widgets/tables/table_summary.dart';
 import 'package:cards/widgets/text/app_text.dart';
@@ -28,13 +27,10 @@ class LeaderboardScreenConstants {
   /// Height of the scope and style toggle buttons.
   static const double toggleHeight = 34.0;
 
-  /// Width reserved for the rank or medal column.
-  static const double rankWidth = 34.0;
-
   /// Avatar radius on each row.
   static const double avatarRadius = 21.0;
 
-  /// Width reserved for the wins column.
+  /// Least width of the wins column.
   static const double winsWidth = 55.0;
 
   /// Multiplier turning a 0–1 rate into a percentage.
@@ -45,9 +41,6 @@ class LeaderboardScreenConstants {
 
   /// Characters of a name used for avatar initials.
   static const int initialsLength = 2;
-
-  /// Rows that get a medal instead of a number.
-  static const List<String> medals = <String>['🥇', '🥈', '🥉'];
 }
 
 enum _LeaderboardScope { global, tables }
@@ -136,14 +129,12 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
         if (entries.isEmpty) {
           return _buildMessage(localizations.leaderboardEmpty);
         }
-        return ListView.separated(
+        return ListView.builder(
           padding: Screen.withBottomInset(
             context,
             const EdgeInsets.only(bottom: ConstLayout.paddingL),
           ),
           itemCount: entries.length,
-          separatorBuilder: (BuildContext _, int _) =>
-              const SizedBox(height: ConstLayout.sizeS),
           itemBuilder: (BuildContext _, int index) =>
               _buildRow(entries[index], index, localizations),
         );
@@ -156,9 +147,30 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
     return Center(child: TextSubtitle(message, align: TextAlign.center));
   }
 
-  /// Builds one glass row: medal or rank, avatar, name, stats, and wins.
-  ///
-  /// The signed-in player's row is outlined in the primary color.
+  /// Builds the painted circle with the place of row [index], filled for the
+  /// winner.
+  Widget _buildRank(int index) {
+    final bool isFirst = index == 0;
+    return Container(
+      width: ConstLayout.rankCircleSize,
+      height: ConstLayout.rankCircleSize,
+      decoration: BoxDecoration(
+        color: isFirst ? AppTheme.paint : null,
+        shape: BoxShape.circle,
+        border: Border.all(color: AppTheme.paint, width: ConstLayout.strokeS),
+      ),
+      child: OnPaint(
+        isPainted: isFirst,
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: TextLabel('${index + 1}', color: TextColor.accent),
+        ),
+      ),
+    );
+  }
+
+  /// Builds one row under a painted line: place, avatar, name, stats, and
+  /// wins. The row of the person using this device is shaded.
   Widget _buildRow(
     LeaderboardEntry entry,
     int index,
@@ -166,79 +178,56 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
   ) {
     final ColorScheme colorScheme = Theme.of(context).colorScheme;
     final bool isMe = entry.playerKey == _uid && _uid.isNotEmpty;
-    final List<String> medals = LeaderboardScreenConstants.medals;
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(ConstLayout.radiusM),
-      child: BackdropFilter(
-        filter: ImageFilter.blur(
-          sigmaX: ConstAnimation.blurSigma,
-          sigmaY: ConstAnimation.blurSigma,
-        ),
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            color: colorScheme.surface.withAlpha(ConstLayout.alphaM),
-            borderRadius: BorderRadius.circular(ConstLayout.radiusM),
-            border: Border.all(
-              color: isMe
-                  ? colorScheme.primary
-                  : Colors.white.withValues(
-                      alpha: ConstAnimation.borderOpacity,
-                    ),
-              width: isMe ? ConstLayout.strokeS : ConstLayout.strokeXS,
-            ),
+    return Container(
+      padding: const EdgeInsets.symmetric(
+        horizontal: ConstLayout.paddingS,
+        vertical: ConstLayout.paddingM,
+      ),
+      decoration: BoxDecoration(
+        color: isMe ? AppTheme.feltShade : null,
+        border: const Border(
+          top: BorderSide(
+            color: AppTheme.paintFaded,
+            width: ConstLayout.strokeS,
           ),
-          child: Padding(
-            padding: const EdgeInsets.all(ConstLayout.paddingM),
-            child: Row(
-              spacing: ConstLayout.sizeM,
+        ),
+      ),
+      child: Row(
+        spacing: ConstLayout.sizeM,
+        children: [
+          _buildRank(index),
+          PlayerAvatar(
+            radius: LeaderboardScreenConstants.avatarRadius,
+            photoUrl: entry.avatarUrl,
+            initials: _initials(entry.name),
+            backgroundColor: colorScheme.surface,
+            foregroundColor: colorScheme.onSurface,
+          ),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                SizedBox(
-                  width: LeaderboardScreenConstants.rankWidth,
-                  child: TextTitle(
-                    index < medals.length ? medals[index] : '${index + 1}',
-                    align: TextAlign.center,
-                  ),
+                TextTitle(
+                  entry.name,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                 ),
-                PlayerAvatar(
-                  radius: LeaderboardScreenConstants.avatarRadius,
-                  photoUrl: entry.avatarUrl,
-                  initials: _initials(entry.name),
-                  backgroundColor: colorScheme.primary,
-                  foregroundColor: colorScheme.onPrimary,
-                ),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    spacing: ConstLayout.sizeXS,
-                    children: [
-                      TextTitle(
-                        entry.name,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                      TextBody(
-                        _statsLine(entry, localizations),
-                        color: TextColor.muted,
-                      ),
-                    ],
-                  ),
-                ),
-                SizedBox(
-                  width: LeaderboardScreenConstants.winsWidth,
-                  child: Column(
-                    children: [
-                      TextHero('${entry.wins}', color: TextColor.accent),
-                      TextBody(
-                        localizations.leaderboardWins,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ],
-                  ),
-                ),
+                TextBody(_statsLine(entry, localizations)),
               ],
             ),
           ),
-        ),
+          ConstrainedBox(
+            constraints: const BoxConstraints(
+              minWidth: LeaderboardScreenConstants.winsWidth,
+            ),
+            child: Column(
+              children: [
+                TextHero('${entry.wins}', color: TextColor.accent),
+                TextBody(localizations.leaderboardWins),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }

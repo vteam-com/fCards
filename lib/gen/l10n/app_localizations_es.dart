@@ -615,9 +615,6 @@ class AppLocalizationsEs extends AppLocalizations {
       'No se encontro ninguna hoja con ese nombre de mesa.';
 
   @override
-  String get selectAStatus => 'Selecciona un estado';
-
-  @override
   String get selectTableToJoin => 'Selecciona una mesa';
 
   @override
@@ -732,6 +729,15 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get youAreDone => 'Has terminado.';
+
+  @override
+  String get pileDiscard => 'Descarte';
+
+  @override
+  String get pileDraw => 'Mazo';
+
+  @override
+  String get statusLabel => 'Estado';
 
   @override
   String get yourTurn => 'Tu turno';

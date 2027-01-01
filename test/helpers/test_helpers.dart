@@ -1,25 +1,23 @@
 import 'dart:ui';
 
 import 'package:cards/gen/l10n/app_localizations.dart';
-import 'package:cards/models/app/constants_animation.dart';
+import 'package:cards/models/app/text_shape.dart';
 import 'package:cards/models/game/game_constants.dart';
 import 'package:cards/models/game/game_history.dart';
 import 'package:cards/models/game/game_model.dart';
 import 'package:cards/models/game/game_styles.dart';
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-/// Lightest table-top color measured on a device: the lit felt under the
-/// ambient glow, before the dark tint.
-const Color lightestTableColor = Color.fromARGB(255, 80, 140, 60);
+/// Color of the felt where the light over the table is brightest, averaged
+/// over the weave.
+const Color litFeltColor = Color.fromARGB(255, 19, 99, 59);
 
 /// Returns the WCAG contrast ratio of [color] drawn on the lightest part of
-/// the tinted table top.
-double contrastOnTintedTable(Color color) {
-  final Color background = Color.alphaBlend(
-    Colors.black.withAlpha(ConstAnimation.tableTopScrimAlpha),
-    lightestTableColor,
-  );
+/// the felt.
+double contrastOnFelt(Color color) {
+  const Color background = litFeltColor;
   final double foreground = Color.alphaBlend(
     color,
     background,
@@ -68,10 +66,20 @@ void setScreen(
   addTearDown(tester.view.reset);
 }
 
-/// Lets async work finish. The table top background animates forever, so
+/// Lets async work finish. Cards that can be picked wiggle forever, so
 /// pumpAndSettle would never return.
 Future<void> settle(WidgetTester tester) async {
   for (int i = 0; i < 8; i++) {
     await tester.pump(const Duration(milliseconds: 100));
+  }
+}
+
+/// Loads the fonts of the app; the default test font is far wider.
+Future<void> loadAppFonts() async {
+  for (final (String family, String asset) in <(String, String)>[
+    (TextShape.tableFontFamily, 'assets/fonts/Rokkitt/Rokkitt-Bold.ttf'),
+    (TextShape.bodyFontFamily, 'assets/fonts/Roboto/Roboto-Regular.ttf'),
+  ]) {
+    await (FontLoader(family)..addFont(rootBundle.load(asset))).load();
   }
 }

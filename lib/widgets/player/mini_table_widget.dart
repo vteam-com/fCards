@@ -1,8 +1,6 @@
 import 'dart:math';
 
 import 'package:cards/gen/l10n/app_localizations.dart';
-import 'package:cards/models/app/app_theme.dart';
-import 'package:cards/models/app/constants_animation.dart';
 import 'package:cards/models/app/constants_layout.dart';
 import 'package:cards/models/game/game_model.dart';
 import 'package:cards/widgets/player/mini_player_tile.dart';
@@ -55,24 +53,13 @@ class MiniTableWidget extends StatelessWidget {
         ? max(1, playerCount)
         : min(_maxColumns, (playerCount / _splitRows).ceil());
     final int rows = (playerCount / columns).ceil();
-    return Container(
-      padding: const EdgeInsets.all(ConstLayout.paddingS),
-      decoration: BoxDecoration(
-        color: AppTheme.panelInputZone,
-        borderRadius: BorderRadius.circular(ConstLayout.radiusM),
-        border: Border.all(
-          color: Colors.white.withValues(alpha: ConstAnimation.borderOpacity),
-          width: ConstLayout.strokeXS,
-        ),
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        spacing: ConstLayout.paddingS,
-        children: [
-          for (int row = 0; row < rows; row++)
-            _buildRow(context, row * columns, columns, _cardHeight(rows)),
-        ],
-      ),
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      spacing: ConstLayout.paddingM,
+      children: [
+        for (int row = 0; row < rows; row++)
+          _buildRow(context, row * columns, columns, _cardHeight(rows)),
+      ],
     );
   }
 
@@ -88,7 +75,7 @@ class MiniTableWidget extends StatelessWidget {
       height: MiniPlayerTile.chromeHeight + cardHeight * CardModel.standardRows,
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: ConstLayout.paddingS,
+        spacing: ConstLayout.paddingM,
         children: [
           for (int i = firstIndex; i < firstIndex + columns; i++)
             Expanded(

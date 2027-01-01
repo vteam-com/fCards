@@ -8,14 +8,17 @@ class ConstLayout {
   static const double textM = 3.0 * 8.0; // Medium
   static const double textL = 5.0 * 8.0; // Large
 
-  // Semantic text shape sizes (see TextShape): an even 4-point scale.
+  // Semantic text shape sizes (see TextShape).
   // [NOTE] Deliberate exceptions to the Fibonacci rule, chosen for type
-  // hierarchy.
-  static const double textHero = 30.0;
+  // hierarchy and so that no UI text is smaller than 16 points.
+  static const double textHero = 34.0;
   static const double textTitle = 26.0;
-  static const double textSubtitle = 22.0;
-  static const double textLabel = 18.0;
-  static const double textBody = 14.0;
+  static const double textLabel = 20.0;
+  static const double textSubtitle = 18.0;
+  static const double textBody = 16.0;
+
+  /// Height of a line of UI text, in font sizes.
+  static const double textLineHeight = 1.2;
 
   // Size (XS/S/M/L/XL approach)
   static const double sizeXS = 2.0; // Extra Small
@@ -125,8 +128,10 @@ class ConstLayout {
   /// Height 40 (Snap to 34 or 55? 34 is sizeXL. Let's use 34 or 55. 40 is close to 34).
   static const double height40 = 34.0;
 
-  /// Dialog button width (89)
-  static const double dialogButtonWidth = 89.0;
+  /// Dialog button width.
+  // [NOTE] Not a Fibonacci number: 110 is what the longest one-word label of
+  // any language needs, where 89 would break it and 144 not leave room for two.
+  static const double dialogButtonWidth = 110.0;
 
   /// Dialog button width for longer labels such as "Play Again" (144)
   static const double dialogButtonWideWidth = 144.0;
@@ -155,8 +160,11 @@ class ConstLayout {
   /// Card stack offset small (0.2).
   static const double cardStackOffsetSmall = 0.2;
 
-  /// Card height scale (1.50).
-  static const double cardHeightScale = 1.50;
+  /// Height of the box of a pile, in card heights (1.20).
+  static const double cardHeightScale = 1.20;
+
+  /// Most the scanned photo can be zoomed in (1.50).
+  static const double scanMaxZoom = 1.50;
 
   /// Card width scale (1.30).
   static const double cardWidthScale = 1.30;
@@ -178,6 +186,24 @@ class ConstLayout {
 
   /// Card center offset Y (55).
   static const double cardCenterOffsetY = 55.0;
+
+  /// Radius of the curve that arched table lettering and lines follow.
+  static const double tableArcRadius = 377.0;
+
+  /// Height of the painted line that parts the piles from a hand (21.0).
+  static const double tableLineHeight = 21.0;
+
+  /// Diameter of the painted circle around a rank on the leaderboard.
+  static const double rankCircleSize = 34.0;
+
+  /// Width of the column of round numbers beside the score sheet.
+  static const double roundNumberWidth = 34.0;
+
+  /// Height of one row of scores, the smallest comfortable touch target.
+  static const double scoreRowHeight = 44.0;
+
+  /// Size at which the felt image tiles: half its pixels, for sharp screens.
+  static const double feltTileScale = 2.0;
 
   static const int alphaL = 144;
   static const int alphaM = 89;

@@ -1,6 +1,6 @@
 import 'package:cards/models/app/app_theme.dart';
-import 'package:cards/models/app/constants_animation.dart';
 import 'package:cards/models/app/constants_layout.dart';
+import 'package:cards/widgets/table/on_paint.dart';
 import 'package:cards/widgets/text/app_text.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -13,8 +13,8 @@ typedef AppSelectorOption<T> = ({
   Key? key,
 });
 
-/// A segmented control: one pill split into equal segments, one per option,
-/// with the [selected] one filled. Tapping a segment calls [onSelected].
+/// A segmented control: one painted box split into equal segments, one per option,
+/// with the [selected] one filled with paint. Tapping a segment calls [onSelected].
 class AppSelectorButtons<T> extends StatelessWidget {
   /// Creates a selector over [options].
   const AppSelectorButtons({
@@ -37,17 +37,17 @@ class AppSelectorButtons<T> extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       height: ConstLayout.buttonHeight,
-      padding: const EdgeInsets.all(ConstLayout.paddingXS),
-      decoration: ShapeDecoration(
-        color: Colors.black.withAlpha(ConstLayout.alphaM),
-        shape: StadiumBorder(
-          side: BorderSide(
-            color: Colors.white.withAlpha(ConstAnimation.buttonOutlineRimAlpha),
-            width: ConstLayout.strokeXS,
-          ),
-        ),
+      clipBehavior: Clip.antiAlias,
+      decoration: BoxDecoration(
+        color: AppTheme.feltShade,
+        borderRadius: BorderRadius.circular(ConstLayout.radiusM),
+      ),
+      foregroundDecoration: BoxDecoration(
+        border: Border.all(color: AppTheme.paint, width: ConstLayout.strokeS),
+        borderRadius: BorderRadius.circular(ConstLayout.radiusM),
       ),
       child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           for (final AppSelectorOption<T> option in options)
             Expanded(child: _buildSegment(option, option.value == selected)),
@@ -56,9 +56,8 @@ class AppSelectorButtons<T> extends StatelessWidget {
     );
   }
 
-  /// Builds one segment, filled with the primary color while [isSelected].
+  /// Builds one segment, filled with paint while [isSelected].
   Widget _buildSegment(AppSelectorOption<T> option, bool isSelected) {
-    final TextColor color = isSelected ? TextColor.normal : TextColor.muted;
     return Semantics(
       selected: isSelected,
       button: true,
@@ -66,34 +65,27 @@ class AppSelectorButtons<T> extends StatelessWidget {
         key: option.key,
         type: MaterialType.transparency,
         child: InkWell(
-          customBorder: const StadiumBorder(),
           onTap: () => onSelected(option.value),
           child: AnimatedContainer(
             duration: const Duration(
               milliseconds: ConstLayout.animationDuration300,
             ),
-            decoration: ShapeDecoration(
-              shape: const StadiumBorder(),
-              color: isSelected ? AppTheme.buttonPrimaryTop : null,
-            ),
+            color: isSelected ? AppTheme.paint : Colors.transparent,
             padding: const EdgeInsets.symmetric(
               horizontal: ConstLayout.paddingS,
             ),
             alignment: Alignment.center,
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
-              child: Builder(
-                builder: (BuildContext context) => Row(
+            child: OnPaint(
+              isPainted: isSelected,
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Row(
                   mainAxisSize: MainAxisSize.min,
                   spacing: ConstLayout.sizeS,
                   children: [
                     if (option.icon != null)
-                      Icon(
-                        option.icon,
-                        size: ConstLayout.iconXS,
-                        color: color.resolve(Theme.of(context).colorScheme),
-                      ),
-                    TextLabel(option.label, color: color),
+                      Icon(option.icon, size: ConstLayout.textBody),
+                    TextLabel(option.label),
                   ],
                 ),
               ),

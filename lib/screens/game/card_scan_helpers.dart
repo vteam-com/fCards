@@ -446,7 +446,7 @@ Future<void> _showCardPreviewFullscreen(
               padding: const EdgeInsets.all(ConstLayout.paddingL),
               child: InteractiveViewer(
                 minScale: ConstLayout.scaleSmall,
-                maxScale: ConstLayout.cardHeightScale,
+                maxScale: ConstLayout.scanMaxZoom,
                 child: Center(
                   child: Image.memory(cardImageBytes, fit: BoxFit.contain),
                 ),

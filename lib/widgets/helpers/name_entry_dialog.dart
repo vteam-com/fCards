@@ -107,17 +107,21 @@ class _NameEntryDialogState extends State<NameEntryDialog> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 spacing: ConstLayout.sizeM,
                 children: [
-                  MyButtonRectangle.secondary(
-                    width: ConstLayout.dialogButtonWidth,
-                    height: ConstLayout.dialogButtonHeight,
-                    onTap: () => Navigator.of(context).pop(),
-                    child: TextLabel(localizations.cancel),
+                  Expanded(
+                    child: MyButtonRectangle.secondary(
+                      width: double.infinity,
+                      height: ConstLayout.dialogButtonHeight,
+                      onTap: () => Navigator.of(context).pop(),
+                      child: TextLabel(localizations.cancel),
+                    ),
                   ),
-                  MyButtonRectangle.primary(
-                    width: ConstLayout.dialogButtonWidth,
-                    height: ConstLayout.dialogButtonHeight,
-                    onTap: _submit,
-                    child: TextLabel(widget.confirmLabel),
+                  Expanded(
+                    child: MyButtonRectangle.primary(
+                      width: double.infinity,
+                      height: ConstLayout.dialogButtonHeight,
+                      onTap: _submit,
+                      child: TextLabel(widget.confirmLabel),
+                    ),
                   ),
                 ],
               ),

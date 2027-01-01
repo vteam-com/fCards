@@ -25,14 +25,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "14.8.0"
-  animate_do:
-    dependency: "direct main"
-    description:
-      name: animate_do
-      sha256: dfa96fdc60a032885e1084d0fea3ed12a2b9cf62741fe29136da1eb21fcd2367
-      url: "https://pub.dev"
-    source: hosted
-    version: "5.4.1"
   ansicolor:
     dependency: transitive
     description:

@@ -41,13 +41,11 @@ class PlayGuideText extends StatelessWidget {
               children: [
                 if (gameModel.isFinalTurn)
                   TextBody(_finalRound(localizations), color: TextColor.accent),
-                TextLabel(
-                  isOwnTurn
-                      ? localizations.yourTurn
-                      : localizations.playerIsPlaying(playing),
-                  color: isOwnTurn ? TextColor.accent : TextColor.normal,
-                ),
-                if (instruction.isNotEmpty) TextLabel(instruction),
+                if (isOwnTurn)
+                  TextHero(localizations.yourTurn, color: TextColor.accent)
+                else
+                  TextLabel(localizations.playerIsPlaying(playing)),
+                if (instruction.isNotEmpty) TextSubtitle(instruction),
               ],
             ),
           ),

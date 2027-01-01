@@ -265,7 +265,6 @@ class _CorrectionsReviewScreenState extends State<CorrectionsReviewScreen> {
     AppLocalizations l10n,
     TrainingCorrectionRecord record,
   ) {
-    final ColorScheme colorScheme = Theme.of(context).colorScheme;
     final bool isProcessing = _processingRecordId == record.id;
 
     return Container(
@@ -274,7 +273,7 @@ class _CorrectionsReviewScreenState extends State<CorrectionsReviewScreen> {
         color: AppTheme.panelInputZone,
         borderRadius: BorderRadius.circular(ConstLayout.radiusM),
         border: Border.all(
-          color: colorScheme.onPrimary.withAlpha(ConstLayout.alphaM),
+          color: AppTheme.paintFaded,
           width: ConstLayout.strokeXS,
         ),
       ),
@@ -338,7 +337,7 @@ class _CorrectionsReviewScreenState extends State<CorrectionsReviewScreen> {
                           height: ConstLayout.iconXS,
                           child: CircularProgressIndicator(
                             strokeWidth: ConstLayout.strokeS,
-                            color: Colors.white,
+                            color: AppTheme.cream,
                           ),
                         )
                       : TextLabel(l10n.correctionsApprove),

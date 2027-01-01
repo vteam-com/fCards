@@ -75,10 +75,10 @@ class PlayerHeaderWidget extends StatelessWidget {
           ),
         ),
 
-        TextTitle(
+        TextHero(
           sumOfRevealedCards.toString(),
           align: TextAlign.end,
-          color: TextColor.muted,
+          color: TextColor.accent,
         ),
       ],
     );

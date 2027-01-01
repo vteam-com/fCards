@@ -104,6 +104,7 @@ class _PhoneTableLayoutState extends State<PhoneTableLayout> {
                 ? ConstLayout.playerZoneShortCTAHeight
                 : ConstLayout.playerZoneCTAHeight,
             heightOfCardGrid: ConstLayout.playerCardGridHeight,
+            isFramed: false,
             showPilesWhileWaiting: true,
             highlightedCardIndex: _lastChangedCard?.playerIndex == viewedIndex
                 ? _lastChangedCard?.cardIndex

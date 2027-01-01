@@ -1,5 +1,6 @@
 import 'package:cards/models/app/app_theme.dart';
 import 'package:cards/models/app/constants_layout.dart';
+import 'package:cards/widgets/table/felt_background.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Shows content in the app's shared dismissible bottom-sheet surface.
@@ -7,7 +8,6 @@ Future<T?> showAppBottomSheet<T>({
   required BuildContext context,
   required WidgetBuilder builder,
 }) {
-  final ColorScheme colorScheme = Theme.of(context).colorScheme;
   const BorderRadius borderRadius = BorderRadius.vertical(
     top: Radius.circular(ConstLayout.radiusL),
   );
@@ -40,24 +40,16 @@ Future<T?> showAppBottomSheet<T>({
               clipBehavior: Clip.antiAlias,
               decoration: BoxDecoration(
                 border: Border.all(
-                  color: colorScheme.secondary,
+                  color: AppTheme.paint,
                   width: ConstLayout.strokeS,
                 ),
                 borderRadius: borderRadius,
-                image: const DecorationImage(
-                  image: AssetImage('assets/images/table_top.webp'),
-                  fit: BoxFit.cover,
-                ),
               ),
-              child: Container(
-                decoration: BoxDecoration(
-                  color: AppTheme.panelInputZone.withAlpha(ConstLayout.alphaL),
-                  borderRadius: borderRadius,
-                ),
+              child: FeltBackground(
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    _buildGrabber(colorScheme),
+                    _buildGrabber(),
                     Flexible(child: builder(sheetContext)),
                     SizedBox(height: MediaQuery.paddingOf(sheetContext).bottom),
                   ],
@@ -72,14 +64,14 @@ Future<T?> showAppBottomSheet<T>({
 }
 
 /// Builds the iOS-style handle that hints the sheet can be swiped away.
-Widget _buildGrabber(ColorScheme colorScheme) {
+Widget _buildGrabber() {
   return Padding(
     padding: const EdgeInsets.only(top: ConstLayout.paddingS),
     child: Container(
       width: ConstLayout.sizeXL,
       height: ConstLayout.sizeS,
       decoration: BoxDecoration(
-        color: colorScheme.onSurface.withAlpha(ConstLayout.alphaM),
+        color: AppTheme.paintFaded,
         borderRadius: const BorderRadius.all(
           Radius.circular(ConstLayout.radiusXS),
         ),

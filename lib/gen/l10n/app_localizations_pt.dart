@@ -611,9 +611,6 @@ class AppLocalizationsPt extends AppLocalizations {
       'Nenhuma folha encontrada com esse nome de mesa.';
 
   @override
-  String get selectAStatus => 'Seleciona um estado';
-
-  @override
   String get selectTableToJoin => 'Seleciona uma mesa';
 
   @override
@@ -727,6 +724,15 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get youAreDone => 'Terminaste.';
+
+  @override
+  String get pileDiscard => 'Descarte';
+
+  @override
+  String get pileDraw => 'Baralho';
+
+  @override
+  String get statusLabel => 'Estado';
 
   @override
   String get yourTurn => 'Sua vez';
@@ -1338,9 +1344,6 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
       'Nenhuma folha encontrada com esse nome de mesa.';
 
   @override
-  String get selectAStatus => 'Seleciona um estado';
-
-  @override
   String get selectTableToJoin => 'Seleciona uma mesa';
 
   @override
@@ -1454,6 +1457,15 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get youAreDone => 'Terminaste.';
+
+  @override
+  String get pileDiscard => 'Descarte';
+
+  @override
+  String get pileDraw => 'Baralho';
+
+  @override
+  String get statusLabel => 'Estado';
 
   @override
   String get yourTurn => 'A tua vez';

@@ -1,4 +1,5 @@
 import 'package:cards/gen/l10n/app_localizations.dart';
+import 'package:cards/models/app/app_theme.dart';
 import 'package:cards/models/app/constants_layout.dart';
 import 'package:cards/models/card/card_model.dart';
 import 'package:cards/models/game/game_styles.dart';
@@ -46,7 +47,7 @@ class GameTypeOption extends StatelessWidget {
 
   /// Builds a miniature grid mirroring the game's card layout.
   Widget _buildPreview(ColorScheme colorScheme) {
-    final Color fill = colorScheme.surface.withAlpha(ConstLayout.alphaM);
+    final Color fill = AppTheme.feltShade;
     // Yellow like the icons of the other menu buttons; sized for the widest
     // grid so every option's label lines up.
     final Color border = colorScheme.secondary;

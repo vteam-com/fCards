@@ -1,10 +1,8 @@
 import 'dart:math' as math;
-import 'dart:ui';
 
 import 'package:cards/gen/l10n/app_localizations.dart';
 import 'package:cards/models/app/app_theme.dart';
 import 'package:cards/models/app/auth_service.dart';
-import 'package:cards/models/app/constants_animation.dart';
 import 'package:cards/models/app/constants_layout.dart';
 import 'package:cards/models/app/identity_service.dart';
 import 'package:cards/models/game/backend_model.dart';
@@ -12,6 +10,7 @@ import 'package:cards/models/version.dart';
 import 'package:cards/widgets/buttons/my_button_rectangle.dart';
 import 'package:cards/widgets/helpers/player_avatar.dart';
 import 'package:cards/widgets/helpers/responsive_layout.dart';
+import 'package:cards/widgets/table/felt_background.dart';
 import 'package:cards/widgets/text/app_text.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -168,18 +167,11 @@ class Screen extends StatefulWidget {
       );
 }
 
-class _ScreenState extends State<Screen> with SingleTickerProviderStateMixin {
-  late final AnimationController _ambientAnimationController;
+class _ScreenState extends State<Screen> {
   String? _guestInitials;
   @override
   void initState() {
     super.initState();
-    _ambientAnimationController = AnimationController(
-      vsync: this,
-      duration: const Duration(
-        milliseconds: ConstAnimation.tableTopAmbientDuration,
-      ),
-    )..repeat();
     IdentityService.changes.addListener(_loadGuestInitials);
     _loadGuestInitials();
   }
@@ -187,7 +179,6 @@ class _ScreenState extends State<Screen> with SingleTickerProviderStateMixin {
   @override
   void dispose() {
     IdentityService.changes.removeListener(_loadGuestInitials);
-    _ambientAnimationController.dispose();
     super.dispose();
   }
 
@@ -209,9 +200,25 @@ class _ScreenState extends State<Screen> with SingleTickerProviderStateMixin {
               ResponsiveLayout.of(context).posture == DevicePosture.book
               ? false
               : null,
-          flexibleSpace: DecoratedBox(
-            decoration: BoxDecoration(gradient: AppTheme.menuSurfaceGradient()),
-            child: const SizedBox.expand(),
+          flexibleSpace: const DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: AppTheme.railGradient,
+              border: Border(
+                bottom: BorderSide(
+                  color: Colors.black54,
+                  width: ConstLayout.strokeS,
+                ),
+              ),
+              boxShadow: [
+                // The rail stands above the felt and shades it.
+                BoxShadow(
+                  color: Colors.black54,
+                  blurRadius: ConstLayout.sizeM,
+                  offset: Offset(0, ConstLayout.sizeS),
+                ),
+              ],
+            ),
+            child: SizedBox.expand(),
           ),
           title: Row(
             mainAxisSize: MainAxisSize.min,
@@ -309,28 +316,7 @@ class _ScreenState extends State<Screen> with SingleTickerProviderStateMixin {
       ),
       body: Stack(
         children: [
-          const Positioned.fill(
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                image: DecorationImage(
-                  image: AssetImage('assets/images/table_top.webp'),
-                  fit: BoxFit.cover,
-                ),
-              ),
-            ),
-          ),
-          Positioned.fill(child: _buildTableTopAmbientOverlay()),
-          // Darkens the table top so text stays readable on its lightest
-          // parts and under the moving glow.
-          Positioned.fill(
-            child: IgnorePointer(
-              child: ColoredBox(
-                color: Colors.black.withAlpha(
-                  ConstAnimation.tableTopScrimAlpha,
-                ),
-              ),
-            ),
-          ),
+          const Positioned.fill(child: FeltBackground()),
           SafeArea(
             bottom: !widget.extendBodyToBottomEdge,
             child: Column(
@@ -341,39 +327,6 @@ class _ScreenState extends State<Screen> with SingleTickerProviderStateMixin {
             ),
           ),
         ],
-      ),
-    );
-  }
-
-  /// Builds one animated radial glow element for the tabletop ambiance.
-  Widget _buildAmbientCircle({
-    required Alignment alignment,
-    required double diameter,
-  }) {
-    return Align(
-      alignment: alignment,
-      child: SizedBox(
-        width: diameter,
-        height: diameter,
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            gradient: RadialGradient(
-              colors: [
-                Colors.white.withAlpha(
-                  ConstAnimation.tableTopAmbientCircleAlpha,
-                ),
-                Colors.white.withAlpha(
-                  ConstAnimation.tableTopAmbientCircleAlpha,
-                ),
-                Colors.transparent,
-                Colors.transparent,
-              ],
-              center: Alignment.center,
-              radius: ConstAnimation.tableTopAmbientCircleRadius,
-            ),
-          ),
-        ),
       ),
     );
   }
@@ -428,50 +381,39 @@ class _ScreenState extends State<Screen> with SingleTickerProviderStateMixin {
             top: ConstLayout.paddingM,
             right: ConstLayout.paddingM,
           ),
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(ConstLayout.radiusM),
-            child: BackdropFilter(
-              filter: ImageFilter.blur(
-                sigmaX: ConstAnimation.blurSigma,
-                sigmaY: ConstAnimation.blurSigma,
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              color: AppTheme.surfaceBackground,
+              borderRadius: BorderRadius.circular(ConstLayout.radiusM),
+              border: Border.all(
+                color: AppTheme.paintFaded,
+                width: ConstLayout.strokeXS,
               ),
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  color: colorScheme.surface.withAlpha(ConstLayout.alphaL),
-                  borderRadius: BorderRadius.circular(ConstLayout.radiusM),
-                  border: Border.all(
-                    color: Colors.white.withValues(
-                      alpha: ConstAnimation.borderOpacity,
+            ),
+            child: Padding(
+              padding: const EdgeInsets.all(ConstLayout.paddingM),
+              child: Row(
+                spacing: ConstLayout.sizeS,
+                children: [
+                  Icon(
+                    Icons.cloud_off,
+                    size: ConstLayout.iconS,
+                    color: colorScheme.error,
+                  ),
+                  Expanded(
+                    child: TextBody(
+                      localizations.backendUnreachable,
+                      key: const Key('screen.backendBanner'),
                     ),
-                    width: ConstLayout.strokeXS,
                   ),
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.all(ConstLayout.paddingM),
-                  child: Row(
-                    spacing: ConstLayout.sizeS,
-                    children: [
-                      Icon(
-                        Icons.cloud_off,
-                        size: ConstLayout.iconS,
-                        color: colorScheme.error,
-                      ),
-                      Expanded(
-                        child: TextBody(
-                          localizations.backendUnreachable,
-                          key: const Key('screen.backendBanner'),
-                        ),
-                      ),
-                      MyButtonRectangle.secondary(
-                        key: const Key('screen.backendRetry'),
-                        width: ConstLayout.iconXL,
-                        height: ConstLayout.sizeXL,
-                        onTap: _retryBackend,
-                        child: TextLabel(localizations.retry),
-                      ),
-                    ],
+                  MyButtonRectangle.secondary(
+                    key: const Key('screen.backendRetry'),
+                    width: ConstLayout.iconXL,
+                    height: ConstLayout.sizeXL,
+                    onTap: _retryBackend,
+                    child: TextLabel(localizations.retry),
                   ),
-                ),
+                ],
               ),
             ),
           ),
@@ -486,50 +428,6 @@ class _ScreenState extends State<Screen> with SingleTickerProviderStateMixin {
     return widget.spanFold ? content : FoldAwarePanes(primary: content);
   }
 
-  /// Builds the moving ambient light overlay shown over the tabletop texture.
-  Widget _buildTableTopAmbientOverlay() {
-    return IgnorePointer(
-      child: AnimatedBuilder(
-        animation: _ambientAnimationController,
-        builder: (BuildContext _, Widget? _) {
-          final double progress = _ambientAnimationController.value;
-          final double shortestSide = MediaQuery.sizeOf(context).shortestSide;
-          final double circleSizeHuge =
-              shortestSide * (ConstLayout.sizeL / ConstLayout.sizeM);
-
-          return Stack(
-            children: [
-              _buildAmbientCircle(
-                alignment: _orbitAlignment(
-                  progress: progress,
-                  phaseX: ConstLayout.sizeS / ConstLayout.sizeM,
-                  phaseY: ConstLayout.sizeXS / ConstLayout.sizeS,
-                ),
-                diameter:
-                    circleSizeHuge /
-                    ConstAnimation.tableTopPrimaryCircleDivisor,
-              ),
-              _buildAmbientCircle(
-                alignment: _orbitAlignment(
-                  progress: progress,
-                  phaseX:
-                      (ConstLayout.sizeS / ConstLayout.sizeM) /
-                      ConstAnimation.tableTopSecondaryCircleDivisor,
-                  phaseY:
-                      (ConstLayout.sizeXS / ConstLayout.sizeS) /
-                      ConstAnimation.tableTopSecondaryCircleDivisor,
-                ),
-                diameter:
-                    circleSizeHuge /
-                    ConstAnimation.tableTopSecondaryCircleDivisor,
-              ),
-            ],
-          );
-        },
-      ),
-    );
-  }
-
   /// Builds the waiting-state loading indicator used by [Screen].
   Widget _displayWaiting() {
     return SizedBox(
@@ -538,7 +436,7 @@ class _ScreenState extends State<Screen> with SingleTickerProviderStateMixin {
       child: Center(
         child: CupertinoActivityIndicator(
           radius: ConstLayout.sizeXL,
-          color: Colors.white,
+          color: AppTheme.paint,
         ),
       ),
     );
@@ -578,20 +476,6 @@ class _ScreenState extends State<Screen> with SingleTickerProviderStateMixin {
   Future<void> _openAccount() async {
     await Navigator.pushNamed(context, '/account');
     await _loadGuestInitials();
-  }
-
-  /// Computes orbital alignment coordinates for ambient overlay animations.
-  Alignment _orbitAlignment({
-    required double progress,
-    required double phaseX,
-    required double phaseY,
-  }) {
-    final double fullTurn = math.pi * ConstLayout.strokeS;
-    final double x =
-        math.sin((progress + phaseX) * fullTurn) * ConstLayout.scaleSmall;
-    final double y =
-        math.cos((progress + phaseY) * fullTurn) * ConstLayout.scaleTiny;
-    return Alignment(x, y);
   }
 
   /// Lets requests through again and reloads the screen when it can.

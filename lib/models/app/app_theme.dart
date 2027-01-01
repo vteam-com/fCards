@@ -5,71 +5,95 @@ import 'package:material_ui/material_ui.dart';
 
 /// Centralized app theme configuration and shared theme colors.
 class AppTheme {
-  static const seedColor = Color.fromARGB(255, 25, 111, 31);
-  static const panelInputZone = Color.fromARGB(200, 0, 59, 0);
-  static const buttonGradientTop = Color.fromARGB(255, 40, 80, 40);
-  static const buttonGradientBottom = Color.fromARGB(255, 10, 20, 10);
+  /// Color the felt averages to; fills the table until its image has loaded.
+  static const felt = Color.fromARGB(255, 11, 85, 49);
 
-  // Semantic button color pairs (top, bottom)
-  static const buttonPrimaryTop = Color.fromARGB(255, 40, 80, 40);
-  static const buttonPrimaryBottom = Color.fromARGB(255, 10, 20, 10);
-  static const buttonInfoTop = Color.fromARGB(255, 40, 70, 100);
-  static const buttonInfoBottom = Color.fromARGB(255, 10, 15, 25);
-  static const buttonWarningTop = Color.fromARGB(255, 120, 80, 20);
-  static const buttonWarningBottom = Color.fromARGB(255, 40, 25, 5);
-  static const buttonDangerTop = Color.fromARGB(255, 100, 30, 30);
-  static const buttonDangerBottom = Color.fromARGB(255, 30, 10, 10);
-  static const buttonDisabledTop = Color.fromARGB(255, 90, 90, 90);
-  static const buttonDisabledBottom = Color.fromARGB(255, 40, 40, 40);
-  static final colorScheme = ColorScheme.fromSeed(
-    seedColor: seedColor,
-    brightness: Brightness.dark,
-  );
-  static const String fontFamily = TextShape.fontFamily;
-  static final onSurface = colorScheme.onSurface;
-  static final surfaceBackground = colorScheme.surface;
-  // Dividers use the muted text color so they stay visible on the table.
-  static final dividerColor = onSurface.withAlpha(
-    ConstAnimation.mutedTextAlpha,
-  );
+  /// Darker felt, for dialogs and menus that lie on top of the table.
+  static const feltDark = Color.fromARGB(255, 8, 64, 37);
+
+  /// Shade over the felt that sets off a button or an input.
+  static const feltShade = Color.fromARGB(89, 0, 30, 14);
+
+  /// Light of the lamp over the middle of the table.
+  static const feltLight = Color.fromARGB(55, 40, 150, 86);
+
+  /// Shade at the edges of the table, away from the lamp.
+  static const feltEdge = Color.fromARGB(144, 0, 20, 8);
+
+  /// The yellow paint of lettering and lines on the table.
+  static const paint = Color.fromARGB(255, 247, 206, 70);
+
+  /// Worn paint, for the lines that only separate things.
+  static const paintFaded = Color.fromARGB(178, 247, 206, 70);
+
+  /// Text and icons on a patch filled with [paint].
+  static const onPaint = Color.fromARGB(255, 29, 26, 8);
+
+  /// The white of chalk and card stock, for running text.
+  static const cream = Color.fromARGB(255, 244, 237, 216);
+
+  /// Errors, warnings and the losing side.
+  static const alert = Color.fromARGB(255, 255, 194, 181);
+
+  /// A player who turned over all their cards and waits for the others.
+  static const finished = Color.fromARGB(255, 156, 201, 255);
+
+  // The wooden rail around the table, from its lit top edge down.
+  static const railTop = Color.fromARGB(255, 74, 42, 26);
+  static const railBottom = Color.fromARGB(255, 29, 15, 9);
+
+  static const panelInputZone = Color.fromARGB(144, 0, 40, 20);
+
+  // Semantic button fills; the normal button is a shade on the felt.
+  static const buttonPrimary = paint;
+  static const buttonInfo = Color.fromARGB(255, 32, 78, 122);
+  static const buttonWarning = Color.fromARGB(255, 128, 78, 14);
+  static const buttonDanger = Color.fromARGB(255, 150, 38, 30);
+  static const buttonDisabled = Color.fromARGB(255, 70, 80, 74);
+
+  static final colorScheme =
+      ColorScheme.fromSeed(
+        seedColor: felt,
+        brightness: Brightness.dark,
+      ).copyWith(
+        primary: paint,
+        onPrimary: onPaint,
+        secondary: paint,
+        onSecondary: onPaint,
+        tertiary: finished,
+        error: alert,
+        surface: feltDark,
+        onSurface: cream,
+        outline: paintFaded,
+      );
+  static const onSurface = cream;
+  static const surfaceBackground = feltDark;
 
   // Hints use the muted text alpha so they keep WCAG AA contrast.
   static final onSurfaceHint = onSurface.withAlpha(
     ConstAnimation.mutedTextAlpha,
   );
 
-  /// Builds a shared vertical surface gradient for buttons and toolbars.
-  static LinearGradient surfaceGradient({
-    required Color topColor,
-    required Color bottomColor,
-    bool softenBottom = true,
-    Alignment begin = Alignment.topCenter,
-    Alignment end = Alignment.bottomCenter,
-  }) => LinearGradient(
-    begin: begin,
-    end: end,
-    colors: [
-      topColor,
-      softenBottom ? bottomColor.withAlpha(ConstLayout.alphaL) : bottomColor,
-    ],
-  );
-
-  /// Builds the shared green chrome used by the main menu buttons.
-  static LinearGradient menuSurfaceGradient() => surfaceGradient(
-    topColor: buttonGradientTop,
-    bottomColor: buttonGradientBottom,
+  /// The wood of the rail, as shown behind the app bar.
+  static const LinearGradient railGradient = LinearGradient(
     begin: Alignment.topCenter,
     end: Alignment.bottomCenter,
+    colors: [railTop, railBottom],
+  );
+
+  /// Returns [theme] with the text and icon colors that read on [paint].
+  static ThemeData onPaintTheme(ThemeData theme) => theme.copyWith(
+    colorScheme: theme.colorScheme.copyWith(
+      onSurface: onPaint,
+      secondary: onPaint,
+      error: buttonDanger,
+    ),
+    iconTheme: theme.iconTheme.copyWith(color: onPaint),
   );
 
   /// Builds the themed `ThemeData` used across the app.
   static ThemeData get theme {
     final baseTheme = ThemeData.dark();
-    final colorScheme = ColorScheme.fromSeed(
-      seedColor: seedColor,
-      brightness: Brightness.dark,
-    ).copyWith(secondary: Colors.yellow, tertiary: Colors.teal.shade300);
-
     final baseTextTheme = baseTheme.textTheme;
     // Every Material text role maps onto one of the app's five text shapes.
     final TextStyle hero = TextShape.hero.styleWith(onSurface);
@@ -95,23 +119,31 @@ class AppTheme {
           labelMedium: label,
           labelSmall: label,
         )
-        .apply(
-          fontFamily: fontFamily,
-          bodyColor: onSurface,
-          displayColor: onSurface,
-        );
+        .apply(bodyColor: onSurface, displayColor: onSurface);
 
     return baseTheme.copyWith(
       brightness: Brightness.light,
       colorScheme: colorScheme,
       scaffoldBackgroundColor: surfaceBackground,
       cardColor: surfaceBackground,
+      canvasColor: surfaceBackground,
+      dialogTheme: DialogThemeData(
+        backgroundColor: surfaceBackground,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(ConstLayout.radiusM),
+          side: const BorderSide(color: paint, width: ConstLayout.strokeS),
+        ),
+      ),
+      snackBarTheme: SnackBarThemeData(
+        backgroundColor: railBottom,
+        contentTextStyle: body,
+      ),
       textTheme: sizedTextTheme,
       hintColor: onSurfaceHint,
       // Dividers Material draws itself match AppDivider.
       dividerTheme: DividerThemeData(
-        color: dividerColor,
-        thickness: ConstLayout.strokeXS,
+        color: paintFaded,
+        thickness: ConstLayout.strokeS,
         space: ConstLayout.sizeL,
       ),
       textSelectionTheme: TextSelectionThemeData(
@@ -121,12 +153,12 @@ class AppTheme {
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: onSurface.withAlpha(ConstLayout.alphaH),
+        fillColor: feltShade,
         hintStyle: TextShape.body.styleWith(onSurfaceHint),
         labelStyle: body,
         enabledBorder: OutlineInputBorder(
           borderSide: BorderSide(
-            color: colorScheme.primary.withAlpha(ConstLayout.alphaM),
+            color: paintFaded,
             width: ConstLayout.strokeXS,
           ),
         ),
@@ -151,10 +183,7 @@ class AppTheme {
           ),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(ConstLayout.radiusM),
-            side: BorderSide(
-              color: colorScheme.primary.withAlpha(ConstLayout.alphaH),
-              width: ConstLayout.strokeXS,
-            ),
+            side: BorderSide(color: paintFaded, width: ConstLayout.strokeXS),
           ),
         ),
       ),

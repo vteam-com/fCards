@@ -1,6 +1,5 @@
 import 'package:cards/gen/l10n/app_localizations.dart';
 import 'package:cards/models/app/constants_layout.dart';
-import 'package:cards/models/app/text_shape.dart';
 import 'package:cards/models/game/backend_model.dart';
 import 'package:cards/models/game/game_model.dart';
 import 'package:cards/screens/game/game_screen.dart';
@@ -8,7 +7,6 @@ import 'package:cards/widgets/cards/card_pile_widget.dart';
 import 'package:cards/widgets/cards/mini_card_widget.dart';
 import 'package:cards/widgets/player/mini_player_tile.dart';
 import 'package:cards/widgets/player/player_zone_widget.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -52,15 +50,15 @@ List<CardModel> _outlinedCards(WidgetTester tester) => tester
     .map((MiniCardWidget card) => card.card)
     .toList();
 
-/// Checks that the 18 or 26 point [text] is never drawn smaller than the
-/// app's 14 point body text.
+/// Checks that [text], which is at least 18 points, is never drawn smaller
+/// than the app's body text.
 void _expectReadable(WidgetTester tester, String text) {
   final Finder finder = find.text(text);
   expect(finder, findsOneWidget);
   final RenderBox box = tester.renderObject<RenderBox>(finder);
   final double scale = tester.getRect(finder).height / box.size.height;
   expect(
-    scale * ConstLayout.textLabel,
+    scale * ConstLayout.textSubtitle,
     greaterThanOrEqualTo(ConstLayout.textBody),
   );
 }
@@ -68,15 +66,7 @@ void _expectReadable(WidgetTester tester, String text) {
 void main() {
   // The default test font is far wider than the app's, which would wrap and
   // shrink text that fits on a real phone.
-  setUpAll(
-    () =>
-        (FontLoader(TextShape.fontFamily)..addFont(
-              rootBundle.load(
-                'assets/fonts/Roboto_Mono/RobotoMono-Regular.ttf',
-              ),
-            ))
-            .load(),
-  );
+  setUpAll(loadAppFonts);
   setUp(() {
     isRunningOffLine = true;
     SharedPreferences.setMockInitialValues(<String, Object>{});

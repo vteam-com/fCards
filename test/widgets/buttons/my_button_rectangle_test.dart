@@ -1,7 +1,7 @@
 import 'package:cards/models/app/app_theme.dart';
 import 'package:cards/models/app/constants_animation.dart';
-import 'package:cards/models/app/constants_layout.dart';
 import 'package:cards/widgets/buttons/my_button_rectangle.dart';
+import 'package:cards/widgets/text/app_text.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -55,29 +55,28 @@ void main() {
     expect(label.textAlign, TextAlign.start);
   });
 
-  /// Shows [button] and returns its background gradient colors.
-  Future<List<Color>> gradientOf(WidgetTester tester, Widget button) async {
+  /// Shows [button] and returns the color inside its line.
+  Future<Color?> fillOf(WidgetTester tester, Widget button) async {
     await tester.pumpWidget(MaterialApp(home: Center(child: button)));
-    final DecoratedBox box = tester.widget<DecoratedBox>(
-      find.descendant(
-        of: find.byType(MyButtonRectangle),
-        matching: find.byType(DecoratedBox),
-      ),
-    );
-    return ((box.decoration as ShapeDecoration).gradient! as LinearGradient)
-        .colors;
+    return tester
+        .widget<Material>(
+          find.descendant(
+            of: find.byType(MyButtonRectangle),
+            matching: find.byType(Material),
+          ),
+        )
+        .color;
   }
 
   testWidgets('a disabled button turns grey and dims its label', (
     WidgetTester tester,
   ) async {
-    final List<Color> colors = await gradientOf(
-      tester,
-      const MyButtonRectangle.primary(onTap: null, child: Text('Off')),
-    );
     expect(
-      colors.first,
-      AppTheme.buttonDisabledTop.withAlpha(ConstLayout.alphaFull),
+      await fillOf(
+        tester,
+        const MyButtonRectangle.primary(onTap: null, child: Text('Off')),
+      ),
+      AppTheme.buttonDisabled,
     );
     final Opacity label = tester.widget<Opacity>(
       find.ancestor(of: find.text('Off'), matching: find.byType(Opacity)),
@@ -85,29 +84,46 @@ void main() {
     expect(label.opacity, ConstAnimation.disabledOpacity);
   });
 
-  testWidgets('secondary is an outline, info keeps the blue fill', (
+  testWidgets('secondary is only a line, info keeps the blue fill', (
     WidgetTester tester,
   ) async {
-    final List<Color> secondary = await gradientOf(
-      tester,
-      MyButtonRectangle.secondary(onTap: () {}, child: const Text('S')),
-    );
     expect(
-      secondary.every(
-        (Color color) =>
-            (color.a * 255).round() == ConstAnimation.buttonOutlineFillAlpha,
+      await fillOf(
+        tester,
+        MyButtonRectangle.secondary(onTap: () {}, child: const Text('S')),
       ),
-      isTrue,
-    );
-
-    final List<Color> info = await gradientOf(
-      tester,
-      MyButtonRectangle.info(onTap: () {}, child: const Text('I')),
+      Colors.transparent,
     );
     expect(
-      info.first,
-      AppTheme.buttonInfoTop.withAlpha(ConstAnimation.buttonGradientAlpha),
+      await fillOf(
+        tester,
+        MyButtonRectangle.info(onTap: () {}, child: const Text('I')),
+      ),
+      AppTheme.buttonInfo,
     );
+  });
+
+  testWidgets('a label on yellow paint turns dark', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.theme,
+        home: Column(
+          children: [
+            MyButtonRectangle.primary(
+              onTap: () {},
+              child: const TextLabel('Painted'),
+            ),
+            MyButtonRectangle(onTap: () {}, child: const TextLabel('Felt')),
+          ],
+        ),
+      ),
+    );
+    Color? colorOf(String text) =>
+        tester.widget<Text>(find.text(text)).style?.color;
+    expect(colorOf('Painted'), AppTheme.onPaint);
+    expect(colorOf('Felt'), AppTheme.cream);
   });
 
   testWidgets('menu buttons show a chevron unless they perform an action', (

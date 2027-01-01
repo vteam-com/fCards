@@ -25,14 +25,14 @@ void main() {
       final TextStyle style = await _styleOf(tester, entry.key);
       expect(style.fontSize, entry.value.size);
       expect(style.fontWeight, entry.value.weight);
-      expect(style.fontFamily, AppTheme.fontFamily);
+      expect(style.fontFamily, entry.value.fontFamily);
     }
   });
 
   test('the five shapes keep their sizes', () {
     expect(
       TextShape.values.map((TextShape shape) => shape.size).toList(),
-      <double>[30, 26, 22, 18, 14],
+      <double>[34, 26, 20, 18, 16],
     );
   });
 
@@ -55,11 +55,11 @@ void main() {
     }
   });
 
-  test('every text color keeps WCAG AA contrast on the tinted table', () {
+  test('every text color keeps WCAG AA contrast on the felt', () {
     final ColorScheme colorScheme = AppTheme.theme.colorScheme;
     for (final TextColor color in TextColor.values) {
       expect(
-        contrastOnTintedTable(color.resolve(colorScheme)),
+        contrastOnFelt(color.resolve(colorScheme)),
         greaterThanOrEqualTo(4.5),
         reason: '${color.name} on the table top',
       );

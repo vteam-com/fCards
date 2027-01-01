@@ -1144,12 +1144,6 @@ abstract class AppLocalizations {
   /// **'No score sheet found for that table name.'**
   String get scoreSheetNotFound;
 
-  /// No description provided for @selectAStatus.
-  ///
-  /// In en, this message translates to:
-  /// **'Select a status'**
-  String get selectAStatus;
-
   /// No description provided for @selectTableToJoin.
   ///
   /// In en, this message translates to:
@@ -1371,6 +1365,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You are done.'**
   String get youAreDone;
+
+  /// No description provided for @pileDiscard.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get pileDiscard;
+
+  /// No description provided for @pileDraw.
+  ///
+  /// In en, this message translates to:
+  /// **'Draw'**
+  String get pileDraw;
+
+  /// No description provided for @statusLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get statusLabel;
 
   /// No description provided for @yourTurn.
   ///

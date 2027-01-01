@@ -3,11 +3,8 @@
 import 'package:cards/models/app/constants_layout.dart';
 import 'package:cards/widgets/buttons/my_button.dart';
 
-/// A custom circular glass-like button with blur and ripple effects.
-///
-/// This widget displays a circular button with a glassmorphic (frosted glass) appearance,
-/// including a blurred background, border, gradient, and ripple effect on tap.
-/// The child widget is centered inside the button.
+/// A circular button painted on the table, with a ripple on tap. The child
+/// widget is centered inside it.
 class MyButtonRound extends MyButton {
   /// Creates a [MyButtonRound].
   ///

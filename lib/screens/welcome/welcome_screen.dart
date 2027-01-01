@@ -9,14 +9,16 @@ import 'package:cards/models/game/score_session.dart';
 import 'package:cards/models/game/score_session_service.dart';
 import 'package:cards/models/game/table_service.dart';
 import 'package:cards/utils/logger.dart';
+import 'package:cards/widgets/buttons/menu_row.dart';
 import 'package:cards/widgets/buttons/my_button_rectangle.dart';
-import 'package:cards/widgets/helpers/app_divider.dart';
 import 'package:cards/widgets/helpers/centered_scroll_view.dart';
 import 'package:cards/widgets/helpers/google_mark_icon.dart';
 import 'package:cards/widgets/helpers/guest_name_dialog.dart';
 import 'package:cards/widgets/helpers/name_entry_dialog.dart';
 import 'package:cards/widgets/helpers/screen.dart';
 import 'package:cards/widgets/helpers/sign_in_benefits.dart';
+import 'package:cards/widgets/table/suit_icon.dart';
+import 'package:cards/widgets/table/table_title.dart';
 import 'package:cards/widgets/text/app_text.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
@@ -91,7 +93,8 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
         }
       },
       child: Screen(
-        title: localizations.appTitle,
+        // The first steps show the name on the table instead.
+        title: _isPlayModeDetailStep ? localizations.appTitle : '',
         isWaiting: _step == _WelcomeStep.loading || _isBusy,
         showVersion: true,
         // The detail steps go back to the play mode choice.
@@ -133,6 +136,8 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
+        TableTitle(localizations.appTitle),
+        SizedBox(height: ConstLayout.sizeL),
         _buildStepHeader(
           title: localizations.identityFirstTitle,
           subtitle: localizations.identityFirstSubtitle,
@@ -157,15 +162,14 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
         ],
         SizedBox(height: ConstLayout.sizeM),
         const SignInBenefits(),
-        const AppDivider(),
-        MyButtonRectangle.menu(
+        SizedBox(height: ConstLayout.sizeM),
+        MenuRow(
           key: const Key('welcome.playAsGuest'),
           label: localizations.playAsGuest,
           icon: Icons.person_outline,
           subLabel: localizations.playAsGuestHint,
           onTap: _playAsGuest,
         ),
-        SizedBox(height: ConstLayout.sizeM),
         TextBody(
           localizations.identityChangeableLater,
           align: TextAlign.center,
@@ -194,7 +198,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
               child: Center(child: leading),
             ),
             SizedBox(width: ConstLayout.sizeM),
-            Expanded(child: TextTitle(label)),
+            Expanded(child: TextTitle(label, align: TextAlign.start)),
           ],
         ),
       ),
@@ -247,12 +251,12 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
       mainAxisAlignment: MainAxisAlignment.center,
       spacing: ConstLayout.sizeL,
       children: [
+        TableTitle(localizations.appTitle),
         _buildStepHeader(title: localizations.playModeTitle),
-
         MyButtonRectangle.menu(
           key: const Key('welcome.playOnline'),
           label: localizations.playOnline,
-          icon: Icons.devices,
+          leading: const SuitIcon(Suit.spade, size: ConstLayout.iconM),
           subLabel: localizations.playOnlineHint,
           onTap: () => _showStep(_WelcomeStep.playOnline),
         ),
@@ -260,26 +264,30 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
         MyButtonRectangle.menu(
           key: const Key('welcome.playInPerson'),
           label: localizations.playInPerson,
-          icon: Icons.groups,
+          leading: const SuitIcon(Suit.heart, size: ConstLayout.iconM),
           subLabel: localizations.playInPersonHint,
           onTap: () => _showStep(_WelcomeStep.playInPerson),
         ),
-        const AppDivider(),
-        MyButtonRectangle.menu(
-          key: const Key('welcome.leaderboard'),
-          label: localizations.leaderboard,
-          icon: Icons.emoji_events,
-          subLabel: localizations.leaderboardHint,
-          onTap: () => Navigator.pushNamed(context, '/leaderboard'),
+        // The two rows belong together, so no space parts them.
+        Column(
+          children: [
+            MenuRow(
+              key: const Key('welcome.leaderboard'),
+              label: localizations.leaderboard,
+              icon: Icons.emoji_events,
+              subLabel: localizations.leaderboardHint,
+              onTap: () => Navigator.pushNamed(context, '/leaderboard'),
+            ),
+            if (guestName != null)
+              MenuRow(
+                key: const Key('welcome.guest'),
+                label: localizations.playingAs(guestName),
+                icon: Icons.person_outline,
+                subLabel: localizations.playingAsGuestHint,
+                onTap: _openGuestAccount,
+              ),
+          ],
         ),
-        if (guestName != null)
-          MyButtonRectangle.menu(
-            key: const Key('welcome.guest'),
-            label: localizations.playingAs(guestName),
-            icon: Icons.person_outline,
-            subLabel: localizations.playingAsGuestHint,
-            onTap: _openGuestAccount,
-          ),
       ],
     );
   }
@@ -320,7 +328,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
       child: Column(
         spacing: ConstLayout.sizeM,
         children: [
-          TextHero(title, align: TextAlign.center),
+          TextTitle(title, align: TextAlign.center),
           if (subtitle != null) TextBody(subtitle, align: TextAlign.center),
         ],
       ),

@@ -1,4 +1,4 @@
-import 'package:cards/models/app/constants_animation.dart';
+import 'package:cards/models/app/app_theme.dart';
 import 'package:cards/models/app/constants_layout.dart';
 import 'package:cards/widgets/text/app_text.dart';
 import 'package:material_ui/material_ui.dart';
@@ -23,15 +23,12 @@ class PlayerPill extends StatelessWidget {
   final VoidCallback? onRemove;
   @override
   Widget build(BuildContext context) {
-    final ColorScheme colorScheme = Theme.of(context).colorScheme;
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: colorScheme.surface.withAlpha(ConstLayout.alphaM),
+        color: AppTheme.feltShade,
         borderRadius: BorderRadius.circular(ConstLayout.radiusL),
         border: Border.all(
-          color: highlighted
-              ? colorScheme.tertiary
-              : Colors.white.withValues(alpha: ConstAnimation.borderOpacity),
+          color: highlighted ? AppTheme.paint : AppTheme.paintFaded,
           width: highlighted ? ConstLayout.strokeS : ConstLayout.strokeXS,
         ),
       ),

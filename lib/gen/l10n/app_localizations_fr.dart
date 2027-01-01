@@ -610,9 +610,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Aucune feuille de score trouvée pour ce nom de table.';
 
   @override
-  String get selectAStatus => 'Sélectionnez un statut';
-
-  @override
   String get selectTableToJoin => 'Sélectionnez une table';
 
   @override
@@ -726,6 +723,15 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get youAreDone => 'Vous avez terminé.';
+
+  @override
+  String get pileDiscard => 'Défausse';
+
+  @override
+  String get pileDraw => 'Pioche';
+
+  @override
+  String get statusLabel => 'Statut';
 
   @override
   String get yourTurn => 'À vous';

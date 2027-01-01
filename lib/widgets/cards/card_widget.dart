@@ -67,7 +67,7 @@ class CardWidget extends StatelessWidget {
             color: Colors.white,
             borderRadius: BorderRadius.circular(CardDimensions.borderRadius),
             border: Border.all(
-              color: Colors.black,
+              color: Colors.black26,
               width: ConstLayout.strokeXS,
             ),
           ),

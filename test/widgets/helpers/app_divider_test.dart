@@ -14,14 +14,11 @@ void main() {
       const MaterialApp(home: Scaffold(body: AppDivider())),
     );
     final Divider divider = tester.widget<Divider>(find.byType(Divider));
-    expect(divider.color, AppTheme.dividerColor);
-    expect(divider.thickness, ConstLayout.strokeXS);
+    expect(divider.color, AppTheme.paintFaded);
+    expect(divider.thickness, ConstLayout.strokeS);
   });
 
   test('stays visible on the tinted table (WCAG 3:1 for graphics)', () {
-    expect(
-      contrastOnTintedTable(AppTheme.dividerColor),
-      greaterThanOrEqualTo(3),
-    );
+    expect(contrastOnFelt(AppTheme.paintFaded), greaterThanOrEqualTo(3));
   });
 }

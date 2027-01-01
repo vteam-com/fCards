@@ -1,3 +1,4 @@
+import 'package:cards/models/app/app_theme.dart';
 import 'package:cards/models/game/backend_model.dart';
 import 'package:cards/models/game/game_model.dart';
 import 'package:cards/screens/game/game_screen.dart';
@@ -101,7 +102,7 @@ void main() {
         for (final PlayerModel player in gameModel.players)
           playerBorderColor(gameModel, player),
       ],
-      <Color>[Colors.green, Colors.green, Colors.red],
+      <Color>[AppTheme.paint, AppTheme.paint, AppTheme.alert],
     );
   });
 

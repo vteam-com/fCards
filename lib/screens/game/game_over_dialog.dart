@@ -10,13 +10,6 @@ import 'package:cards/widgets/helpers/dialog.dart';
 import 'package:cards/widgets/text/app_text.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Layout values for the game over dialog.
-class _GameOverDialogConstants {
-  /// The name column gets this many shares of the row for each share of the
-  /// other columns.
-  static const int nameColumnFlex = 2;
-}
-
 /// Displays a game over dialog with the final game results and options to play again or exit.
 /// The function sorts the players from lowest to highest score, records the win, and updates the game history. It then creates a dialog with the player stats and buttons to play again or exit the game.
 void showGameOverDialog(BuildContext context, GameModel gameModel) async {
@@ -35,7 +28,7 @@ void showGameOverDialog(BuildContext context, GameModel gameModel) async {
       width: ConstLayout.gameOverDialogWidth,
       child: Row(
         children: [
-          Expanded(flex: _GameOverDialogConstants.nameColumnFlex, child: name),
+          Expanded(child: name),
           Expanded(child: gamesWon),
           Expanded(child: score),
         ],
@@ -45,9 +38,9 @@ void showGameOverDialog(BuildContext context, GameModel gameModel) async {
 
   Widget columnHeaders(AppLocalizations localizations) {
     return resultsRow(
-      TextLabel(localizations.players),
-      TextLabel(localizations.gamesWon, align: TextAlign.center),
-      TextLabel(localizations.thisGame, align: TextAlign.end),
+      TextBody(localizations.players),
+      TextBody(localizations.gamesWon, align: TextAlign.center),
+      TextBody(localizations.thisGame, align: TextAlign.end),
     );
   }
 

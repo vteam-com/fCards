@@ -88,13 +88,13 @@ class _RenameTableDialogState extends State<RenameTableDialog> {
           width: ConstLayout.dialogButtonWidth,
           height: ConstLayout.dialogButtonHeight,
           onTap: () => Navigator.of(context).pop(),
-          child: Text(localizations.cancel),
+          child: TextLabel(localizations.cancel),
         ),
         MyButtonRectangle.primary(
           width: ConstLayout.dialogButtonWidth,
           height: ConstLayout.dialogButtonHeight,
           onTap: _submit,
-          child: Text(localizations.save),
+          child: TextLabel(localizations.save),
         ),
       ],
     );

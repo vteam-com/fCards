@@ -1,4 +1,5 @@
 import 'package:cards/gen/l10n/app_localizations.dart';
+import 'package:cards/models/app/app_theme.dart';
 import 'package:cards/models/app/constants_layout.dart';
 import 'package:cards/models/game/game_model.dart';
 import 'package:cards/widgets/cards/card_pile_widget.dart';
@@ -42,20 +43,16 @@ class PlayerZoneCtaWidget extends StatelessWidget {
               ? localizations.youAreDone
               : localizations.waitForYourTurnSmiley,
           align: TextAlign.center,
-          color: TextColor.muted,
         ),
       );
     }
-    // Only the piles scale with the zone; the guide keeps its text size and
-    // wraps in the width they leave.
+    // Only the piles scale with the zone; the guide and the names of the
+    // piles keep their text size.
     return Row(
       spacing: ConstLayout.sizeM,
       children: [
-        FittedBox(
-          child: Row(
-            children: [_buildDrawPile(context), _buildDiscardPile(context)],
-          ),
-        ),
+        _buildSpot(localizations.pileDraw, _buildDrawPile(context)),
+        _buildSpot(localizations.pileDiscard, _buildDiscardPile(context)),
         Expanded(
           child: PlayGuideText(gameModel: gameModel, player: player),
         ),
@@ -106,6 +103,35 @@ class PlayerZoneCtaWidget extends StatelessWidget {
       isDropTarget: false,
       onDragDropped: canSwap ? _dropHandler(context) : null,
       onDraw: canTake ? () => _takeCard(context, fromDiscardPile: false) : null,
+    );
+  }
+
+  /// Builds the painted place of a [pile] with its [name] under it. The name
+  /// is left out where the zone is too short to keep the cards readable.
+  Widget _buildSpot(String name, Widget pile) {
+    return LayoutBuilder(
+      builder: (BuildContext _, BoxConstraints constraints) => Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Flexible(
+            child: FittedBox(
+              child: Container(
+                padding: const EdgeInsets.all(ConstLayout.paddingM),
+                decoration: BoxDecoration(
+                  border: Border.all(
+                    color: AppTheme.paint,
+                    width: ConstLayout.strokeM,
+                  ),
+                  borderRadius: BorderRadius.circular(ConstLayout.radiusM),
+                ),
+                child: pile,
+              ),
+            ),
+          ),
+          if (constraints.maxHeight >= ConstLayout.playerZoneCTAHeight)
+            TextLabel(name, color: TextColor.accent),
+        ],
+      ),
     );
   }
 
