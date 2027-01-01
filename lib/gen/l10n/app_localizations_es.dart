@@ -177,6 +177,14 @@ class AppLocalizationsEs extends AppLocalizations {
   String get exit => 'Salir';
 
   @override
+  String get finalRound => 'Ronda final';
+
+  @override
+  String finalRoundBeat(String player) {
+    return 'Ronda final: vence a $player';
+  }
+
+  @override
   String finalRoundYouHaveToBeat(String turnText, String attacker) {
     return 'Ronda final. $turnText. Tienes que vencer a $attacker';
   }
@@ -220,6 +228,19 @@ class AppLocalizationsEs extends AppLocalizations {
   String get googleSignInFailed => 'Fallo el inicio de sesion con Google.';
 
   @override
+  String get guideDraw => 'Roba una carta de uno de los montones';
+
+  @override
+  String get guideFlip => 'Da la vuelta a una de tus cartas ocultas';
+
+  @override
+  String get guideSwap => 'Cámbiala por una de tus cartas';
+
+  @override
+  String get guideSwapOrDiscard =>
+      'Cámbiala por una de tus cartas o descártala';
+
+  @override
   String get identityChangeableLater => 'Puedes cambiar esto mas tarde';
 
   @override
@@ -249,7 +270,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get instructionsSkyjo =>
-      '- Intenta conseguir la puntuacion mas baja.\n- Elige una carta del mazo o del descarte.\n- Intercambia la carta elegida con una carta de tu cuadrícula de 4x3, o descartala y da la vuelta a una de tus cartas boca abajo.\n- Cuando 3 cartas del mismo valor se alinean en una columna, se mueven a la pila de descarte.\n- El primer jugador que revele todas sus cartas desafia al resto y afirma tener la puntuacion mas baja.\n\n\nMas informacion [Skyjo](https://www.geekyhobbies.com/how-to-play-skyjo-card-game-rules-and-instructions/)';
+      '- Intenta conseguir la puntuacion mas baja.\n- Elige una carta del mazo o del descarte.\n- Intercambia la carta elegida con una carta de tu cuadrícula de 4x3, o descartala y da la vuelta a una de tus cartas boca abajo.\n- Cuando 3 cartas del mismo valor se alinean en una columna, se mueven a la pila de descarte.\n- El primer jugador que revele todas sus cartas desafia al resto y afirma tener la puntuacion mas baja.\n- Si otra persona consigue una puntuacion igual o menor, el retador duplica sus puntos.\n\n\nMas informacion [Skyjo](https://www.geekyhobbies.com/how-to-play-skyjo-card-game-rules-and-instructions/)';
 
   @override
   String get invitePlayerWithQr => 'Invitar a un jugador con QR';
@@ -680,25 +701,4 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get yourTurn => 'Tu turno';
-
-  @override
-  String get guideDraw => 'Roba una carta de uno de los montones';
-
-  @override
-  String get guideSwapOrDiscard =>
-      'Cámbiala por una de tus cartas o descártala';
-
-  @override
-  String get guideSwap => 'Cámbiala por una de tus cartas';
-
-  @override
-  String get guideFlip => 'Da la vuelta a una de tus cartas ocultas';
-
-  @override
-  String get finalRound => 'Ronda final';
-
-  @override
-  String finalRoundBeat(String player) {
-    return 'Ronda final: vence a $player';
-  }
 }

@@ -104,4 +104,79 @@ void main() {
       <Color>[Colors.green, Colors.green, Colors.red],
     );
   });
+
+  group('the player who starts the final round', () {
+    for (final (
+          String outcome,
+          List<int> dealt,
+          List<int> scores,
+          List<String> winners,
+        )
+        in <(String, List<int>, List<int>, List<String>)>[
+          (
+            'keeps their points when they beat everyone',
+            <int>[9, 4, 7],
+            <int>[9, 4, 7],
+            <String>['SUE'],
+          ),
+          (
+            'doubles their points when someone beats them',
+            <int>[9, 6, 5],
+            <int>[9, 12, 5],
+            <String>['TOM'],
+          ),
+          (
+            'doubles their points when they only tie for the lowest',
+            <int>[9, 6, 6],
+            <int>[9, 12, 6],
+            <String>['TOM'],
+          ),
+          (
+            'never gains from doubling points below zero',
+            <int>[9, -2, -2],
+            <int>[9, -2, -2],
+            <String>['SUE', 'TOM'],
+          ),
+        ]) {
+      test(outcome, () {
+        final GameModel gameModel = newTestGame(
+          names: <String>['BOB', 'SUE', 'TOM'],
+        );
+        _dealScores(gameModel, dealt);
+        gameModel.playerIdAttacking = 1;
+        expect(gameModel.players.map(gameModel.scoreOf), dealt);
+
+        gameModel.gameState = GameStates.gameOver;
+        expect(gameModel.players.map(gameModel.scoreOf), scores);
+        expect(_winnerNames(gameModel), winners);
+
+        // Sorting the results keeps the penalty on the same player.
+        gameModel.sortPlayersByScore();
+        expect(
+          gameModel.players.map(gameModel.scoreOf),
+          List<int>.of(scores)..sort(),
+        );
+        expect(_winnerNames(gameModel), unorderedEquals(winners));
+      });
+    }
+
+    testWidgets('sees the doubled points in the results', (
+      WidgetTester tester,
+    ) async {
+      setScreen(tester, const Size(820, 1000));
+      final GameModel gameModel = newTestGame();
+      _dealScores(gameModel, <int>[21, 20]);
+      await _pumpGame(tester, gameModel);
+
+      gameModel.playerIdAttacking = 0;
+      gameModel.gameState = GameStates.gameOver;
+      await settle(tester);
+
+      expect(
+        find.descendant(of: find.byType(Dialog), matching: find.text('42')),
+        findsOneWidget,
+      );
+      expect(_winnerNames(gameModel), <String>['SUE']);
+    });
+  });
 }

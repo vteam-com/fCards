@@ -394,6 +394,18 @@ abstract class AppLocalizations {
   /// **'Exit'**
   String get exit;
 
+  /// No description provided for @finalRound.
+  ///
+  /// In en, this message translates to:
+  /// **'Final round'**
+  String get finalRound;
+
+  /// No description provided for @finalRoundBeat.
+  ///
+  /// In en, this message translates to:
+  /// **'Final round: beat {player}'**
+  String finalRoundBeat(String player);
+
   /// No description provided for @finalRoundYouHaveToBeat.
   ///
   /// In en, this message translates to:
@@ -472,6 +484,30 @@ abstract class AppLocalizations {
   /// **'Google sign-in failed.'**
   String get googleSignInFailed;
 
+  /// No description provided for @guideDraw.
+  ///
+  /// In en, this message translates to:
+  /// **'Draw a card from either pile'**
+  String get guideDraw;
+
+  /// No description provided for @guideFlip.
+  ///
+  /// In en, this message translates to:
+  /// **'Flip one of your hidden cards'**
+  String get guideFlip;
+
+  /// No description provided for @guideSwap.
+  ///
+  /// In en, this message translates to:
+  /// **'Swap it with one of your cards'**
+  String get guideSwap;
+
+  /// No description provided for @guideSwapOrDiscard.
+  ///
+  /// In en, this message translates to:
+  /// **'Swap it with one of your cards, or discard it'**
+  String get guideSwapOrDiscard;
+
   /// No description provided for @identityChangeableLater.
   ///
   /// In en, this message translates to:
@@ -529,7 +565,7 @@ abstract class AppLocalizations {
   /// No description provided for @instructionsSkyjo.
   ///
   /// In en, this message translates to:
-  /// **'- Aim for the lowest score.\n- Choose a card from either the Deck or Discard pile.\n- Swap the chosen card with a card in your 4x3 grid, or discard it and flip over one of your face-down cards.\n- When 3 cards of the same rank are lined up in a column they are moved to the discard pile.\n- The first player to reveal all their cards challenges others, claiming the lowest score.\n\n\nLearn more [Skyjo](https://www.geekyhobbies.com/how-to-play-skyjo-card-game-rules-and-instructions/)'**
+  /// **'- Aim for the lowest score.\n- Choose a card from either the Deck or Discard pile.\n- Swap the chosen card with a card in your 4x3 grid, or discard it and flip over one of your face-down cards.\n- When 3 cards of the same rank are lined up in a column they are moved to the discard pile.\n- The first player to reveal all their cards challenges others, claiming the lowest score.\n- If someone else has an equal or lower score, the challenger doubles their points!\n\n\nLearn more [Skyjo](https://www.geekyhobbies.com/how-to-play-skyjo-card-game-rules-and-instructions/)'**
   String get instructionsSkyjo;
 
   /// No description provided for @invitePlayerWithQr.
@@ -1281,42 +1317,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your turn'**
   String get yourTurn;
-
-  /// No description provided for @guideDraw.
-  ///
-  /// In en, this message translates to:
-  /// **'Draw a card from either pile'**
-  String get guideDraw;
-
-  /// No description provided for @guideSwapOrDiscard.
-  ///
-  /// In en, this message translates to:
-  /// **'Swap it with one of your cards, or discard it'**
-  String get guideSwapOrDiscard;
-
-  /// No description provided for @guideSwap.
-  ///
-  /// In en, this message translates to:
-  /// **'Swap it with one of your cards'**
-  String get guideSwap;
-
-  /// No description provided for @guideFlip.
-  ///
-  /// In en, this message translates to:
-  /// **'Flip one of your hidden cards'**
-  String get guideFlip;
-
-  /// No description provided for @finalRound.
-  ///
-  /// In en, this message translates to:
-  /// **'Final round'**
-  String get finalRound;
-
-  /// No description provided for @finalRoundBeat.
-  ///
-  /// In en, this message translates to:
-  /// **'Final round: beat {player}'**
-  String finalRoundBeat(String player);
 }
 
 class _AppLocalizationsDelegate

@@ -176,6 +176,14 @@ class AppLocalizationsPt extends AppLocalizations {
   String get exit => 'Sair';
 
   @override
+  String get finalRound => 'Rodada final';
+
+  @override
+  String finalRoundBeat(String player) {
+    return 'Rodada final: vença $player';
+  }
+
+  @override
   String finalRoundYouHaveToBeat(String turnText, String attacker) {
     return 'Ronda final. $turnText. Tem de vencer $attacker';
   }
@@ -219,6 +227,19 @@ class AppLocalizationsPt extends AppLocalizations {
   String get googleSignInFailed => 'Falha ao iniciar sessao com Google.';
 
   @override
+  String get guideDraw => 'Tire uma carta de uma das pilhas';
+
+  @override
+  String get guideFlip => 'Vire uma das suas cartas escondidas';
+
+  @override
+  String get guideSwap => 'Troque-a por uma das suas cartas';
+
+  @override
+  String get guideSwapOrDiscard =>
+      'Troque-a por uma das suas cartas ou descarte-a';
+
+  @override
   String get identityChangeableLater => 'Podes alterar isto mais tarde';
 
   @override
@@ -248,7 +269,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get instructionsSkyjo =>
-      '- Tenta obter a pontuacao mais baixa.\n- Escolhe uma carta do baralho ou do descarte.\n- Troca a carta escolhida por uma carta da tua grelha 4x3, ou descarta-a e vira uma das tuas cartas viradas para baixo.\n- Quando 3 cartas do mesmo valor se alinham numa coluna, sao movidas para a pilha de descarte.\n- O primeiro jogador a revelar todas as suas cartas desafia os outros e afirma ter a pontuacao mais baixa.\n\n\nSaber mais [Skyjo](https://www.geekyhobbies.com/how-to-play-skyjo-card-game-rules-and-instructions/)';
+      '- Tenta obter a pontuacao mais baixa.\n- Escolhe uma carta do baralho ou do descarte.\n- Troca a carta escolhida por uma carta da tua grelha 4x3, ou descarta-a e vira uma das tuas cartas viradas para baixo.\n- Quando 3 cartas do mesmo valor se alinham numa coluna, sao movidas para a pilha de descarte.\n- O primeiro jogador a revelar todas as suas cartas desafia os outros e afirma ter a pontuacao mais baixa.\n- Se outra pessoa obtiver uma pontuacao igual ou inferior, o desafiante duplica os seus pontos.\n\n\nSaber mais [Skyjo](https://www.geekyhobbies.com/how-to-play-skyjo-card-game-rules-and-instructions/)';
 
   @override
   String get invitePlayerWithQr => 'Convidar jogador com QR';
@@ -676,27 +697,6 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get yourTurn => 'Sua vez';
-
-  @override
-  String get guideDraw => 'Tire uma carta de uma das pilhas';
-
-  @override
-  String get guideSwapOrDiscard =>
-      'Troque-a por uma das suas cartas ou descarte-a';
-
-  @override
-  String get guideSwap => 'Troque-a por uma das suas cartas';
-
-  @override
-  String get guideFlip => 'Vire uma das suas cartas escondidas';
-
-  @override
-  String get finalRound => 'Rodada final';
-
-  @override
-  String finalRoundBeat(String player) {
-    return 'Rodada final: vença $player';
-  }
 }
 
 /// The translations for Portuguese, as used in Portugal (`pt_PT`).
@@ -870,6 +870,14 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   String get exit => 'Sair';
 
   @override
+  String get finalRound => 'Ronda final';
+
+  @override
+  String finalRoundBeat(String player) {
+    return 'Ronda final: vence $player';
+  }
+
+  @override
   String finalRoundYouHaveToBeat(String turnText, String attacker) {
     return 'Ronda final. $turnText. Tem de vencer $attacker';
   }
@@ -913,6 +921,19 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   String get googleSignInFailed => 'Falha ao iniciar sessao com Google.';
 
   @override
+  String get guideDraw => 'Tira uma carta de um dos montes';
+
+  @override
+  String get guideFlip => 'Vira uma das tuas cartas escondidas';
+
+  @override
+  String get guideSwap => 'Troca-a por uma das tuas cartas';
+
+  @override
+  String get guideSwapOrDiscard =>
+      'Troca-a por uma das tuas cartas ou descarta-a';
+
+  @override
   String get identityChangeableLater => 'Podes alterar isto mais tarde';
 
   @override
@@ -942,7 +963,7 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get instructionsSkyjo =>
-      '- Tenta obter a pontuacao mais baixa.\n- Escolhe uma carta do baralho ou do descarte.\n- Troca a carta escolhida por uma carta da tua grelha 4x3, ou descarta-a e vira uma das tuas cartas viradas para baixo.\n- Quando 3 cartas do mesmo valor se alinham numa coluna, sao movidas para a pilha de descarte.\n- O primeiro jogador a revelar todas as suas cartas desafia os outros e afirma ter a pontuacao mais baixa.\n\n\nSaber mais [Skyjo](https://www.geekyhobbies.com/how-to-play-skyjo-card-game-rules-and-instructions/)';
+      '- Tenta obter a pontuacao mais baixa.\n- Escolhe uma carta do baralho ou do descarte.\n- Troca a carta escolhida por uma carta da tua grelha 4x3, ou descarta-a e vira uma das tuas cartas viradas para baixo.\n- Quando 3 cartas do mesmo valor se alinham numa coluna, sao movidas para a pilha de descarte.\n- O primeiro jogador a revelar todas as suas cartas desafia os outros e afirma ter a pontuacao mais baixa.\n- Se outra pessoa obtiver uma pontuacao igual ou inferior, o desafiante duplica os seus pontos.\n\n\nSaber mais [Skyjo](https://www.geekyhobbies.com/how-to-play-skyjo-card-game-rules-and-instructions/)';
 
   @override
   String get invitePlayerWithQr => 'Convidar jogador com QR';
@@ -1370,25 +1391,4 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get yourTurn => 'A tua vez';
-
-  @override
-  String get guideDraw => 'Tira uma carta de um dos montes';
-
-  @override
-  String get guideSwapOrDiscard =>
-      'Troca-a por uma das tuas cartas ou descarta-a';
-
-  @override
-  String get guideSwap => 'Troca-a por uma das tuas cartas';
-
-  @override
-  String get guideFlip => 'Vira uma das tuas cartas escondidas';
-
-  @override
-  String get finalRound => 'Ronda final';
-
-  @override
-  String finalRoundBeat(String player) {
-    return 'Ronda final: vence $player';
-  }
 }

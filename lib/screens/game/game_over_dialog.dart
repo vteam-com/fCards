@@ -20,10 +20,7 @@ class _GameOverDialogConstants {
 /// Displays a game over dialog with the final game results and options to play again or exit.
 /// The function sorts the players from lowest to highest score, records the win, and updates the game history. It then creates a dialog with the player stats and buttons to play again or exit the game.
 void showGameOverDialog(BuildContext context, GameModel gameModel) async {
-  // sort from lowest to hightest score
-  gameModel.players.sort(
-    (a, b) => a.sumOfRevealedCards.compareTo(b.sumOfRevealedCards),
-  );
+  gameModel.sortPlayersByScore();
 
   await _recordLeaderboardResult(gameModel);
 
@@ -61,7 +58,7 @@ void showGameOverDialog(BuildContext context, GameModel gameModel) async {
         gameModel.getWinsForPlayerName(player.name).length.toString(),
         align: TextAlign.center,
       ),
-      TextTitle(player.sumOfRevealedCards.toString(), align: TextAlign.end),
+      TextTitle(gameModel.scoreOf(player).toString(), align: TextAlign.end),
     );
   }
 
@@ -118,9 +115,7 @@ Future<void> _recordLeaderboardResult(GameModel gameModel) async {
         ? DateTime.now()
         : gameModel.endedOn,
     names: names,
-    scores: gameModel.players
-        .map((PlayerModel player) => player.sumOfRevealedCards)
-        .toList(),
+    scores: gameModel.players.map(gameModel.scoreOf).toList(),
     userIds: names
         .map(
           (String name) =>

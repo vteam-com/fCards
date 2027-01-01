@@ -174,6 +174,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get exit => 'Exit';
 
   @override
+  String get finalRound => 'Final round';
+
+  @override
+  String finalRoundBeat(String player) {
+    return 'Final round: beat $player';
+  }
+
+  @override
   String finalRoundYouHaveToBeat(String turnText, String attacker) {
     return 'Final Round. $turnText. You have to beat $attacker';
   }
@@ -217,6 +225,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get googleSignInFailed => 'Google sign-in failed.';
 
   @override
+  String get guideDraw => 'Draw a card from either pile';
+
+  @override
+  String get guideFlip => 'Flip one of your hidden cards';
+
+  @override
+  String get guideSwap => 'Swap it with one of your cards';
+
+  @override
+  String get guideSwapOrDiscard =>
+      'Swap it with one of your cards, or discard it';
+
+  @override
   String get identityChangeableLater => 'You can change this later';
 
   @override
@@ -246,7 +267,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get instructionsSkyjo =>
-      '- Aim for the lowest score.\n- Choose a card from either the Deck or Discard pile.\n- Swap the chosen card with a card in your 4x3 grid, or discard it and flip over one of your face-down cards.\n- When 3 cards of the same rank are lined up in a column they are moved to the discard pile.\n- The first player to reveal all their cards challenges others, claiming the lowest score.\n\n\nLearn more [Skyjo](https://www.geekyhobbies.com/how-to-play-skyjo-card-game-rules-and-instructions/)';
+      '- Aim for the lowest score.\n- Choose a card from either the Deck or Discard pile.\n- Swap the chosen card with a card in your 4x3 grid, or discard it and flip over one of your face-down cards.\n- When 3 cards of the same rank are lined up in a column they are moved to the discard pile.\n- The first player to reveal all their cards challenges others, claiming the lowest score.\n- If someone else has an equal or lower score, the challenger doubles their points!\n\n\nLearn more [Skyjo](https://www.geekyhobbies.com/how-to-play-skyjo-card-game-rules-and-instructions/)';
 
   @override
   String get invitePlayerWithQr => 'Invite a player with QR';
@@ -668,25 +689,4 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get yourTurn => 'Your turn';
-
-  @override
-  String get guideDraw => 'Draw a card from either pile';
-
-  @override
-  String get guideSwapOrDiscard =>
-      'Swap it with one of your cards, or discard it';
-
-  @override
-  String get guideSwap => 'Swap it with one of your cards';
-
-  @override
-  String get guideFlip => 'Flip one of your hidden cards';
-
-  @override
-  String get finalRound => 'Final round';
-
-  @override
-  String finalRoundBeat(String player) {
-    return 'Final round: beat $player';
-  }
 }

@@ -116,7 +116,7 @@ class PlayerZoneWidget extends StatelessWidget {
           onStatusChanged: (PlayerStatus newStatus) {
             gameModel.updatePlayerStatus(player, newStatus);
           },
-          sumOfRevealedCards: player.sumOfRevealedCards,
+          sumOfRevealedCards: gameModel.scoreOf(player),
           action: headerAction,
         ),
 

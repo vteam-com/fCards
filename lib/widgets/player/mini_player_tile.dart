@@ -55,7 +55,7 @@ class MiniPlayerTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final AppLocalizations localizations = AppLocalizations.of(context);
     final ThemeData theme = Theme.of(context);
-    final String points = player.sumOfRevealedCards.toString();
+    final String points = gameModel.scoreOf(player).toString();
     final Color borderColor = _isPlaying
         ? Colors.yellow
         : playerBorderColor(gameModel, player);

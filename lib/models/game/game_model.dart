@@ -104,7 +104,7 @@ class GameModel with ChangeNotifier {
   /// The index of the player currently playing.
   int playerIdPlaying = 0;
 
-  /// The index of the player being attacked in the final turn. -1 if not the final turn.
+  /// The index of the player who started the final turn. -1 if not the final turn.
   int playerIdAttacking = -1;
 
   /// Whether the game is in the final turn.
@@ -214,7 +214,7 @@ class GameModel with ChangeNotifier {
   /// [json] should contain:
   /// - 'deck': JSON object representing the deck state
   /// - 'playerIdPlaying': index of active player
-  /// - 'playerIdAttacking': index of player being attacked (-1 if not in final turn)
+  /// - 'playerIdAttacking': index of the player who started the final turn (-1 if not in final turn)
   /// - 'state': string representation of game state
   /// - 'gameStartedAt': host start time, shared so every device uses one game id
   void _loadGameState(Map<String, dynamic> json) {
@@ -292,7 +292,7 @@ class GameModel with ChangeNotifier {
   /// - 'players': array of player JSON objects
   /// - 'deck': deck JSON object
   /// - 'playerIdPlaying': active player index
-  /// - 'playerIdAttacking': attacked player index
+  /// - 'playerIdAttacking': index of the player who started the final turn
   /// - 'state': game state string
   void fromJson(Map<String, dynamic> json) {
     _loadPlayers(json['players'] ?? []);
@@ -333,7 +333,7 @@ class GameModel with ChangeNotifier {
   /// - `deck`: a JSON object representing the game deck
   /// - `invitees`: a list of player names
   /// - `playerIdPlaying`: the index of the player currently playing
-  /// - `playerIdAttacking`: the index of the player being attacked in the final turn, or -1 if not the final turn
+  /// - `playerIdAttacking`: the index of the player who started the final turn, or -1 if not the final turn
   /// - `state`: the current state of the game as a string
   Map<String, dynamic> toJson() {
     return {
@@ -681,10 +681,53 @@ class GameModel with ChangeNotifier {
   /// Every player who ties for the lowest score wins, as on the leaderboards.
   bool isWinner(PlayerModel player) =>
       gameState == GameStates.gameOver &&
-      players.every(
-        (PlayerModel other) =>
-            player.sumOfRevealedCards <= other.sumOfRevealedCards,
+      players.every((PlayerModel other) => scoreOf(player) <= scoreOf(other));
+
+  /// Multiplies the attacker's points when they fail to beat everyone.
+  static const int _failedAttackMultiplier = 2;
+
+  /// The points [player] has now, or finished with once the game is over.
+  ///
+  /// The attacker, who started the final round, must end below every other
+  /// player. If anyone ties or beats them, the attacker's points double.
+  /// Points of zero or less stay as they are, because doubling them would
+  /// not be a penalty.
+  int scoreOf(PlayerModel player) {
+    final int points = player.sumOfRevealedCards;
+    final bool isFailedAttack =
+        gameState == GameStates.gameOver &&
+        points > 0 &&
+        identical(player, _attacker) &&
+        players.any(
+          (PlayerModel other) =>
+              !identical(other, player) && other.sumOfRevealedCards <= points,
+        );
+    return isFailedAttack ? points * _failedAttackMultiplier : points;
+  }
+
+  /// The player who started the final round, if it has started.
+  PlayerModel? get _attacker =>
+      playerIdAttacking >= 0 && playerIdAttacking < players.length
+      ? players[playerIdAttacking]
+      : null;
+
+  /// Sorts the players from the lowest to the highest score, and keeps
+  /// [playerIdAttacking] on the same player.
+  void sortPlayersByScore() {
+    final PlayerModel? attacker = _attacker;
+    final Map<PlayerModel, int> scores = Map<PlayerModel, int>.identity();
+    for (final PlayerModel player in players) {
+      scores[player] = scoreOf(player);
+    }
+    players.sort(
+      (PlayerModel a, PlayerModel b) => scores[a]!.compareTo(scores[b]!),
+    );
+    if (attacker != null) {
+      playerIdAttacking = players.indexWhere(
+        (PlayerModel player) => identical(player, attacker),
       );
+    }
+  }
 
   /// Evaluates the current player's hand based on the game style.
   ///

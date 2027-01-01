@@ -174,6 +174,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get exit => 'Quitter';
 
   @override
+  String get finalRound => 'Dernier tour';
+
+  @override
+  String finalRoundBeat(String player) {
+    return 'Dernier tour : battez $player';
+  }
+
+  @override
   String finalRoundYouHaveToBeat(String turnText, String attacker) {
     return 'Dernier tour. $turnText. Vous devez battre $attacker';
   }
@@ -217,6 +225,19 @@ class AppLocalizationsFr extends AppLocalizations {
   String get googleSignInFailed => 'Échec de la connexion Google.';
 
   @override
+  String get guideDraw => 'Piochez une carte dans l\'une des piles';
+
+  @override
+  String get guideFlip => 'Retournez une de vos cartes cachées';
+
+  @override
+  String get guideSwap => 'Échangez-la avec une de vos cartes';
+
+  @override
+  String get guideSwapOrDiscard =>
+      'Échangez-la avec une de vos cartes ou défaussez-la';
+
+  @override
   String get identityChangeableLater => 'Vous pouvez changer ça plus tard';
 
   @override
@@ -246,7 +267,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get instructionsSkyjo =>
-      '- Visez le score le plus bas.\n- Choisissez une carte depuis le paquet ou la défausse.\n- Échangez la carte choisie avec une carte de votre grille 4x3, ou défaussez-la et retournez une de vos cartes cachées.\n- Quand 3 cartes de même rang sont alignées dans une colonne, elles sont déplacées vers la défausse.\n- Le premier joueur à révéler toutes ses cartes défie les autres et revendique le meilleur score.\n\n\nEn savoir plus [Skyjo](https://www.geekyhobbies.com/how-to-play-skyjo-card-game-rules-and-instructions/)';
+      '- Visez le score le plus bas.\n- Choisissez une carte depuis le paquet ou la défausse.\n- Échangez la carte choisie avec une carte de votre grille 4x3, ou défaussez-la et retournez une de vos cartes cachées.\n- Quand 3 cartes de même rang sont alignées dans une colonne, elles sont déplacées vers la défausse.\n- Le premier joueur à révéler toutes ses cartes défie les autres et revendique le meilleur score.\n- Si quelqu\'un obtient un score égal ou inférieur, le challenger double ses points !\n\n\nEn savoir plus [Skyjo](https://www.geekyhobbies.com/how-to-play-skyjo-card-game-rules-and-instructions/)';
 
   @override
   String get invitePlayerWithQr => 'Inviter un joueur avec QR';
@@ -675,25 +696,4 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get yourTurn => 'À vous';
-
-  @override
-  String get guideDraw => 'Piochez une carte dans l\'une des piles';
-
-  @override
-  String get guideSwapOrDiscard =>
-      'Échangez-la avec une de vos cartes ou défaussez-la';
-
-  @override
-  String get guideSwap => 'Échangez-la avec une de vos cartes';
-
-  @override
-  String get guideFlip => 'Retournez une de vos cartes cachées';
-
-  @override
-  String get finalRound => 'Dernier tour';
-
-  @override
-  String finalRoundBeat(String player) {
-    return 'Dernier tour : battez $player';
-  }
 }
