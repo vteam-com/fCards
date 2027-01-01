@@ -651,9 +651,9 @@ class _GolfScoreScreenState extends State<GolfScoreScreen>
       }
 
       if (key == LogicalKeyboardKey.backspace) {
-        _handleKeyPress('⇐', model);
+        _handleKeyPress(keyBackspace, model);
       } else if (key == LogicalKeyboardKey.minus) {
-        _handleKeyPress('−', model);
+        _handleKeyPress(keyChangeSign, model);
       } else if (key.keyLabel.length == 1) {
         final keyLabel = key.keyLabel;
         if (RegExp(r'^[0-9]$').hasMatch(keyLabel)) {

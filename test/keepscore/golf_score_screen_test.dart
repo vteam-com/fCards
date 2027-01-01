@@ -8,6 +8,7 @@ import 'package:cards/models/game/score_sheet_setup.dart';
 import 'package:cards/models/game/table_service.dart';
 import 'package:cards/screens/keepscore/golf_score_screen.dart';
 import 'package:cards/widgets/helpers/input_keyboard.dart';
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -76,6 +77,31 @@ void main() {
       <int>[7, 0],
     ]);
   });
+
+  for (final (String name, LogicalKeyboardKey key, int score)
+      in <(String, LogicalKeyboardKey, int)>[
+        ('Backspace removes the last digit', LogicalKeyboardKey.backspace, 1),
+        ('minus changes the sign', LogicalKeyboardKey.minus, -12),
+      ]) {
+    testWidgets('on a physical keyboard, $name', (WidgetTester tester) async {
+      await _openKeypad(tester);
+
+      for (final LogicalKeyboardKey pressed in <LogicalKeyboardKey>[
+        LogicalKeyboardKey.digit1,
+        LogicalKeyboardKey.digit2,
+        key,
+      ]) {
+        await tester.sendKeyEvent(pressed);
+        await settle(tester);
+      }
+
+      final GolfScoreModel saved = await GolfScoreModel.load();
+      expect(saved.scores, <List<int>>[
+        <int>[0, 0],
+        <int>[score, 0],
+      ]);
+    });
+  }
 
   testWidgets('shows the keypad under the rounds on a phone held upright', (
     WidgetTester tester,
