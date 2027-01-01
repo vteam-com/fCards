@@ -1,6 +1,8 @@
 import 'dart:math';
 
 import 'package:cards/models/card/card_model.dart';
+import 'package:cards/models/card/golf_sets.dart';
+
 export 'package:cards/models/card/card_model.dart';
 
 /// A model class representing a hand of cards in a card game.
@@ -9,16 +11,6 @@ export 'package:cards/models/card/card_model.dart';
 /// with specified columns and rows. It provides various operations for
 /// manipulating and querying the cards in the hand.
 class HandModel {
-  /// Grid checking indices for 3x3 layout (rows and columns)
-  static const List<List<int>> _checkingIndices3x3 = [
-    [0, 1, 2], // Row 1
-    [3, 4, 5], // Row 2
-    [6, 7, 8], // Row 3
-    [0, 3, 6], // Column 1
-    [1, 4, 7], // Column 2
-    [2, 5, 8], // Column 3
-  ];
-
   /// Creates a new [HandModel] with the specified dimensions and initial cards.
   ///
   /// The [columns] and [rows] parameters define the grid layout of the hand.
@@ -27,6 +19,9 @@ class HandModel {
     _list.clear();
     _list.addAll(cards);
   }
+
+  /// Rank of a Joker, which never forms a set.
+  static const String _jokerRank = '§';
 
   /// Whether the hand contains no cards.
   bool get isEmpty => _list.isEmpty;
@@ -182,13 +177,12 @@ class HandModel {
   int getSumOfCardsForGolf() {
     int score = 0;
 
-    // Reset stale set-membership from any previous call before re-evaluating.
-    for (final CardModel card in _list) {
-      card.partOfSet = false;
-    }
-
-    for (final List<int> indices in _checkingIndices3x3) {
-      markIfSameRankForGolf(indices);
+    final List<bool> isInSet = findGolfSets(<String?>[
+      for (final CardModel card in _list)
+        card.isRevealed && card.rank != _jokerRank ? card.rank : null,
+    ]);
+    for (int i = 0; i < _list.length; i++) {
+      _list[i].partOfSet = isInSet[i];
     }
 
     for (final CardModel card in _list) {
@@ -198,55 +192,6 @@ class HandModel {
     }
 
     return score;
-  }
-
-  /// Marks cards of the same rank as part of a set for Golf scoring.
-  ///
-  /// Takes a list of [indices] specifying which card positions to check.
-  ///
-  /// For 3 indices:
-  /// - Skips the line when the hand is too short to hold it (a hand loaded
-  ///   from a room of another game style), so scoring never throws
-  /// - Checks if all cards at the specified positions are revealed
-  /// - Checks if all cards have matching ranks
-  /// - If they match, marks every non-Joker card as part of a set
-  /// - Cards with rank '§' (Joker) are excluded from being marked as part of a set
-  ///
-  /// Each card belongs to at most one set. Once a card is claimed by a row (or
-  /// column) triple, it is unavailable for any subsequent column (or row) check.
-  /// This enforces the rule that a card used in one triple cannot be used again
-  /// in another triple.
-  void markIfSameRankForGolf(List<int> indices) {
-    // All cards must exist, be revealed, and not yet be claimed by a set.
-    final bool allCardsAvailable = indices.every(
-      (index) =>
-          index < _list.length &&
-          _list[index].isRevealed &&
-          !_list[index].partOfSet,
-    );
-
-    if (!allCardsAvailable) {
-      return;
-    }
-    const cardIndexFirst = 0;
-    const cardIndexSecond = 1;
-    const cardIndexThird = 2;
-
-    // Check if all cards have matching ranks
-    final bool haveSameRank =
-        _list[indices[cardIndexFirst]].rank ==
-            _list[indices[cardIndexSecond]].rank &&
-        _list[indices[cardIndexSecond]].rank ==
-            _list[indices[cardIndexThird]].rank;
-
-    if (haveSameRank) {
-      // Mark matching cards as part of set if not special rank
-      for (final int index in indices) {
-        if (_list[index].rank != '§') {
-          _list[index].partOfSet = true;
-        }
-      }
-    }
   }
 
   /// Reveals a specified number of random cards in the hand.

@@ -1,4 +1,5 @@
 import 'package:cards/models/card/hand_model.dart';
+import 'package:cards/screens/game/card_scan_helpers.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 // Card value constants matching Golf scoring rules
@@ -306,6 +307,45 @@ void main() {
       final second = hand.getSumOfCardsForGolf();
       expect(first, 0);
       expect(second, 0);
+    });
+  });
+
+  group('Golf score – the camera scan agrees with the dealt game', () {
+    /// Ranks by the value the scanner reads for them.
+    const Map<int, String> ranks = <int, String>{
+      _valJoker: '§',
+      _valKing: 'K',
+      _valAce: 'A',
+      _valJack: 'J',
+      _valQueen: 'Q',
+    };
+
+    for (final (String name, List<int> values, int score)
+        in <(String, List<int>, int)>[
+          ('no set', <int>[11, 10, 1, 6, 9, -2, 0, 4, 5], 44),
+          ('a row set', <int>[7, 7, 7, 1, 2, 3, 4, 5, 8], 23),
+          (
+            'a card in both a row and a column counts once',
+            <int>[5, 5, 5, 5, 1, 2, 5, 3, 12],
+            28,
+          ),
+          ('three Jokers in a row', <int>[-2, -2, -2, 1, 2, 3, 4, 5, 8], 17),
+        ]) {
+      test(name, () {
+        final HandModel hand = _hand3x3(<CardModel>[
+          for (final int value in values)
+            _card(ranks[value] ?? '$value', value),
+        ]);
+        expect(hand.getSumOfCardsForGolf(), score);
+        expect(computeScannedScore(values), score);
+      });
+    }
+
+    test('cards the scanner missed count as Jokers and never cancel', () {
+      expect(
+        computeScannedScore(<int?>[null, null, null, 1, 2, 3, 4, 5, 8]),
+        17,
+      );
     });
   });
 }

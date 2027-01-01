@@ -401,16 +401,7 @@ class _CardScanScreenState extends State<CardScanScreen> {
       return 0;
     }
 
-    final values = gridInference.valuesByCell;
-    final isZeroScored = gridInference.zeroScoredCells;
-
-    int total = 0;
-    for (int i = 0; i < values.length; i++) {
-      if (!isZeroScored[i]) {
-        total += values[i] ?? TfliteService.jokerRankValue;
-      }
-    }
-    return total;
+    return computeScannedScore(gridInference.valuesByCell);
   }
 
   /// Removes overlapping detections using non-maximum suppression (NMS).
@@ -651,7 +642,6 @@ class _CardScanScreenState extends State<CardScanScreen> {
       height: gridHeight,
       badgeHeightNormalized: tallestDetectedSpan,
       valuesByCell: valuesByCell,
-      zeroScoredCells: computeZeroScoredCells(valuesByCell, _gridDimension),
     );
   }
 
@@ -859,7 +849,7 @@ class _CardScanScreenState extends State<CardScanScreen> {
     }
 
     setState(() {
-      grid.valuesByCell[cellIndex] = correctedValue;
+      _gridInference = grid.withValue(cellIndex, correctedValue);
     });
 
     await _saveCorrectionSample(

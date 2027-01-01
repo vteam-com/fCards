@@ -7,6 +7,7 @@ import 'package:cards/models/app/app_theme.dart';
 import 'package:cards/models/app/card_detection.dart';
 import 'package:cards/models/app/constants_layout.dart';
 import 'package:cards/models/app/tflite_rank_parser.dart';
+import 'package:cards/models/card/golf_sets.dart';
 import 'package:cards/widgets/buttons/my_button_rectangle.dart';
 import 'package:cards/widgets/helpers/responsive_layout.dart';
 import 'package:cards/widgets/text/app_text.dart';
@@ -458,37 +459,24 @@ Future<void> _showCardPreviewFullscreen(
   );
 }
 
-/// Returns a bitmask of cells cancelled by matching triplets per row/column.
-List<bool> computeZeroScoredCells(List<int?> values, int dim) {
-  final isZeroScored = List<bool>.filled(dim * dim, false);
+/// Returns which scanned cells score zero, by the rules of the dealt game.
+///
+/// A card that wasn't read counts as a Joker, and Jokers never form a set.
+List<bool> computeZeroScoredCells(List<int?> values) => findGolfSets(<int?>[
+  for (final int? value in values)
+    value == TfliteRankParser.jokerRankValue ? null : value,
+]);
 
-  // Check rows
-  for (int row = 0; row < dim; row++) {
-    final i0 = row * dim;
-    final i1 = row * dim + 1;
-    final i2 = row * dim + (dim - 1);
-    final v0 = values[i0];
-    if (v0 != null && v0 == values[i1] && v0 == values[i2]) {
-      isZeroScored[i0] = true;
-      isZeroScored[i1] = true;
-      isZeroScored[i2] = true;
+/// Adds up the scanned cells that don't score zero.
+int computeScannedScore(List<int?> values) {
+  final List<bool> isZeroScored = computeZeroScoredCells(values);
+  int total = 0;
+  for (int i = 0; i < values.length; i++) {
+    if (!isZeroScored[i]) {
+      total += values[i] ?? TfliteRankParser.jokerRankValue;
     }
   }
-
-  // Check columns
-  for (int col = 0; col < dim; col++) {
-    final i0 = col;
-    final i1 = dim + col;
-    final i2 = (dim - 1) * dim + col;
-    final v0 = values[i0];
-    if (v0 != null && v0 == values[i1] && v0 == values[i2]) {
-      isZeroScored[i0] = true;
-      isZeroScored[i1] = true;
-      isZeroScored[i2] = true;
-    }
-  }
-
-  return isZeroScored;
+  return total;
 }
 
 /// Computes the centered destination rect that preserves source aspect ratio.

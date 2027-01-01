@@ -139,8 +139,7 @@ class _GridInference {
     required this.height,
     required this.badgeHeightNormalized,
     required this.valuesByCell,
-    required this.zeroScoredCells,
-  });
+  }) : zeroScoredCells = computeZeroScoredCells(valuesByCell);
 
   final double left;
   final double top;
@@ -148,5 +147,18 @@ class _GridInference {
   final double height;
   final double badgeHeightNormalized;
   final List<int?> valuesByCell;
+
+  /// Cells crossed out because they are part of a set.
   final List<bool> zeroScoredCells;
+
+  /// Returns this grid with [value] in the cell at [index], so the overlay
+  /// repaints and the sets are worked out again.
+  _GridInference withValue(int index, int value) => _GridInference(
+    left: left,
+    top: top,
+    width: width,
+    height: height,
+    badgeHeightNormalized: badgeHeightNormalized,
+    valuesByCell: List<int?>.of(valuesByCell)..[index] = value,
+  );
 }
