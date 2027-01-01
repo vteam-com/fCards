@@ -42,7 +42,6 @@ The visual identity of this app relies heavily on a classic casino table top car
 - **Usage Examples**:
   - `ConstLayout.sizeS`, `sizeM`, `sizeL` for spacing/sizing
   - `ConstLayout.radiusL`, `radiusM` for border radius
-  - `ConstLayout.textS`, `textM`, `textXL` for font sizes
   - `ConstAnimation.blurSigma`, `borderOpacity` for glass effects
   - `ConstCardValue.skyjoMinValue`, `golfJokerValue` for card values
 
@@ -77,19 +76,6 @@ The visual identity of this app relies heavily on a classic casino table top car
 - **State Management**: Generally uses `setState` for local UI state and `StreamBuilder` for Firebase data.
 - **Backend**: Firebase Realtime Database. Logic resides in `lib/models/game/backend_model.dart`.
 - **Authentication**: `AuthService` class in `lib/models/app/auth_service.dart`.
-- **Folder Structure**:
-  - `lib/models/`: Business logic and data classes, organized by domain:
-    - `models/app/`: App-level constants, theme, and services
-    - `models/card/`: Card models and logic
-    - `models/game/`: Game state and backend models
-    - `models/player/`: Player models
-  - `lib/screens/`: Full-page views and screen-specific constants
-  - `lib/widgets/`: Reusable components
-    - `widgets/buttons/`: Custom button widgets (`MyButton`, `MyButtonRectangle`, `MyButtonRound`)
-    - `widgets/helpers/`: Generic helpers (`Screen`, `myDialog`, `InputKeyboard`, `WiggleWidget`)
-    - `widgets/player/`: Player-specific widgets
-    - `widgets/cards/`: Card-related widgets
-  - `lib/utils/`: Shared utilities (`AppLogger`)
 
 ## 🚀 Release Process
 
