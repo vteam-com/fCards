@@ -12,7 +12,7 @@ import 'package:material_ui/material_ui.dart';
 /// winner or loser; transparent while they wait for their turn.
 Color playerBorderColor(GameModel gameModel, PlayerModel player) {
   if (gameModel.gameState == GameStates.gameOver) {
-    return player.isWinner ? Colors.green : Colors.red;
+    return gameModel.isWinner(player) ? Colors.green : Colors.red;
   }
   if (player.areAllCardsRevealed()) {
     return Colors.blue;

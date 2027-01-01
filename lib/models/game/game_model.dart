@@ -676,6 +676,16 @@ class GameModel with ChangeNotifier {
     return true;
   }
 
+  /// Whether [player] finished the game with the lowest score.
+  ///
+  /// Every player who ties for the lowest score wins, as on the leaderboards.
+  bool isWinner(PlayerModel player) =>
+      gameState == GameStates.gameOver &&
+      players.every(
+        (PlayerModel other) =>
+            player.sumOfRevealedCards <= other.sumOfRevealedCards,
+      );
+
   /// Evaluates the current player's hand based on the game style.
   ///
   /// **Different Game Styles Use Different Scoring Approaches:**

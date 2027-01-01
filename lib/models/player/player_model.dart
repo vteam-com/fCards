@@ -116,11 +116,6 @@ class PlayerModel {
   /// True if this player is active, false otherwise.
   bool isActivePlayer = false;
 
-  /// Indicates whether this player has won the game.
-  ///
-  /// Set to true when the player wins, false otherwise.
-  bool isWinner = false;
-
   static const int _playerNamePaddingWidth = 10;
 
   /// Calculates and returns the sum of revealed cards in the player's hand.

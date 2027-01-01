@@ -18,17 +18,12 @@ class _GameOverDialogConstants {
 }
 
 /// Displays a game over dialog with the final game results and options to play again or exit.
-/// The function sorts the players from lowest to highest score, marks the player with the lowest score as the winner, records the win, and updates the game history. It then creates a dialog with the player stats and buttons to play again or exit the game.
+/// The function sorts the players from lowest to highest score, records the win, and updates the game history. It then creates a dialog with the player stats and buttons to play again or exit the game.
 void showGameOverDialog(BuildContext context, GameModel gameModel) async {
   // sort from lowest to hightest score
   gameModel.players.sort(
     (a, b) => a.sumOfRevealedCards.compareTo(b.sumOfRevealedCards),
   );
-
-  for (var player in gameModel.players) {
-    player.isWinner = false;
-  }
-  gameModel.players.first.isWinner = true;
 
   await _recordLeaderboardResult(gameModel);
 
