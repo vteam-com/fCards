@@ -237,6 +237,7 @@ class _GolfScoreScreenState extends State<GolfScoreScreen> {
     }
   }
 
+  /// Adds a player with a default name and opens its name for editing.
   void _addPlayer(GolfScoreModel model) {
     final String playerName =
         '${GameConstants.playerNumberPrefix}${model.playerNames.length + 1}';
@@ -249,6 +250,8 @@ class _GolfScoreScreenState extends State<GolfScoreScreen> {
     });
   }
 
+  /// Copies the edited players and scores back to the sheet and to the shared
+  /// session, when there is one.
   void _applyPlayerEditing(GolfScoreModel model) {
     final GolfScoreModel? draft = _playerEditsDraft;
     if (draft == null) {
@@ -282,6 +285,8 @@ class _GolfScoreScreenState extends State<GolfScoreScreen> {
     });
   }
 
+  /// Starts editing players on a draft, so the sheet stays unchanged until the
+  /// edits are applied.
   void _beginPlayerEditing(GolfScoreModel model) {
     setState(() {
       _playerEditsDraft = GolfScoreModel(
@@ -412,6 +417,7 @@ class _GolfScoreScreenState extends State<GolfScoreScreen> {
     );
   }
 
+  /// Builds the row of player tiles shown while editing players.
   Widget _buildEditablePlayersHeader(GolfScoreModel scoreModel) {
     final AppLocalizations localizations = AppLocalizations.of(context);
     return LayoutBuilder(
@@ -561,6 +567,7 @@ class _GolfScoreScreenState extends State<GolfScoreScreen> {
     );
   }
 
+  /// Builds one player tile with its edit and remove actions.
   Widget _buildPlayerEditTile(
     GolfScoreModel scoreModel,
     int index,
@@ -839,6 +846,7 @@ class _GolfScoreScreenState extends State<GolfScoreScreen> {
     );
   }
 
+  /// Clears every score on the sheet and in the shared session.
   void _clearScores(GolfScoreModel model) {
     setState(() {
       model.clearScores();
@@ -950,6 +958,7 @@ class _GolfScoreScreenState extends State<GolfScoreScreen> {
     showGameClosedDialog(context, names[winnerIndex]);
   }
 
+  /// Asks for confirmation, then removes the player at [playerIndex].
   Future<void> _confirmRemovePlayer(
     GolfScoreModel model,
     int playerIndex,
@@ -990,6 +999,7 @@ class _GolfScoreScreenState extends State<GolfScoreScreen> {
     });
   }
 
+  /// Lets the user change the initials of the player at [playerIndex].
   Future<void> _editPlayerInitials(
     GolfScoreModel model,
     int playerIndex,
@@ -1198,6 +1208,7 @@ class _GolfScoreScreenState extends State<GolfScoreScreen> {
     await _showScoreSessionQrCode(session);
   }
 
+  /// Joins the shared session named by the screen arguments or the page link.
   Future<void> _joinScoreSessionFromLink(GolfScoreModel model) async {
     final String? sessionId =
         widget.sessionId ??
@@ -1245,6 +1256,7 @@ class _GolfScoreScreenState extends State<GolfScoreScreen> {
     }
   }
 
+  /// Moves a player, with their scores, from [fromIndex] to [toIndex].
   void _movePlayer(GolfScoreModel model, int fromIndex, int toIndex) {
     if (fromIndex == toIndex) {
       return;
@@ -1286,6 +1298,7 @@ class _GolfScoreScreenState extends State<GolfScoreScreen> {
     );
   }
 
+  /// Returns the shared session participant playing at [playerIndex], if any.
   ScoreSessionParticipant? _participantAt(int playerIndex) {
     final List<String> playerIds =
         _playerEditsDraftIds ?? _scoreSessionPlayerIds;
@@ -1302,6 +1315,7 @@ class _GolfScoreScreenState extends State<GolfScoreScreen> {
     return null;
   }
 
+  /// Builds the header of player [i] with their rank and total score.
   Widget _playerHeader(GolfScoreModel scoreModel, List<int> ranks, int i) {
     return PlayerHeader(
       key: ValueKey('scoreKeeper.player.$i'),
@@ -1335,6 +1349,8 @@ class _GolfScoreScreenState extends State<GolfScoreScreen> {
     );
   }
 
+  /// Returns the initials to show for a player, preferring the participant's
+  /// full name when the stored name is too long.
   String _playerInitials(
     String playerName,
     ScoreSessionParticipant? participant,
@@ -1426,6 +1442,7 @@ class _GolfScoreScreenState extends State<GolfScoreScreen> {
     );
   }
 
+  /// Opens a lobby with a shared session for it, then shows its QR code.
   Future<void> _startNewGameWithQr(GolfScoreModel model) async {
     final String? identity = await IdentityService.resolveIdentityName();
     final GameLobby lobby = await TableService.openLobby(
@@ -1454,6 +1471,8 @@ class _GolfScoreScreenState extends State<GolfScoreScreen> {
   /// The name of the players' table, or of the sheet before it has one.
   String _tableName(GolfScoreModel model) =>
       _groupTable?.name ?? model.tableName;
+
+  /// Follows [session] so that its players, scores and closure update the sheet.
   void _watchScoreSession(ScoreSession session, GolfScoreModel model) {
     _scoreSessionParticipantsSubscription?.cancel();
     _scoreSessionStateSubscription?.cancel();
