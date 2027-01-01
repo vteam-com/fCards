@@ -34,17 +34,6 @@ void main() {
   });
   tearDown(() => isRunningOffLine = false);
 
-  testWidgets('stacks players in one column on a phone held upright', (
-    WidgetTester tester,
-  ) async {
-    setScreen(tester, const Size(390, 844));
-    final List<Rect> zones = await _pumpGame(tester);
-
-    expect(zones, hasLength(2));
-    expect(zones[1].top, greaterThan(zones[0].bottom));
-    expect(zones[0].width, lessThanOrEqualTo(390));
-  });
-
   testWidgets('places players side by side on an unfolded foldable', (
     WidgetTester tester,
   ) async {

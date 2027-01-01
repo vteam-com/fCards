@@ -15,6 +15,7 @@ class PlayerZoneCtaWidget extends StatelessWidget {
     super.key,
     required this.player,
     required this.gameModel,
+    required this.showPilesWhileWaiting,
   });
 
   ///
@@ -23,6 +24,9 @@ class PlayerZoneCtaWidget extends StatelessWidget {
   ///
   final PlayerModel player;
 
+  /// Whether the piles stay in view, next to the name of the player playing,
+  /// while this player waits.
+  final bool showPilesWhileWaiting;
   @override
   Widget build(BuildContext context) {
     // Piles and instructions shrink together when the zone is too narrow.
@@ -72,6 +76,9 @@ class PlayerZoneCtaWidget extends StatelessWidget {
 
   ///
   Widget buildWaitingForTurnContent(BuildContext context) {
+    if (showPilesWhileWaiting && gameModel.gameState != GameStates.gameOver) {
+      return _buildWaitingPiles(context);
+    }
     final AppLocalizations localizations = AppLocalizations.of(context);
     return buildMiniInstructions(
       player.isActivePlayer,
@@ -252,6 +259,44 @@ class PlayerZoneCtaWidget extends StatelessWidget {
                 swapOrigin: targetCenter,
               ),
         ),
+      ],
+    );
+  }
+
+  /// Builds a pile that only shows its top card.
+  Widget _buildIdlePile(List<CardModel> cards, {required bool isTopCardOpen}) {
+    return CardPileWidget(
+      cards: cards,
+      scale: 1.0,
+      wiggleTopCard: false,
+      cardsAreHidden: !isTopCardOpen,
+      revealTopDeckCard: isTopCardOpen,
+      isDragSource: false,
+      isDropTarget: false,
+      onDragDropped: null,
+    );
+  }
+
+  /// Builds the piles as the active player sees them, without any action.
+  Widget _buildWaitingPiles(BuildContext context) {
+    final AppLocalizations localizations = AppLocalizations.of(context);
+    return Row(
+      spacing: ConstLayout.sizeM,
+      children: [
+        // Large, because the whole row shrinks to fit the zone.
+        TextSubtitle(
+          localizations.playerIsPlaying(
+            gameModel.getPlayerName(gameModel.playerIdPlaying),
+          ),
+        ),
+        _buildIdlePile(
+          gameModel.deck.cardsDeckPile,
+          // The card just drawn is open for everyone to see.
+          isTopCardOpen:
+              gameModel.gameState ==
+              GameStates.swapTopDeckCardWithAnyCardsInHandOrDiscard,
+        ),
+        _buildIdlePile(gameModel.deck.cardsDeckDiscarded, isTopCardOpen: true),
       ],
     );
   }

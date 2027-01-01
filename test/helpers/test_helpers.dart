@@ -2,6 +2,7 @@ import 'dart:ui';
 
 import 'package:cards/gen/l10n/app_localizations.dart';
 import 'package:cards/models/app/constants_animation.dart';
+import 'package:cards/models/game/game_constants.dart';
 import 'package:cards/models/game/game_history.dart';
 import 'package:cards/models/game/game_model.dart';
 import 'package:cards/models/game/game_styles.dart';
@@ -45,7 +46,10 @@ GameModel newTestGame({List<String> names = const <String>['BOB', 'SUE']}) =>
       loginUserName: names.first,
       names: names,
       cardsToDeal: 9,
-      deck: DeckModel(numberOfDecks: 1, gameStyle: GameStyles.frenchCards9),
+      deck: DeckModel(
+        numberOfDecks: GameConstants.calculateDecks(names.length),
+        gameStyle: GameStyles.frenchCards9,
+      ),
       isNewGame: true,
     );
 

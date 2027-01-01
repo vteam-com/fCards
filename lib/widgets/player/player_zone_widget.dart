@@ -8,6 +8,18 @@ import 'package:cards/widgets/player/player_header_widget.dart';
 import 'package:cards/widgets/player/player_zone_cta_widget.dart';
 import 'package:material_ui/material_ui.dart';
 
+/// Returns the border color that marks the state of [player]: playing, done,
+/// winner or loser; transparent while they wait for their turn.
+Color playerBorderColor(GameModel gameModel, PlayerModel player) {
+  if (gameModel.gameState == GameStates.gameOver) {
+    return player.isWinner ? Colors.green : Colors.red;
+  }
+  if (player.areAllCardsRevealed()) {
+    return Colors.blue;
+  }
+  return player.isActivePlayer ? Colors.yellow : Colors.transparent;
+}
+
 /// Renders a complete player area with header, actions, and hand cards.
 class PlayerZoneWidget extends StatelessWidget {
   /// Constructs a [PlayerZoneWidget] with the provided parameters.
@@ -24,10 +36,16 @@ class PlayerZoneWidget extends StatelessWidget {
     required this.heightZone,
     required this.heightOfCTA,
     required this.heightOfCardGrid,
+    this.headerAction,
+    this.highlightedCardIndex,
+    this.showPilesWhileWaiting = false,
   });
 
   /// The game model containing the current game state and logic
   final GameModel gameModel;
+
+  /// Shown in the header in place of the status picker, when given.
+  final Widget? headerAction;
 
   /// The height allocated for the call-to-action section
   final double heightOfCTA;
@@ -38,9 +56,14 @@ class PlayerZoneWidget extends StatelessWidget {
   /// The total height of the player zone widget
   final double heightZone;
 
+  /// Index of the card to outline as the last one that changed, if any.
+  final int? highlightedCardIndex;
+
   /// The player model representing this zone's player
   final PlayerModel player;
 
+  /// Whether the draw and discard piles stay in view while this player waits.
+  final bool showPilesWhileWaiting;
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
@@ -94,6 +117,7 @@ class PlayerZoneWidget extends StatelessWidget {
             gameModel.updatePlayerStatus(player, newStatus);
           },
           sumOfRevealedCards: player.sumOfRevealedCards,
+          action: headerAction,
         ),
 
         //
@@ -101,7 +125,11 @@ class PlayerZoneWidget extends StatelessWidget {
         //
         SizedBox(
           height: heightOfCTA,
-          child: PlayerZoneCtaWidget(player: player, gameModel: gameModel),
+          child: PlayerZoneCtaWidget(
+            player: player,
+            gameModel: gameModel,
+            showPilesWhileWaiting: showPilesWhileWaiting,
+          ),
         ),
 
         //
@@ -118,6 +146,21 @@ class PlayerZoneWidget extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+
+  /// Outlines [child] when it is the last card that changed.
+  Widget _buildHighlight(int gridIndex, Widget child) {
+    if (gridIndex != highlightedCardIndex) {
+      return child;
+    }
+    return DecoratedBox(
+      position: DecorationPosition.foreground,
+      decoration: BoxDecoration(
+        border: Border.all(color: Colors.yellow, width: ConstLayout.strokeL),
+        borderRadius: BorderRadius.circular(ConstLayout.radiusS),
+      ),
+      child: child,
     );
   }
 
@@ -157,16 +200,19 @@ class PlayerZoneWidget extends StatelessWidget {
           swapOrigin: swapOrigin,
         );
       },
-      child: CardWidget(
-        card: card,
-        onDropped: (cardSource, cardTarget, targetCenter) {
-          gameModel.onDropCardOnCard(
-            context,
-            cardSource,
-            cardTarget,
-            swapOrigin: targetCenter,
-          );
-        },
+      child: _buildHighlight(
+        gridIndex,
+        CardWidget(
+          card: card,
+          onDropped: (cardSource, cardTarget, targetCenter) {
+            gameModel.onDropCardOnCard(
+              context,
+              cardSource,
+              cardTarget,
+              swapOrigin: targetCenter,
+            );
+          },
+        ),
       ),
     );
   }
@@ -195,22 +241,14 @@ class PlayerZoneWidget extends StatelessWidget {
 
   /// Builds the outer border that reflects active, finished, and winner states.
   Widget _containerBorder(double width, double height) {
-    Color color = Colors.transparent;
-    if (gameModel.gameState == GameStates.gameOver) {
-      color = player.isWinner ? Colors.green : Colors.red;
-    } else {
-      if (player.areAllCardsRevealed()) {
-        color = Colors.blue;
-      } else if (player.isActivePlayer) {
-        color = Colors.yellow;
-      }
-    }
-
     return Container(
       width: width,
       height: height,
       decoration: BoxDecoration(
-        border: Border.all(color: color, width: ConstLayout.sizeS),
+        border: Border.all(
+          color: playerBorderColor(gameModel, player),
+          width: ConstLayout.sizeS,
+        ),
         borderRadius: BorderRadius.circular(ConstLayout.radiusM),
         // No shadow.
       ),

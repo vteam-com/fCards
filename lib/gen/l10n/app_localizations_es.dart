@@ -682,4 +682,15 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get youAreDone => 'Has terminado.';
+
+  @override
+  String get myCards => 'Mis cartas';
+
+  @override
+  String playerIsPlaying(String player) {
+    return 'Juega $player';
+  }
+
+  @override
+  String get you => 'Tú';
 }

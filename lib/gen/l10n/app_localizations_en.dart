@@ -669,4 +669,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get youAreDone => 'You are done.';
+
+  @override
+  String get myCards => 'My cards';
+
+  @override
+  String playerIsPlaying(String player) {
+    return '$player is playing';
+  }
+
+  @override
+  String get you => 'You';
 }

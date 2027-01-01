@@ -677,6 +677,17 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get youAreDone => 'Terminaste.';
+
+  @override
+  String get myCards => 'As minhas cartas';
+
+  @override
+  String playerIsPlaying(String player) {
+    return '$player está a jogar';
+  }
+
+  @override
+  String get you => 'Tu';
 }
 
 /// The translations for Portuguese, as used in Portugal (`pt_PT`).
@@ -1351,4 +1362,15 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get youAreDone => 'Terminaste.';
+
+  @override
+  String get myCards => 'As minhas cartas';
+
+  @override
+  String playerIsPlaying(String player) {
+    return '$player está a jogar';
+  }
+
+  @override
+  String get you => 'Tu';
 }

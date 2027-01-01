@@ -15,7 +15,12 @@ class PlayerHeaderWidget extends StatelessWidget {
     required this.player,
     required this.onStatusChanged,
     required this.sumOfRevealedCards,
+    this.action,
   });
+
+  /// Shown in place of the status picker, when given. The status emoji then
+  /// moves next to the name.
+  final Widget? action;
 
   ///
   final GameModel gameModel;
@@ -48,7 +53,11 @@ class PlayerHeaderWidget extends StatelessWidget {
                 onPressed: () {
                   showHistory(context, listOfWinsForThisPlayer);
                 },
-                child: TextTitle(player.name),
+                child: TextTitle(
+                  action == null
+                      ? player.name
+                      : '${player.name} ${player.status.emoji}'.trim(),
+                ),
               ),
             ),
           ),
@@ -57,10 +66,12 @@ class PlayerHeaderWidget extends StatelessWidget {
         Flexible(
           child: FittedBox(
             fit: BoxFit.scaleDown,
-            child: StatusPicker(
-              status: player.status,
-              onStatusChanged: onStatusChanged,
-            ),
+            child:
+                action ??
+                StatusPicker(
+                  status: player.status,
+                  onStatusChanged: onStatusChanged,
+                ),
           ),
         ),
 

@@ -180,6 +180,7 @@
   "leaderboardWins": "Vitórias",
   "lobbyAddPlayer": "Adicionar um jogador",
   "lobbyInviteHint": "Os seus amigos também podem entrar com o nome da mesa ou uma ligação partilhada.",
+  "myCards": "As minhas cartas",
   "newGame": "Novo jogo",
   "newTable": "Mesa nova",
   "newTableForThisGroup": "Mesa nova para este grupo. Pode mudar-lhe o nome.",
@@ -193,6 +194,14 @@
   "playAgain": "Jogar novamente",
   "player": "Jogador",
   "playerCount": "{count, plural, =1{1 jogador} other{{count} jogadores}}",
+  "playerIsPlaying": "{player} está a jogar",
+  "@playerIsPlaying": {
+    "placeholders": {
+      "player": {
+        "type": "String"
+      }
+    }
+  },
   "playerName": "Iniciais do jogador",
   "players": "Jogadores",
   "playerWonTimesAtTable": "{player} ganhou {count} vezes na mesa {table}",
@@ -318,5 +327,6 @@
   "whoIsPlayingHint": "Adicione todos os jogadores. Vamos encontrar a vossa mesa para este jogo ou criar uma nova.",
   "whoIsPlayingQrHint": "Quem digitalizar junta-se a esta folha. Também pode escrever nomes abaixo.",
   "whoIsPlayingTitle": "Quem está a jogar?",
+  "you": "Tu",
   "youAreDone": "Terminaste."
 }

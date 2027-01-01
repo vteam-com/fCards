@@ -224,6 +224,7 @@
   "leaderboardWins": "Wins",
   "lobbyAddPlayer": "Add a player",
   "lobbyInviteHint": "Friends can also join with the table name or a shared link.",
+  "myCards": "My cards",
   "newGame": "New Game",
   "newTable": "New Table",
   "newTableForThisGroup": "New table for this group. Its name is yours to change.",
@@ -241,6 +242,14 @@
     "placeholders": {
       "count": {
         "type": "int"
+      }
+    }
+  },
+  "playerIsPlaying": "{player} is playing",
+  "@playerIsPlaying": {
+    "placeholders": {
+      "player": {
+        "type": "String"
       }
     }
   },
@@ -371,5 +380,6 @@
   "whoIsPlayingHint": "Add everyone at the table. We'll find your table for this game, or start a new one.",
   "whoIsPlayingQrHint": "Players who scan join this sheet. You can also type names below.",
   "whoIsPlayingTitle": "Who is playing?",
+  "you": "You",
   "youAreDone": "You are done."
 }

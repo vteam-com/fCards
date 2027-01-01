@@ -10,6 +10,7 @@ import 'package:cards/models/game/backend_model.dart';
 import 'package:cards/models/game/game_model.dart';
 import 'package:cards/models/game/game_table.dart';
 import 'package:cards/screens/game/game_over_dialog.dart';
+import 'package:cards/screens/game/phone_table_layout.dart';
 import 'package:cards/widgets/cards/card_widget.dart';
 import 'package:cards/widgets/helpers/responsive_layout.dart';
 import 'package:cards/widgets/helpers/screen.dart';
@@ -66,6 +67,7 @@ class GameScreen extends StatefulWidget {
 /// - [isReady]: Flag indicating if initial data is loaded
 ///
 /// The layout adapts to the space available:
+/// - Phone held upright: a mini table of everyone above one large hand
 /// - Tall enough for a player zone: zones wrap into columns, scrolling down
 /// - Too short (phone in landscape): zones shrink to fit, scrolling sideways
 /// - Folded foldable: the players are split across the two halves
@@ -183,9 +185,13 @@ class _GameScreenState extends State<GameScreen> {
 
   /// Lays out the player zones for the current screen.
   ///
+  /// A phone held upright shows everyone in a mini table above one large hand.
   /// On a folded foldable the first half of the players goes on one side of
   /// the fold and the rest on the other; otherwise all players share one view.
   Widget _adaptiveLayout() {
+    if (_isPhoneUpright && widget.gameModel.numPlayers > 0) {
+      return PhoneTableLayout(gameModel: widget.gameModel);
+    }
     final List<int> players = List<int>.generate(
       widget.gameModel.numPlayers,
       (int index) => index,
@@ -437,6 +443,14 @@ class _GameScreenState extends State<GameScreen> {
             },
           );
     }
+  }
+
+  /// True on a phone held upright, where one player zone fills the screen.
+  bool get _isPhoneUpright {
+    final ResponsiveLayout layout = ResponsiveLayout.of(context);
+    return layout.posture == DevicePosture.flat &&
+        layout.windowClass == WindowClass.compact &&
+        !layout.isLandscape;
   }
 
   /// Applies decoded game JSON to [widget.gameModel] and refreshes local UI.

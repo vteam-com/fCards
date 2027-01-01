@@ -1287,6 +1287,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You are done.'**
   String get youAreDone;
+
+  /// No description provided for @myCards.
+  ///
+  /// In en, this message translates to:
+  /// **'My cards'**
+  String get myCards;
+
+  /// No description provided for @playerIsPlaying.
+  ///
+  /// In en, this message translates to:
+  /// **'{player} is playing'**
+  String playerIsPlaying(String player);
+
+  /// No description provided for @you.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get you;
 }
 
 class _AppLocalizationsDelegate

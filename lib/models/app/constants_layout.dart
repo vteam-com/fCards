@@ -71,6 +71,15 @@ class ConstLayout {
   /// Height of CTA (call to action) section in player zone (144.0)
   static const double playerZoneCTAHeight = 144.0;
 
+  /// Zone height under which the CTA section uses its short height (377.0)
+  static const double playerZoneShortHeight = 377.0;
+
+  /// Height of the CTA section in a zone with little height (89.0)
+  static const double playerZoneShortCTAHeight = 89.0;
+
+  /// Most of a phone screen's height the mini table takes.
+  static const double miniTableHeightFraction = 0.38;
+
   /// Height of the card grid section in a player zone (377.0)
   static const double playerCardGridHeight = 377.0;
 
