@@ -81,7 +81,7 @@ fi
 
 # Build the web app
 echo -e "${YELLOW}🔨 Building web app for production...${NC}"
-flutter build web --release
+flutter build web --release --wasm
 
 # Check if build was successful
 if [ ! -d "build/web" ]; then

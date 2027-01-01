@@ -61,7 +61,7 @@ jobs:
           dart pub global run fcheck --list full --strict
 
       - name: Build Flutter Web
-        run: flutter build web --release --no-wasm-dry-run --dart-define=FLUTTER_WEB_CANVASKIT_URL=/canvaskit/
+        run: flutter build web --release --wasm --dart-define=FLUTTER_WEB_CANVASKIT_URL=/canvaskit/
 
       - name: Upload build artifacts
         uses: actions/upload-artifact@v7.0.1
@@ -121,7 +121,7 @@ jobs:
               echo "✓ Updated hosting configuration using jq: removed source, set public to build/web"
               # Flutter's entry files keep the same names across releases, so
               # make browsers revalidate them instead of caching an old build.
-              jq '.hosting.headers = [{"source": "**/@(index.html|flutter_bootstrap.js|flutter.js|main.dart.js|flutter_service_worker.js|version.json|manifest.json)", "headers": [{"key": "Cache-Control", "value": "no-cache"}]}, {"source": "/", "headers": [{"key": "Cache-Control", "value": "no-cache"}]}]' firebase.json > firebase.json.tmp && mv firebase.json.tmp firebase.json
+              jq '.hosting.headers = [{"source": "**/@(index.html|flutter_bootstrap.js|flutter.js|main.dart.js|main.dart.mjs|main.dart.wasm|flutter_service_worker.js|version.json|manifest.json)", "headers": [{"key": "Cache-Control", "value": "no-cache"}]}, {"source": "/", "headers": [{"key": "Cache-Control", "value": "no-cache"}]}]' firebase.json > firebase.json.tmp && mv firebase.json.tmp firebase.json
               echo "✓ Set no-cache headers on Flutter entry files"
             else
               # Fallback to sed if jq is not available - remove source line and add public

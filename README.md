@@ -286,7 +286,7 @@ This script will:
 - Clean the project (`flutter clean`)
 - Get dependencies (`flutter pub get`)
 - Run quality checks (`./tool/check.sh`)
-- Build the web app (`flutter build web --release`)
+- Build the web app (`flutter build web --release --wasm`)
 - Deploy to Firebase (`firebase deploy --project vteam-cards`)
 
 ###### Option 2: Manual Deployment**
@@ -296,7 +296,7 @@ This script will:
    ```bash
    flutter clean
    flutter pub get
-   flutter build web --release
+   flutter build web --release --wasm
    ```
 
 2. **Deploy to Firebase**:
