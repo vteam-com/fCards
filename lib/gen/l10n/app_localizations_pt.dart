@@ -156,13 +156,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get deleteLastRow => 'Apagar ultima linha';
 
   @override
-  String get discardOrSwap => 'Descartar →\\nou\\n↓ trocar';
-
-  @override
   String get done => 'Concluido';
-
-  @override
-  String get drawCardHere => 'Tire\\numa carta\\naqui\\n→';
 
   @override
   String get editInitials => 'Editar iniciais';
@@ -191,9 +185,6 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get firebaseId => 'ID do Firebase';
-
-  @override
-  String get flipOpenOneHiddenCard => '↓ Vire uma das suas cartas escondidas ↓';
 
   @override
   String get fullName => 'Nome completo';
@@ -375,6 +366,9 @@ class AppLocalizationsPt extends AppLocalizations {
       'Seus amigos também podem entrar com o nome da mesa ou um link compartilhado.';
 
   @override
+  String get myCards => 'As minhas cartas';
+
+  @override
   String get newGame => 'Novo jogo';
 
   @override
@@ -403,9 +397,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get notYourTurn => 'Nao e a tua vez!';
 
   @override
-  String get orHereLeft => '\\nou\\naqui\\n←';
-
-  @override
   String get playAgain => 'Jogar novamente';
 
   @override
@@ -420,6 +411,11 @@ class AppLocalizationsPt extends AppLocalizations {
       one: '1 jogador',
     );
     return '$_temp0';
+  }
+
+  @override
+  String playerIsPlaying(String player) {
+    return '$player está a jogar';
   }
 
   @override
@@ -624,9 +620,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get statusVoila => 'Ja esta!';
 
   @override
-  String get swapThisWith => 'troca isto →\\n\\npor ↓';
-
-  @override
   String get table => 'Mesa';
 
   @override
@@ -676,18 +669,34 @@ class AppLocalizationsPt extends AppLocalizations {
   String get whoIsPlayingTitle => 'Quem está jogando?';
 
   @override
+  String get you => 'Tu';
+
+  @override
   String get youAreDone => 'Terminaste.';
 
   @override
-  String get myCards => 'As minhas cartas';
+  String get yourTurn => 'Sua vez';
 
   @override
-  String playerIsPlaying(String player) {
-    return '$player está a jogar';
+  String get guideDraw => 'Tire uma carta de uma das pilhas';
+
+  @override
+  String get guideSwapOrDiscard =>
+      'Troque-a por uma das suas cartas ou descarte-a';
+
+  @override
+  String get guideSwap => 'Troque-a por uma das suas cartas';
+
+  @override
+  String get guideFlip => 'Vire uma das suas cartas escondidas';
+
+  @override
+  String get finalRound => 'Rodada final';
+
+  @override
+  String finalRoundBeat(String player) {
+    return 'Rodada final: vença $player';
   }
-
-  @override
-  String get you => 'Tu';
 }
 
 /// The translations for Portuguese, as used in Portugal (`pt_PT`).
@@ -841,13 +850,7 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   String get deleteLastRow => 'Apagar ultima linha';
 
   @override
-  String get discardOrSwap => 'Descartar →\\nou\\n↓ trocar';
-
-  @override
   String get done => 'Concluido';
-
-  @override
-  String get drawCardHere => 'Tire\\numa carta\\naqui\\n→';
 
   @override
   String get editInitials => 'Editar iniciais';
@@ -876,9 +879,6 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get firebaseId => 'ID do Firebase';
-
-  @override
-  String get flipOpenOneHiddenCard => '↓ Vire uma das suas cartas escondidas ↓';
 
   @override
   String get fullName => 'Nome completo';
@@ -1060,6 +1060,9 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
       'Os seus amigos também podem entrar com o nome da mesa ou uma ligação partilhada.';
 
   @override
+  String get myCards => 'As minhas cartas';
+
+  @override
   String get newGame => 'Novo jogo';
 
   @override
@@ -1088,9 +1091,6 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   String get notYourTurn => 'Nao e a tua vez!';
 
   @override
-  String get orHereLeft => '\\nou\\naqui\\n←';
-
-  @override
   String get playAgain => 'Jogar novamente';
 
   @override
@@ -1105,6 +1105,11 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
       one: '1 jogador',
     );
     return '$_temp0';
+  }
+
+  @override
+  String playerIsPlaying(String player) {
+    return '$player está a jogar';
   }
 
   @override
@@ -1309,9 +1314,6 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   String get statusVoila => 'Ja esta!';
 
   @override
-  String get swapThisWith => 'troca isto →\\n\\npor ↓';
-
-  @override
   String get table => 'Mesa';
 
   @override
@@ -1361,16 +1363,32 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   String get whoIsPlayingTitle => 'Quem está a jogar?';
 
   @override
+  String get you => 'Tu';
+
+  @override
   String get youAreDone => 'Terminaste.';
 
   @override
-  String get myCards => 'As minhas cartas';
+  String get yourTurn => 'A tua vez';
 
   @override
-  String playerIsPlaying(String player) {
-    return '$player está a jogar';
+  String get guideDraw => 'Tira uma carta de um dos montes';
+
+  @override
+  String get guideSwapOrDiscard =>
+      'Troca-a por uma das tuas cartas ou descarta-a';
+
+  @override
+  String get guideSwap => 'Troca-a por uma das tuas cartas';
+
+  @override
+  String get guideFlip => 'Vira uma das tuas cartas escondidas';
+
+  @override
+  String get finalRound => 'Ronda final';
+
+  @override
+  String finalRoundBeat(String player) {
+    return 'Ronda final: vence $player';
   }
-
-  @override
-  String get you => 'Tu';
 }

@@ -75,9 +75,7 @@
   "correctionsTitle": "Training Corrections",
   "correctionsWebOnly": "Corrections review is currently available on web.",
   "deleteLastRow": "Delete Last Row",
-  "discardOrSwap": "Discard →\nor\n↓ swap",
   "done": "Done",
-  "drawCardHere": "Draw\na card\nhere\n→",
   "editInitials": "Edit initials",
   "editPlayers": "Edit players",
   "email": "Email",
@@ -90,6 +88,15 @@
     }
   },
   "exit": "Exit",
+  "finalRound": "Final round",
+  "finalRoundBeat": "Final round: beat {player}",
+  "@finalRoundBeat": {
+    "placeholders": {
+      "player": {
+        "type": "String"
+      }
+    }
+  },
   "finalRoundYouHaveToBeat": "Final Round. {turnText}. You have to beat {attacker}",
   "@finalRoundYouHaveToBeat": {
     "placeholders": {
@@ -103,7 +110,6 @@
   },
   "findTableByName": "Find a table by name",
   "firebaseId": "Firebase ID",
-  "flipOpenOneHiddenCard": "↓ Flip open one of your hidden cards ↓",
   "fullName": "Full Name",
   "gameClosed": "Game Closed",
   "gameClosedWinner": "{name} wins!",
@@ -121,6 +127,10 @@
   "golf9Cards": "9 Cards",
   "golf9CardsFull": "Golf 9 Cards",
   "googleSignInFailed": "Google sign-in failed.",
+  "guideDraw": "Draw a card from either pile",
+  "guideFlip": "Flip one of your hidden cards",
+  "guideSwap": "Swap it with one of your cards",
+  "guideSwapOrDiscard": "Swap it with one of your cards, or discard it",
   "identityChangeableLater": "You can change this later",
   "identityFirstSubtitle": "Others see this name at the table.",
   "identityFirstTitle": "Who are you?",
@@ -234,7 +244,6 @@
   "noTablesYet": "You have no tables for this game yet.",
   "notAllowed": "Not allowed!",
   "notYourTurn": "It's not your turn!",
-  "orHereLeft": "\nor\nhere\n←",
   "playAgain": "Play Again",
   "player": "Player",
   "playerCount": "{count, plural, =1{1 player} other{{count} players}}",
@@ -357,7 +366,6 @@
   "statusOhNo": "Oh NO!",
   "statusThinking": "Thinking...",
   "statusVoila": "Voila!",
-  "swapThisWith": "swap this →\n\nwith ↓",
   "table": "Table",
   "tableForThisGroup": "This group already plays at this table.",
   "tableLabel": "Table: \"{table}\"",
@@ -381,5 +389,6 @@
   "whoIsPlayingQrHint": "Players who scan join this sheet. You can also type names below.",
   "whoIsPlayingTitle": "Who is playing?",
   "you": "You",
-  "youAreDone": "You are done."
+  "youAreDone": "You are done.",
+  "yourTurn": "Your turn"
 }

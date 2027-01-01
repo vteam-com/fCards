@@ -2,10 +2,12 @@ import 'package:cards/gen/l10n/app_localizations.dart';
 import 'package:cards/models/app/constants_layout.dart';
 import 'package:cards/models/game/game_model.dart';
 import 'package:cards/widgets/cards/card_pile_widget.dart';
+import 'package:cards/widgets/player/play_guide_text.dart';
 import 'package:cards/widgets/text/app_text.dart';
 import 'package:material_ui/material_ui.dart';
 
-///
+/// The draw and discard piles of a player zone, with a guide beside them
+/// that says whose turn it is and what to do next.
 class PlayerZoneCtaWidget extends StatelessWidget {
   /// Constructs a [PlayerZoneCtaWidget] with the given [player] and [gameModel].
   ///
@@ -18,10 +20,10 @@ class PlayerZoneCtaWidget extends StatelessWidget {
     required this.showPilesWhileWaiting,
   });
 
-  ///
+  /// The game being played.
   final GameModel gameModel;
 
-  ///
+  /// The player this zone belongs to.
   final PlayerModel player;
 
   /// Whether the piles stay in view, next to the name of the player playing,
@@ -29,288 +31,111 @@ class PlayerZoneCtaWidget extends StatelessWidget {
   final bool showPilesWhileWaiting;
   @override
   Widget build(BuildContext context) {
-    // Piles and instructions shrink together when the zone is too narrow.
-    return Center(
-      child: FittedBox(fit: BoxFit.scaleDown, child: buildContent(context)),
-    );
-  }
-
-  ///
-  Widget buildContent(BuildContext context) {
     final AppLocalizations localizations = AppLocalizations.of(context);
-    if (player.isActivePlayer) {
-      switch (gameModel.gameState) {
-        //
-        case GameStates.notStarted:
-          return TextBody(localizations.starting);
-
-        /// Player has to choose to Reveal the Top Deck card or Take the Discarded Card
-        /// if chose to reveal deck card >>> [swapWithAnyCardsInHandOrDiscard]
-        /// selected the discard card >>> [GameStates.swapDiscardedCardWithAnyCardsInHand]
-        case GameStates.pickCardFromEitherPiles:
-          return ctaPickCardFromPiles(context);
-
-        // Use has chosen to reveal the top deck card
-        // now either:
-        // 1) swap with any of the players card > Move to next players [pickCardFromEitherPiles]
-        // 2) discard > this will move the state to >>> [revealOneHiddenCard]
-        case GameStates.swapTopDeckCardWithAnyCardsInHandOrDiscard:
-          return ctaSwapTopDeckCardWithAnyCardsInHandOrDiscard(context);
-
-        // swap the discarded card with any of the players card >>>> Move to next players [pickCardFromEitherPiles]
-        case GameStates.swapDiscardedCardWithAnyCardsInHand:
-          return ctaSwapDiscardedCardWithAnyCardsInHand(context);
-
-        // after this it goes to next player >>> [pickCardFromEitherPiles]
-        case GameStates.revealOneHiddenCard:
-          return ctaFlipOneOfYourHiddenCards(context);
-
-        //
-        case GameStates.gameOver:
-          return TextBody(localizations.gameOverTitle);
-      }
-    } else {
-      return buildWaitingForTurnContent(context);
+    if (gameModel.gameState == GameStates.gameOver) {
+      return Center(child: TextLabel(localizations.gameOverTitle));
     }
-  }
-
-  ///
-  Widget buildWaitingForTurnContent(BuildContext context) {
-    if (showPilesWhileWaiting && gameModel.gameState != GameStates.gameOver) {
-      return _buildWaitingPiles(context);
+    if (!player.isActivePlayer && !showPilesWhileWaiting) {
+      return Center(
+        child: TextBody(
+          player.areAllCardsRevealed()
+              ? localizations.youAreDone
+              : localizations.waitForYourTurnSmiley,
+          align: TextAlign.center,
+          color: TextColor.muted,
+        ),
+      );
     }
-    final AppLocalizations localizations = AppLocalizations.of(context);
-    return buildMiniInstructions(
-      player.isActivePlayer,
-      player.areAllCardsRevealed()
-          ? localizations.youAreDone
-          : localizations.waitForYourTurnSmiley,
-      TextAlign.center,
-    );
-  }
-
-  ///
-  Widget ctaFlipOneOfYourHiddenCards(BuildContext context) {
-    final AppLocalizations localizations = AppLocalizations.of(context);
-    return buildMiniInstructions(
-      true,
-      localizations.flipOpenOneHiddenCard,
-      TextAlign.center,
-    );
-  }
-
-  ///
-  /// Draw Card [DECK]   [DISCARD] or here
-  ///  here ->                     <-
-  ///
-  Widget ctaPickCardFromPiles(BuildContext context) {
-    final AppLocalizations localizations = AppLocalizations.of(context);
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
-      mainAxisSize: MainAxisSize.max,
-      children: [
-        if (GameStates.swapTopDeckCardWithAnyCardsInHandOrDiscard !=
-            gameModel.gameState)
-          buildMiniInstructions(
-            true,
-            localizations.drawCardHere,
-            TextAlign.left,
-          ),
-        const SizedBox(width: ConstLayout.sizeM),
-        CardPileWidget(
-          cards: gameModel.deck.cardsDeckPile,
-          scale: 1.00,
-          wiggleTopCard: true,
-          cardsAreHidden: true,
-          revealTopDeckCard:
-              gameModel.gameState ==
-              GameStates.swapTopDeckCardWithAnyCardsInHandOrDiscard,
-          isDragSource: false,
-          isDropTarget: false,
-          onDragDropped: null,
-          onDraw: () => gameModel.selectTopCardOfDeck(
-            context,
-            fromDiscardPile: false,
-            notYourTurnMessage: localizations.notYourTurn,
-            noCardsAvailableMessage: localizations.noCardsAvailableToDraw,
-          ),
-        ),
-        CardPileWidget(
-          cards: gameModel.deck.cardsDeckDiscarded,
-          scale: 1.00,
-          wiggleTopCard: true,
-          cardsAreHidden: false,
-          revealTopDeckCard: true,
-          isDragSource: false,
-          isDropTarget: false,
-          onDragDropped: null,
-          onDraw: () => gameModel.selectTopCardOfDeck(
-            context,
-            fromDiscardPile: true,
-            notYourTurnMessage: localizations.notYourTurn,
-            noCardsAvailableMessage: localizations.noCardsAvailableToDraw,
-          ),
-        ),
-        const SizedBox(width: ConstLayout.sizeM),
-        buildMiniInstructions(true, localizations.orHereLeft, TextAlign.right),
-      ],
-    );
-  }
-
-  ///
-  /// [DECK] (instructions)[DISCARD]<<Active
-  ///
-  Widget ctaSwapDiscardedCardWithAnyCardsInHand(BuildContext context) {
-    final AppLocalizations localizations = AppLocalizations.of(context);
-    gameModel.deck.cardsDeckDiscarded.last.isSelectable = false;
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        // left Pile
-        CardPileWidget(
-          cards: gameModel.deck.cardsDeckPile,
-          scale: ConstLayout.scaleSmall,
-          wiggleTopCard: false,
-          cardsAreHidden: true,
-          revealTopDeckCard: false,
-          isDragSource: false,
-          isDropTarget: false,
-          onDragDropped: null,
-        ),
-
-        // Let them know what to do
-        buildMiniInstructions(
-          true,
-          localizations.swapThisWith,
-          TextAlign.center,
-        ),
-
-        // Right Discarded pile
-        CardPileWidget(
-          cards: gameModel.deck.cardsDeckDiscarded,
-          scale: 1.0,
-          wiggleTopCard: false,
-          cardsAreHidden: false,
-          revealTopDeckCard: true,
-          isDragSource: true,
-          isDropTarget: false,
-          onDragDropped: null,
-          onDraw: () => gameModel.selectTopCardOfDeck(
-            context,
-            fromDiscardPile: true,
-            notYourTurnMessage: localizations.notYourTurn,
-            noCardsAvailableMessage: localizations.noCardsAvailableToDraw,
-          ),
-        ),
-      ],
-    );
-  }
-
-  ///
-  /// [DECK]   [DISCARDED]
-  ///
-  Widget ctaSwapTopDeckCardWithAnyCardsInHandOrDiscard(BuildContext context) {
-    final AppLocalizations localizations = AppLocalizations.of(context);
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-      children: [
-        CardPileWidget(
-          cards: gameModel.deck.cardsDeckPile,
-          scale: 1.0,
-          wiggleTopCard: false,
-          cardsAreHidden: true,
-          revealTopDeckCard: true,
-          isDragSource: true,
-          isDropTarget: false,
-          onDragDropped: (cardSource, cardTarget, targetCenter) =>
-              gameModel.onDropCardOnCard(
-                context,
-                cardSource,
-                cardTarget,
-                swapOrigin: targetCenter,
-              ),
-        ),
-        buildMiniInstructions(
-          true,
-          localizations.discardOrSwap,
-          TextAlign.center,
-        ),
-        CardPileWidget(
-          cards: gameModel.deck.cardsDeckDiscarded,
-          scale: ConstLayout.scaleTiny,
-          onDraw: () {
-            // Player has discard the top deck revealed card
-            // they now have to turn over one of their hidden card
-            gameModel.deck.cardsDeckDiscarded.add(
-              gameModel.deck.cardsDeckPile.removeLast(),
-            );
-            gameModel.gameState = GameStates.revealOneHiddenCard;
-          },
-          cardsAreHidden: false,
-          wiggleTopCard: true,
-          revealTopDeckCard: true,
-          isDragSource: false,
-          isDropTarget: true,
-          onDragDropped: (cardSource, cardTarget, targetCenter) =>
-              gameModel.onDropCardOnCard(
-                context,
-                cardSource,
-                cardTarget,
-                swapOrigin: targetCenter,
-              ),
-        ),
-      ],
-    );
-  }
-
-  /// Builds a pile that only shows its top card.
-  Widget _buildIdlePile(List<CardModel> cards, {required bool isTopCardOpen}) {
-    return CardPileWidget(
-      cards: cards,
-      scale: 1.0,
-      wiggleTopCard: false,
-      cardsAreHidden: !isTopCardOpen,
-      revealTopDeckCard: isTopCardOpen,
-      isDragSource: false,
-      isDropTarget: false,
-      onDragDropped: null,
-    );
-  }
-
-  /// Builds the piles as the active player sees them, without any action.
-  Widget _buildWaitingPiles(BuildContext context) {
-    final AppLocalizations localizations = AppLocalizations.of(context);
+    // Only the piles scale with the zone; the guide keeps its text size and
+    // wraps in the width they leave.
     return Row(
       spacing: ConstLayout.sizeM,
       children: [
-        // Large, because the whole row shrinks to fit the zone.
-        TextSubtitle(
-          localizations.playerIsPlaying(
-            gameModel.getPlayerName(gameModel.playerIdPlaying),
+        FittedBox(
+          child: Row(
+            children: [_buildDrawPile(context), _buildDiscardPile(context)],
           ),
         ),
-        _buildIdlePile(
-          gameModel.deck.cardsDeckPile,
-          // The card just drawn is open for everyone to see.
-          isTopCardOpen:
-              gameModel.gameState ==
-              GameStates.swapTopDeckCardWithAnyCardsInHandOrDiscard,
+        Expanded(
+          child: PlayGuideText(gameModel: gameModel, player: player),
         ),
-        _buildIdlePile(gameModel.deck.cardsDeckDiscarded, isTopCardOpen: true),
       ],
     );
   }
-}
 
-///
-Widget buildMiniInstructions(
-  bool isActivePlayer,
-  String text,
-  TextAlign align,
-) {
-  return TextBody(
-    text,
-    align: align,
-    color: isActivePlayer ? TextColor.normal : TextColor.muted,
-  );
+  /// Builds the discard pile: a card to take, the place to discard the drawn
+  /// card, or the card just taken, depending on the step of the turn.
+  Widget _buildDiscardPile(BuildContext context) {
+    final bool canTake = _isAt(GameStates.pickCardFromEitherPiles);
+    final bool canDiscard = _isAt(
+      GameStates.swapTopDeckCardWithAnyCardsInHandOrDiscard,
+    );
+    return CardPileWidget(
+      cards: gameModel.deck.cardsDeckDiscarded,
+      scale: 1.0,
+      wiggleTopCard: canTake || canDiscard,
+      cardsAreHidden: false,
+      revealTopDeckCard: true,
+      isDragSource: _isAt(GameStates.swapDiscardedCardWithAnyCardsInHand),
+      isDropTarget: canDiscard,
+      onDragDropped: canDiscard ? _dropHandler(context) : null,
+      onDraw: canDiscard
+          ? _discardDrawnCard
+          : canTake
+          ? () => _takeCard(context, fromDiscardPile: true)
+          : null,
+    );
+  }
+
+  /// Builds the draw pile; its top card is open once it is drawn, for
+  /// everyone to see.
+  Widget _buildDrawPile(BuildContext context) {
+    final bool canTake = _isAt(GameStates.pickCardFromEitherPiles);
+    final bool canSwap = _isAt(
+      GameStates.swapTopDeckCardWithAnyCardsInHandOrDiscard,
+    );
+    return CardPileWidget(
+      cards: gameModel.deck.cardsDeckPile,
+      scale: 1.0,
+      wiggleTopCard: canTake,
+      cardsAreHidden: true,
+      revealTopDeckCard:
+          gameModel.gameState ==
+          GameStates.swapTopDeckCardWithAnyCardsInHandOrDiscard,
+      isDragSource: canSwap,
+      isDropTarget: false,
+      onDragDropped: canSwap ? _dropHandler(context) : null,
+      onDraw: canTake ? () => _takeCard(context, fromDiscardPile: false) : null,
+    );
+  }
+
+  /// Discards the drawn card; the player then turns over a hidden card.
+  void _discardDrawnCard() {
+    gameModel.deck.cardsDeckDiscarded.add(
+      gameModel.deck.cardsDeckPile.removeLast(),
+    );
+    gameModel.gameState = GameStates.revealOneHiddenCard;
+  }
+
+  /// Returns what happens when a dragged card is dropped on a pile.
+  void Function(CardModel, CardModel, Offset) _dropHandler(
+    BuildContext context,
+  ) =>
+      (CardModel source, CardModel target, Offset targetCenter) => gameModel
+          .onDropCardOnCard(context, source, target, swapOrigin: targetCenter);
+
+  /// True while this player has to do [state].
+  bool _isAt(GameStates state) =>
+      player.isActivePlayer && gameModel.gameState == state;
+
+  /// Takes the top card of the draw or discard pile.
+  void _takeCard(BuildContext context, {required bool fromDiscardPile}) {
+    final AppLocalizations localizations = AppLocalizations.of(context);
+    gameModel.selectTopCardOfDeck(
+      context,
+      fromDiscardPile: fromDiscardPile,
+      notYourTurnMessage: localizations.notYourTurn,
+      noCardsAvailableMessage: localizations.noCardsAvailableToDraw,
+    );
+  }
 }

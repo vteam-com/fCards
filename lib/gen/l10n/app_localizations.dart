@@ -358,23 +358,11 @@ abstract class AppLocalizations {
   /// **'Delete Last Row'**
   String get deleteLastRow;
 
-  /// No description provided for @discardOrSwap.
-  ///
-  /// In en, this message translates to:
-  /// **'Discard →\nor\n↓ swap'**
-  String get discardOrSwap;
-
   /// No description provided for @done.
   ///
   /// In en, this message translates to:
   /// **'Done'**
   String get done;
-
-  /// No description provided for @drawCardHere.
-  ///
-  /// In en, this message translates to:
-  /// **'Draw\na card\nhere\n→'**
-  String get drawCardHere;
 
   /// No description provided for @editInitials.
   ///
@@ -423,12 +411,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Firebase ID'**
   String get firebaseId;
-
-  /// No description provided for @flipOpenOneHiddenCard.
-  ///
-  /// In en, this message translates to:
-  /// **'↓ Flip open one of your hidden cards ↓'**
-  String get flipOpenOneHiddenCard;
 
   /// No description provided for @fullName.
   ///
@@ -742,6 +724,12 @@ abstract class AppLocalizations {
   /// **'Friends can also join with the table name or a shared link.'**
   String get lobbyInviteHint;
 
+  /// No description provided for @myCards.
+  ///
+  /// In en, this message translates to:
+  /// **'My cards'**
+  String get myCards;
+
   /// No description provided for @newGame.
   ///
   /// In en, this message translates to:
@@ -796,12 +784,6 @@ abstract class AppLocalizations {
   /// **'It\'s not your turn!'**
   String get notYourTurn;
 
-  /// No description provided for @orHereLeft.
-  ///
-  /// In en, this message translates to:
-  /// **'\nor\nhere\n←'**
-  String get orHereLeft;
-
   /// No description provided for @playAgain.
   ///
   /// In en, this message translates to:
@@ -819,6 +801,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 player} other{{count} players}}'**
   String playerCount(int count);
+
+  /// No description provided for @playerIsPlaying.
+  ///
+  /// In en, this message translates to:
+  /// **'{player} is playing'**
+  String playerIsPlaying(String player);
 
   /// No description provided for @playerName.
   ///
@@ -1186,12 +1174,6 @@ abstract class AppLocalizations {
   /// **'Voila!'**
   String get statusVoila;
 
-  /// No description provided for @swapThisWith.
-  ///
-  /// In en, this message translates to:
-  /// **'swap this →\n\nwith ↓'**
-  String get swapThisWith;
-
   /// No description provided for @table.
   ///
   /// In en, this message translates to:
@@ -1282,29 +1264,59 @@ abstract class AppLocalizations {
   /// **'Who is playing?'**
   String get whoIsPlayingTitle;
 
+  /// No description provided for @you.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get you;
+
   /// No description provided for @youAreDone.
   ///
   /// In en, this message translates to:
   /// **'You are done.'**
   String get youAreDone;
 
-  /// No description provided for @myCards.
+  /// No description provided for @yourTurn.
   ///
   /// In en, this message translates to:
-  /// **'My cards'**
-  String get myCards;
+  /// **'Your turn'**
+  String get yourTurn;
 
-  /// No description provided for @playerIsPlaying.
+  /// No description provided for @guideDraw.
   ///
   /// In en, this message translates to:
-  /// **'{player} is playing'**
-  String playerIsPlaying(String player);
+  /// **'Draw a card from either pile'**
+  String get guideDraw;
 
-  /// No description provided for @you.
+  /// No description provided for @guideSwapOrDiscard.
   ///
   /// In en, this message translates to:
-  /// **'You'**
-  String get you;
+  /// **'Swap it with one of your cards, or discard it'**
+  String get guideSwapOrDiscard;
+
+  /// No description provided for @guideSwap.
+  ///
+  /// In en, this message translates to:
+  /// **'Swap it with one of your cards'**
+  String get guideSwap;
+
+  /// No description provided for @guideFlip.
+  ///
+  /// In en, this message translates to:
+  /// **'Flip one of your hidden cards'**
+  String get guideFlip;
+
+  /// No description provided for @finalRound.
+  ///
+  /// In en, this message translates to:
+  /// **'Final round'**
+  String get finalRound;
+
+  /// No description provided for @finalRoundBeat.
+  ///
+  /// In en, this message translates to:
+  /// **'Final round: beat {player}'**
+  String finalRoundBeat(String player);
 }
 
 class _AppLocalizationsDelegate

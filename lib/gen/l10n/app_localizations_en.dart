@@ -154,13 +154,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deleteLastRow => 'Delete Last Row';
 
   @override
-  String get discardOrSwap => 'Discard →\nor\n↓ swap';
-
-  @override
   String get done => 'Done';
-
-  @override
-  String get drawCardHere => 'Draw\na card\nhere\n→';
 
   @override
   String get editInitials => 'Edit initials';
@@ -189,9 +183,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get firebaseId => 'Firebase ID';
-
-  @override
-  String get flipOpenOneHiddenCard => '↓ Flip open one of your hidden cards ↓';
 
   @override
   String get fullName => 'Full Name';
@@ -372,6 +363,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Friends can also join with the table name or a shared link.';
 
   @override
+  String get myCards => 'My cards';
+
+  @override
   String get newGame => 'New Game';
 
   @override
@@ -400,9 +394,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notYourTurn => 'It\'s not your turn!';
 
   @override
-  String get orHereLeft => '\nor\nhere\n←';
-
-  @override
   String get playAgain => 'Play Again';
 
   @override
@@ -417,6 +408,11 @@ class AppLocalizationsEn extends AppLocalizations {
       one: '1 player',
     );
     return '$_temp0';
+  }
+
+  @override
+  String playerIsPlaying(String player) {
+    return '$player is playing';
   }
 
   @override
@@ -616,9 +612,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get statusVoila => 'Voila!';
 
   @override
-  String get swapThisWith => 'swap this →\n\nwith ↓';
-
-  @override
   String get table => 'Table';
 
   @override
@@ -668,16 +661,32 @@ class AppLocalizationsEn extends AppLocalizations {
   String get whoIsPlayingTitle => 'Who is playing?';
 
   @override
+  String get you => 'You';
+
+  @override
   String get youAreDone => 'You are done.';
 
   @override
-  String get myCards => 'My cards';
+  String get yourTurn => 'Your turn';
 
   @override
-  String playerIsPlaying(String player) {
-    return '$player is playing';
+  String get guideDraw => 'Draw a card from either pile';
+
+  @override
+  String get guideSwapOrDiscard =>
+      'Swap it with one of your cards, or discard it';
+
+  @override
+  String get guideSwap => 'Swap it with one of your cards';
+
+  @override
+  String get guideFlip => 'Flip one of your hidden cards';
+
+  @override
+  String get finalRound => 'Final round';
+
+  @override
+  String finalRoundBeat(String player) {
+    return 'Final round: beat $player';
   }
-
-  @override
-  String get you => 'You';
 }

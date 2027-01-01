@@ -157,13 +157,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get deleteLastRow => 'Eliminar ultima fila';
 
   @override
-  String get discardOrSwap => 'Descartar →\\no\\n↓ cambiar';
-
-  @override
   String get done => 'Hecho';
-
-  @override
-  String get drawCardHere => 'Roba\\nuna carta\\naqui\\n→';
 
   @override
   String get editInitials => 'Editar iniciales';
@@ -192,10 +186,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get firebaseId => 'ID de Firebase';
-
-  @override
-  String get flipOpenOneHiddenCard =>
-      '↓ Da la vuelta a una de tus cartas ocultas ↓';
 
   @override
   String get fullName => 'Nombre completo';
@@ -378,6 +368,9 @@ class AppLocalizationsEs extends AppLocalizations {
       'Tus amigos también pueden unirse con el nombre de la mesa o un enlace compartido.';
 
   @override
+  String get myCards => 'Mis cartas';
+
+  @override
   String get newGame => 'Nueva partida';
 
   @override
@@ -406,9 +399,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get notYourTurn => 'No es tu turno!';
 
   @override
-  String get orHereLeft => '\\no\\naqui\\n←';
-
-  @override
   String get playAgain => 'Jugar de nuevo';
 
   @override
@@ -423,6 +413,11 @@ class AppLocalizationsEs extends AppLocalizations {
       one: '1 jugador',
     );
     return '$_temp0';
+  }
+
+  @override
+  String playerIsPlaying(String player) {
+    return 'Juega $player';
   }
 
   @override
@@ -628,9 +623,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get statusVoila => 'Listo!';
 
   @override
-  String get swapThisWith => 'cambia esto →\\n\\npor ↓';
-
-  @override
   String get table => 'Mesa';
 
   @override
@@ -681,16 +673,32 @@ class AppLocalizationsEs extends AppLocalizations {
   String get whoIsPlayingTitle => '¿Quién juega?';
 
   @override
+  String get you => 'Tú';
+
+  @override
   String get youAreDone => 'Has terminado.';
 
   @override
-  String get myCards => 'Mis cartas';
+  String get yourTurn => 'Tu turno';
 
   @override
-  String playerIsPlaying(String player) {
-    return 'Juega $player';
+  String get guideDraw => 'Roba una carta de uno de los montones';
+
+  @override
+  String get guideSwapOrDiscard =>
+      'Cámbiala por una de tus cartas o descártala';
+
+  @override
+  String get guideSwap => 'Cámbiala por una de tus cartas';
+
+  @override
+  String get guideFlip => 'Da la vuelta a una de tus cartas ocultas';
+
+  @override
+  String get finalRound => 'Ronda final';
+
+  @override
+  String finalRoundBeat(String player) {
+    return 'Ronda final: vence a $player';
   }
-
-  @override
-  String get you => 'Tú';
 }

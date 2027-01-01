@@ -150,18 +150,24 @@ class _GameScreenState extends State<GameScreen> {
   @override
   Widget build(BuildContext context) {
     final AppLocalizations localizations = AppLocalizations.of(context);
+    final String tableName = widget.gameModel.tableName;
+    // A phone's app bar has no room for the turn message and the table name
+    // side by side; there the guide beside the piles tells whose turn it is.
+    final bool isTitleTableName = _isPhoneUpright && tableName.isNotEmpty;
 
     return Screen(
       isWaiting: !isReady,
-      title: widget.gameModel.getGameStateAsStringLocalized(
-        localizations.noOne,
-        localizations.itsYourTurn,
-        localizations.itsPlayersTurn,
-        localizations.finalRoundYouHaveToBeat,
-      ),
-      rightText: widget.gameModel.tableName.isEmpty
+      title: isTitleTableName
+          ? tableName
+          : widget.gameModel.getGameStateAsStringLocalized(
+              localizations.noOne,
+              localizations.itsYourTurn,
+              localizations.itsPlayersTurn,
+              localizations.finalRoundYouHaveToBeat,
+            ),
+      rightText: isTitleTableName || tableName.isEmpty
           ? ''
-          : GameTable.quoted(widget.gameModel.tableName),
+          : GameTable.quoted(tableName),
       spanFold: true,
       onRefresh: _onRefresh,
       getLinkToShare: () {

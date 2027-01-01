@@ -67,9 +67,7 @@
   "correctionsTitle": "Corrections d'entraînement",
   "correctionsWebOnly": "La revue des corrections est actuellement disponible sur le web.",
   "deleteLastRow": "Supprimer la dernière ligne",
-  "discardOrSwap": "Défausser →\nou\n↓ échanger",
   "done": "Terminé",
-  "drawCardHere": "Piochez\nune carte\nici\n→",
   "editInitials": "Modifier les initiales",
   "editPlayers": "Modifier les joueurs",
   "email": "E-mail",
@@ -82,6 +80,15 @@
     }
   },
   "exit": "Quitter",
+  "finalRound": "Dernier tour",
+  "finalRoundBeat": "Dernier tour : battez {player}",
+  "@finalRoundBeat": {
+    "placeholders": {
+      "player": {
+        "type": "String"
+      }
+    }
+  },
   "finalRoundYouHaveToBeat": "Dernier tour. {turnText}. Vous devez battre {attacker}",
   "@finalRoundYouHaveToBeat": {
     "placeholders": {
@@ -95,7 +102,6 @@
   },
   "findTableByName": "Trouver une table par son nom",
   "firebaseId": "ID Firebase",
-  "flipOpenOneHiddenCard": "↓ Retournez une de vos cartes cachées ↓",
   "fullName": "Nom complet",
   "gameClosed": "Partie terminée",
   "gameClosedWinner": "{name} gagne !",
@@ -106,6 +112,10 @@
   "golf9Cards": "9 Cartes",
   "golf9CardsFull": "Golf 9 Cartes",
   "googleSignInFailed": "Échec de la connexion Google.",
+  "guideDraw": "Piochez une carte dans l'une des piles",
+  "guideFlip": "Retournez une de vos cartes cachées",
+  "guideSwap": "Échangez-la avec une de vos cartes",
+  "guideSwapOrDiscard": "Échangez-la avec une de vos cartes ou défaussez-la",
   "identityChangeableLater": "Vous pouvez changer ça plus tard",
   "identityFirstSubtitle": "Les autres joueurs voient ce nom.",
   "identityFirstTitle": "Qui êtes-vous ?",
@@ -184,7 +194,6 @@
   "noTablesYet": "Vous n'avez pas encore de table pour ce jeu.",
   "notAllowed": "Action non autorisée !",
   "notYourTurn": "Ce n'est pas votre tour !",
-  "orHereLeft": "\nou\nici\n←",
   "playAgain": "Rejouer",
   "player": "Joueur",
   "playerCount": "{count, plural, =1{1 joueur} other{{count} joueurs}}",
@@ -292,7 +301,6 @@
   "statusOhNo": "Oh non !",
   "statusThinking": "Je réfléchis...",
   "statusVoila": "Voilà !",
-  "swapThisWith": "échanger ceci →\n\navec ↓",
   "table": "Table",
   "@table": {
     "description": "reviewed"
@@ -319,5 +327,6 @@
   "whoIsPlayingQrHint": "Les joueurs qui scannent rejoignent cette feuille. Vous pouvez aussi saisir des noms ci-dessous.",
   "whoIsPlayingTitle": "Qui joue ?",
   "you": "Vous",
-  "youAreDone": "Vous avez terminé."
+  "youAreDone": "Vous avez terminé.",
+  "yourTurn": "À vous"
 }

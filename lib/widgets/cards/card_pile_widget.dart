@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:cards/gen/l10n/app_localizations.dart';
 import 'package:cards/gen/l10n/app_localizations_en.dart';
 import 'package:cards/models/app/constants_layout.dart';
@@ -21,6 +23,12 @@ class CardPileWidget extends StatelessWidget {
     required this.onDragDropped,
     required this.scale,
   });
+
+  /// Room beside a card, margins included, for the pile to lean into.
+  static const double _stackSpread =
+      CardDimensions.width * (ConstLayout.cardWidthScale - 1) -
+      CardDimensions.margin -
+      CardDimensions.margin;
 
   ///
   final List<CardModel> cards;
@@ -49,7 +57,6 @@ class CardPileWidget extends StatelessWidget {
 
   ///
   final bool wiggleTopCard;
-
   @override
   Widget build(BuildContext context) {
     return FittedBox(
@@ -68,7 +75,11 @@ class CardPileWidget extends StatelessWidget {
         AppLocalizationsEn();
     double cardStackOffset = ConstLayout.cardStackOffsetLarge;
     if (cards.length > ConstLayout.cardStackThreshold) {
-      cardStackOffset = ConstLayout.cardStackOffsetSmall;
+      // A big pile leans less, so its top card always stays inside the box.
+      cardStackOffset = min(
+        ConstLayout.cardStackOffsetSmall,
+        _stackSpread / cards.length,
+      );
     }
     return Tooltip(
       message: localizations.cardCountTooltip(cards.length),

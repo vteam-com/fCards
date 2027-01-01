@@ -30,8 +30,10 @@ double contrastOnTintedTable(Color color) {
   return (lighter + 0.05) / (darker + 0.05);
 }
 
-/// Wraps [home] in a [MaterialApp] with the app's localizations.
-Widget localizedApp(Widget home) => MaterialApp(
+/// Wraps [home] in a [MaterialApp] with the app's localizations, in [locale]
+/// or else the language of the test device.
+Widget localizedApp(Widget home, {Locale? locale}) => MaterialApp(
+  locale: locale,
   localizationsDelegates: AppLocalizations.localizationsDelegates,
   supportedLocales: AppLocalizations.supportedLocales,
   home: home,

@@ -73,9 +73,7 @@
   "correctionsTitle": "Correcciones de entrenamiento",
   "correctionsWebOnly": "La revision de correcciones esta disponible actualmente en la web.",
   "deleteLastRow": "Eliminar ultima fila",
-  "discardOrSwap": "Descartar →\\no\\n↓ cambiar",
   "done": "Hecho",
-  "drawCardHere": "Roba\\nuna carta\\naqui\\n→",
   "editInitials": "Editar iniciales",
   "editPlayers": "Editar jugadores",
   "email": "Correo electronico",
@@ -88,6 +86,15 @@
     }
   },
   "exit": "Salir",
+  "finalRound": "Ronda final",
+  "finalRoundBeat": "Ronda final: vence a {player}",
+  "@finalRoundBeat": {
+    "placeholders": {
+      "player": {
+        "type": "String"
+      }
+    }
+  },
   "finalRoundYouHaveToBeat": "Ronda final. {turnText}. Tienes que vencer a {attacker}",
   "@finalRoundYouHaveToBeat": {
     "placeholders": {
@@ -101,7 +108,6 @@
   },
   "findTableByName": "Buscar una mesa por nombre",
   "firebaseId": "ID de Firebase",
-  "flipOpenOneHiddenCard": "↓ Da la vuelta a una de tus cartas ocultas ↓",
   "fullName": "Nombre completo",
   "gameClosed": "Partida cerrada",
   "gameClosedWinner": "¡{name} gana!",
@@ -112,6 +118,10 @@
   "golf9Cards": "9 Cartas",
   "golf9CardsFull": "Golf 9 Cartas",
   "googleSignInFailed": "Fallo el inicio de sesion con Google.",
+  "guideDraw": "Roba una carta de uno de los montones",
+  "guideFlip": "Da la vuelta a una de tus cartas ocultas",
+  "guideSwap": "Cámbiala por una de tus cartas",
+  "guideSwapOrDiscard": "Cámbiala por una de tus cartas o descártala",
   "identityChangeableLater": "Puedes cambiar esto mas tarde",
   "identityFirstSubtitle": "Los demas veran este nombre en la mesa.",
   "identityFirstTitle": "Quien eres?",
@@ -190,7 +200,6 @@
   "noTablesYet": "Aún no tienes mesas para este juego.",
   "notAllowed": "No permitido!",
   "notYourTurn": "No es tu turno!",
-  "orHereLeft": "\\no\\naqui\\n←",
   "playAgain": "Jugar de nuevo",
   "player": "Jugador",
   "playerCount": "{count, plural, =1{1 jugador} other{{count} jugadores}}",
@@ -304,7 +313,6 @@
   "statusOhNo": "Ay no!",
   "statusThinking": "Pensando...",
   "statusVoila": "Listo!",
-  "swapThisWith": "cambia esto →\\n\\npor ↓",
   "table": "Mesa",
   "tableForThisGroup": "Este grupo ya juega en esta mesa.",
   "tableLabel": "Mesa: \"{table}\"",
@@ -328,5 +336,6 @@
   "whoIsPlayingQrHint": "Quien escanee se une a esta hoja. También puedes escribir nombres abajo.",
   "whoIsPlayingTitle": "¿Quién juega?",
   "you": "Tú",
-  "youAreDone": "Has terminado."
+  "youAreDone": "Has terminado.",
+  "yourTurn": "Tu turno"
 }
