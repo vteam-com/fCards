@@ -41,7 +41,10 @@ jobs:
         run: flutter pub get
 
       - name: Run code formatting
-        run: dart format --set-exit-if-changed lib test
+        run: |
+          # Generated from a secret and not in git, so format it instead of checking it.
+          dart format lib/models/app/firebase_options.dart
+          dart format --set-exit-if-changed lib test
 
       - name: Analyze code
         run: flutter analyze lib test
@@ -54,7 +57,7 @@ jobs:
           set -e
           mkdir -p "$PWD/.dart_tool/fcheck_pub_cache"
           export PUB_CACHE="$PWD/.dart_tool/fcheck_pub_cache"
-          dart pub global activate fcheck 1.4.1
+          dart pub global activate fcheck 1.7.0
           dart pub global run fcheck --list full --strict
 
       - name: Build Flutter Web

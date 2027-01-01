@@ -40,9 +40,9 @@ dependencies:
   google_sign_in: ^7.2.0
   flutter_localizations:
     sdk: flutter
-  flutter_markdown_plus: 1.1.0
+  flutter_markdown_plus: 2.0.2
   image_picker: ^1.2.0
-  image: 4.14.0
+  image: 4.15.1
   intl: ^0.20.2
   logger: ^2.6.2
   mockito: 5.9.1
@@ -57,12 +57,6 @@ dependencies:
   qr_flutter: 4.1.0
   material_ui: ^1.14.0
   cupertino_ui: ^1.1.8
-
-dependency_overrides:
-  # Patched copy: GoogleSignIn-iOS 10 so Swift Package Manager can resolve it
-  # next to firebase-ios-sdk 13. See packages/google_sign_in_ios/VTEAM_PATCH.md.
-  google_sign_in_ios:
-    path: packages/google_sign_in_ios
 
 dev_dependencies:
   flutter_test:
