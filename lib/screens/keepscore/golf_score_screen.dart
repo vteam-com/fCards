@@ -735,32 +735,10 @@ class _GolfScoreScreenState extends State<GolfScoreScreen>
     return PlayerHeader(
       key: ValueKey('scoreKeeper.player.$i'),
       playerName: scoreModel.playerNames[i],
-      playerIndex: i,
       rank: ranks[i],
       numberOfPlayers: scoreModel.playerNames.length,
       totalScore: scoreModel.getPlayerTotalScore(i),
-      editingEnabled: _editingPlayers,
-      editOnCreate: _newPlayerIndex == i,
-      onNameChanged: (newName) {
-        setState(() {
-          scoreModel.renamePlayer(i, newName);
-        });
-      },
-      onPlayerRemoved: () {
-        setState(() {
-          scoreModel.removePlayerAt(i);
-          _playerEditsDraftIds?.removeAt(i);
-          _newPlayerIndex = null;
-          _selectedCell = null;
-        });
-      },
-      onPlayerAdded: () => _addPlayer(scoreModel),
       onLongPress: () => _editPlayerInitials(scoreModel, i),
-      participantFirebaseId: _participantAt(i)?.firebaseId,
-      participantAvatarUrl: _participantAt(i)?.avatarUrl,
-      participantEmail: _participantAt(i)?.email,
-      participantOAuthType: _participantAt(i)?.oAuthType,
-      participantTitle: _participantAt(i)?.title,
     );
   }
 

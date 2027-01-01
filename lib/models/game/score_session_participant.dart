@@ -27,11 +27,4 @@ class ScoreSessionParticipant {
 
   /// Provider type used to authenticate the account.
   final String oAuthType;
-
-  /// Preferred title for a participant sheet.
-  String get title => fullName.isNotEmpty
-      ? fullName
-      : email.isNotEmpty
-      ? email
-      : displayName;
 }

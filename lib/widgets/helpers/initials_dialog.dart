@@ -18,6 +18,15 @@ class InitialsDialog extends StatefulWidget {
   /// Pre-filled value shown when the dialog opens.
   final String initialValue;
 
+  /// Number of initials a player can have.
+  static const int maxLength = 2;
+
+  /// Test key for the first initials slot.
+  static const Key slotOneKey = Key('initials.slot1');
+
+  /// Test key for the second initials slot.
+  static const Key slotTwoKey = Key('initials.slot2');
+
   @override
   State<InitialsDialog> createState() => _InitialsDialogState();
 }
@@ -26,7 +35,6 @@ class _InitialsDialogState extends State<InitialsDialog> {
   int _activeSlot = 0;
   late final TextEditingController _controller;
   late final FocusNode _focusNode;
-  static const int _maxLength = 2;
 
   @override
   void initState() {
@@ -50,10 +58,10 @@ class _InitialsDialogState extends State<InitialsDialog> {
   Widget build(BuildContext context) {
     final ColorScheme colorScheme = Theme.of(context).colorScheme;
     final AppLocalizations localizations = AppLocalizations.of(context);
+    // Phones and tablets type with the keypad below, in the browser too.
     final bool disableSystemKeyboard =
-        !kIsWeb &&
-        (defaultTargetPlatform == TargetPlatform.android ||
-            defaultTargetPlatform == TargetPlatform.iOS);
+        defaultTargetPlatform == TargetPlatform.android ||
+        defaultTargetPlatform == TargetPlatform.iOS;
 
     return Padding(
       padding: const EdgeInsets.all(ConstLayout.paddingL),
@@ -77,11 +85,14 @@ class _InitialsDialogState extends State<InitialsDialog> {
               builder: (_, _) {
                 final value = _normalize(_controller.text);
                 final first = value.isNotEmpty ? value[0] : '';
-                final second = value.length >= _maxLength ? value[1] : '';
+                final second = value.length >= InitialsDialog.maxLength
+                    ? value[1]
+                    : '';
                 return Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     _buildSlot(
+                      slotKey: InitialsDialog.slotOneKey,
                       value: first,
                       isActive: _activeSlot == 0,
                       colorScheme: colorScheme,
@@ -89,6 +100,7 @@ class _InitialsDialogState extends State<InitialsDialog> {
                     ),
                     SizedBox(width: ConstLayout.sizeM),
                     _buildSlot(
+                      slotKey: InitialsDialog.slotTwoKey,
                       value: second,
                       isActive: _activeSlot == 1,
                       colorScheme: colorScheme,
@@ -141,10 +153,12 @@ class _InitialsDialogState extends State<InitialsDialog> {
                     textInputAction: TextInputAction.done,
                     keyboardType: TextInputType.text,
                     textCapitalization: TextCapitalization.characters,
-                    maxLength: _maxLength,
+                    maxLength: InitialsDialog.maxLength,
                     inputFormatters: [
                       FilteringTextInputFormatter.allow(RegExp(r'[a-zA-Z0-9]')),
-                      LengthLimitingTextInputFormatter(_maxLength),
+                      LengthLimitingTextInputFormatter(
+                        InitialsDialog.maxLength,
+                      ),
                     ],
                     decoration: const InputDecoration(
                       counterText: '',
@@ -194,7 +208,7 @@ class _InitialsDialogState extends State<InitialsDialog> {
   /// Moves focus to slot 2 after the first character is entered.
   void _autoAdvanceToSecondSlot() {
     final value = _normalize(_controller.text);
-    const secondSlot = _maxLength - 1;
+    const secondSlot = InitialsDialog.maxLength - 1;
     if (value.length == secondSlot &&
         _controller.selection.baseOffset != secondSlot) {
       _controller.selection = _selectionForSlot(value, secondSlot);
@@ -206,6 +220,7 @@ class _InitialsDialogState extends State<InitialsDialog> {
 
   /// Builds one visual OTP-style slot.
   Widget _buildSlot({
+    required Key slotKey,
     required String value,
     required bool isActive,
     required ColorScheme colorScheme,
@@ -214,6 +229,7 @@ class _InitialsDialogState extends State<InitialsDialog> {
     return GestureDetector(
       onTap: onTap,
       child: AnimatedContainer(
+        key: slotKey,
         duration: Duration(milliseconds: ConstLayout.animationDuration300),
         width: ConstLayout.sizeXXL,
         height: ConstLayout.sizeXXL,
@@ -295,13 +311,13 @@ class _InitialsDialogState extends State<InitialsDialog> {
 
   String _normalize(String raw) {
     final cleaned = raw.toUpperCase().replaceAll(RegExp(r'[^A-Z0-9]'), '');
-    return cleaned.length > _maxLength
-        ? cleaned.substring(0, _maxLength)
+    return cleaned.length > InitialsDialog.maxLength
+        ? cleaned.substring(0, InitialsDialog.maxLength)
         : cleaned;
   }
 
   TextSelection _selectionForSlot(String value, int slot) {
-    final clamped = slot.clamp(0, _maxLength - 1);
+    final clamped = slot.clamp(0, InitialsDialog.maxLength - 1);
     final start = clamped > value.length ? value.length : clamped;
     final end = (start + 1) <= value.length ? start + 1 : start;
     return TextSelection(baseOffset: start, extentOffset: end);

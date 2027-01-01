@@ -17,7 +17,6 @@ mixin _ScoreSheetSession on State<GolfScoreScreen> {
 
   /// Follows the shared sheet's lobby, whose table the host decides.
   StreamSubscription<GameLobby?>? _lobbySubscription;
-  int? _newPlayerIndex;
   GolfScoreModel? _playerEditsDraft;
   List<String>? _playerEditsDraftIds;
   late Future<GolfScoreModel> _scoreModelFuture;

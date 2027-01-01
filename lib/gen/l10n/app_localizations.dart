@@ -418,12 +418,6 @@ abstract class AppLocalizations {
   /// **'Find a table by name'**
   String get findTableByName;
 
-  /// No description provided for @firebaseId.
-  ///
-  /// In en, this message translates to:
-  /// **'Firebase ID'**
-  String get firebaseId;
-
   /// No description provided for @fullName.
   ///
   /// In en, this message translates to:
@@ -549,12 +543,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sign in with Google'**
   String get identitySignInWithGoogle;
-
-  /// No description provided for @info.
-  ///
-  /// In en, this message translates to:
-  /// **'Info'**
-  String get info;
 
   /// No description provided for @instructionsFrenchCards9.
   ///
@@ -844,12 +832,6 @@ abstract class AppLocalizations {
   /// **'{player} is playing'**
   String playerIsPlaying(String player);
 
-  /// No description provided for @playerName.
-  ///
-  /// In en, this message translates to:
-  /// **'Player Initials'**
-  String get playerName;
-
   /// No description provided for @players.
   ///
   /// In en, this message translates to:
@@ -927,12 +909,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Are you sure you want to remove \"{playerName}\"?'**
   String removePlayerConfirmation(String playerName);
-
-  /// No description provided for @removeThisPlayer.
-  ///
-  /// In en, this message translates to:
-  /// **'Remove this player'**
-  String get removeThisPlayer;
 
   /// Button on the backend banner that sends requests again.
   ///

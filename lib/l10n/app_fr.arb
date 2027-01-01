@@ -101,7 +101,6 @@
     }
   },
   "findTableByName": "Trouver une table par son nom",
-  "firebaseId": "ID Firebase",
   "fullName": "Nom complet",
   "gameClosed": "Partie terminée",
   "gameClosedWinner": "{name} gagne !",
@@ -123,7 +122,6 @@
   "identityJoinHint": "Vous avez un lien ou un nom de table.",
   "identitySignInWithApple": "Se connecter avec Apple",
   "identitySignInWithGoogle": "Se connecter avec Google",
-  "info": "Informations",
   "instructionsFrenchCards9": "- Visez le score le plus bas.\n- Choisissez une carte depuis le paquet ou la défausse.\n- Échangez la carte choisie avec une carte de votre grille 3x3, ou défaussez-la et retournez une de vos cartes cachées.\n- Trois cartes de même rang sur une ligne ou une colonne valent zéro.\n- Le premier joueur à révéler ses neuf cartes défie les autres et revendique le meilleur score.\n- Si quelqu'un obtient un score égal ou inférieur, le challenger double ses points !\n- Les joueurs sont éliminés après 100 points.\n\n\nEn savoir plus [Wikipedia](https://en.wikipedia.org/wiki/Golf_(card_game))",
   "instructionsSkyjo": "- Visez le score le plus bas.\n- Choisissez une carte depuis le paquet ou la défausse.\n- Échangez la carte choisie avec une carte de votre grille 4x3, ou défaussez-la et retournez une de vos cartes cachées.\n- Quand 3 cartes de même rang sont alignées dans une colonne, elles sont déplacées vers la défausse.\n- Le premier joueur à révéler toutes ses cartes défie les autres et revendique le meilleur score.\n- Si quelqu'un obtient un score égal ou inférieur, le challenger double ses points !\n\n\nEn savoir plus [Skyjo](https://www.geekyhobbies.com/how-to-play-skyjo-card-game-rules-and-instructions/)",
   "invitePlayerWithQr": "Inviter un joueur avec QR",
@@ -205,7 +203,6 @@
       }
     }
   },
-  "playerName": "Initiales du joueur",
   "players": "Joueurs",
   "playerWonTimesAtTable": "{player} a gagné {count} fois à la table {table}",
   "@playerWonTimesAtTable": {
@@ -247,7 +244,6 @@
       }
     }
   },
-  "removeThisPlayer": "Supprimer ce joueur",
   "retry": "Réessayer",
   "rounds": "{count} Tours",
   "@rounds": {

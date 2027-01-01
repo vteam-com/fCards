@@ -12,7 +12,6 @@ mixin _ScoreSheetPlayerEditing on _ScoreSheetSession {
         '${manualPlayerIdPrefix}_${DateTime.now().microsecondsSinceEpoch}';
     setState(() {
       model.addPlayer(playerName);
-      _newPlayerIndex = model.playerNames.length - 1;
       _playerEditsDraftIds?.add(playerId);
     });
   }
@@ -46,7 +45,6 @@ mixin _ScoreSheetPlayerEditing on _ScoreSheetSession {
     setState(() {
       _playerEditsDraft = null;
       _playerEditsDraftIds = null;
-      _newPlayerIndex = null;
       _editingPlayers = false;
       _selectedCell = null;
     });
@@ -244,7 +242,6 @@ mixin _ScoreSheetPlayerEditing on _ScoreSheetSession {
     setState(() {
       model.removePlayerAt(playerIndex);
       _playerEditsDraftIds?.removeAt(playerIndex);
-      _newPlayerIndex = null;
     });
   }
 
@@ -283,7 +280,6 @@ mixin _ScoreSheetPlayerEditing on _ScoreSheetSession {
     }
     setState(() {
       model.movePlayer(fromIndex, toIndex);
-      _newPlayerIndex = null;
       final List<String>? draftIds = _playerEditsDraftIds;
       if (draftIds != null && draftIds.length == model.playerNames.length) {
         draftIds.insert(toIndex, draftIds.removeAt(fromIndex));
@@ -316,7 +312,7 @@ mixin _ScoreSheetPlayerEditing on _ScoreSheetSession {
     ScoreSessionParticipant? participant,
   ) {
     final String storedName = playerName.trim();
-    if (storedName.length <= PlayerHeaderConstants.playerAcronymLength) {
+    if (storedName.length <= InitialsDialog.maxLength) {
       return storedName.toUpperCase();
     }
     final String fullName = participant?.fullName.trim() ?? '';
@@ -327,13 +323,13 @@ mixin _ScoreSheetPlayerEditing on _ScoreSheetSession {
         .toList();
     if (parts.length > 1) {
       return parts
-          .take(PlayerHeaderConstants.playerAcronymLength)
+          .take(InitialsDialog.maxLength)
           .map((String part) => part.characters.first)
           .join()
           .toUpperCase();
     }
     return name.characters
-        .take(PlayerHeaderConstants.playerAcronymLength)
+        .take(InitialsDialog.maxLength)
         .toString()
         .toUpperCase();
   }

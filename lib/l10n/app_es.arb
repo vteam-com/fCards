@@ -107,7 +107,6 @@
     }
   },
   "findTableByName": "Buscar una mesa por nombre",
-  "firebaseId": "ID de Firebase",
   "fullName": "Nombre completo",
   "gameClosed": "Partida cerrada",
   "gameClosedWinner": "¡{name} gana!",
@@ -129,7 +128,6 @@
   "identityJoinHint": "Tienes un enlace o el nombre de la mesa.",
   "identitySignInWithApple": "Iniciar sesion con Apple",
   "identitySignInWithGoogle": "Iniciar sesion con Google",
-  "info": "Informacion",
   "instructionsFrenchCards9": "- Intenta conseguir la puntuacion mas baja.\n- Elige una carta del mazo o del descarte.\n- Intercambia la carta elegida con una carta de tu cuadrícula de 3x3, o descartala y da la vuelta a una de tus cartas boca abajo.\n- Tres cartas del mismo valor en una fila o columna valen cero.\n- El primer jugador que revele sus nueve cartas desafia al resto y afirma tener la puntuacion mas baja.\n- Si otra persona consigue una puntuacion igual o menor, el retador duplica sus puntos.\n- Los jugadores quedan eliminados al superar 100 puntos.\n\n\nMas informacion [Wikipedia](https://en.wikipedia.org/wiki/Golf_(card_game))",
   "instructionsSkyjo": "- Intenta conseguir la puntuacion mas baja.\n- Elige una carta del mazo o del descarte.\n- Intercambia la carta elegida con una carta de tu cuadrícula de 4x3, o descartala y da la vuelta a una de tus cartas boca abajo.\n- Cuando 3 cartas del mismo valor se alinean en una columna, se mueven a la pila de descarte.\n- El primer jugador que revele todas sus cartas desafia al resto y afirma tener la puntuacion mas baja.\n- Si otra persona consigue una puntuacion igual o menor, el retador duplica sus puntos.\n\n\nMas informacion [Skyjo](https://www.geekyhobbies.com/how-to-play-skyjo-card-game-rules-and-instructions/)",
   "invitePlayerWithQr": "Invitar a un jugador con QR",
@@ -211,7 +209,6 @@
       }
     }
   },
-  "playerName": "Iniciales del jugador",
   "players": "Jugadores",
   "playerWonTimesAtTable": "{player} gano {count} veces en la mesa {table}",
   "@playerWonTimesAtTable": {
@@ -253,7 +250,6 @@
       }
     }
   },
-  "removeThisPlayer": "Eliminar a este jugador",
   "retry": "Reintentar",
   "rounds": "{count} Rondas",
   "@rounds": {

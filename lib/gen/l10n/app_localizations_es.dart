@@ -193,9 +193,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get findTableByName => 'Buscar una mesa por nombre';
 
   @override
-  String get firebaseId => 'ID de Firebase';
-
-  @override
   String get fullName => 'Nombre completo';
 
   @override
@@ -260,9 +257,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get identitySignInWithGoogle => 'Iniciar sesion con Google';
-
-  @override
-  String get info => 'Informacion';
 
   @override
   String get instructionsFrenchCards9 =>
@@ -442,9 +436,6 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get playerName => 'Iniciales del jugador';
-
-  @override
   String get players => 'Jugadores';
 
   @override
@@ -490,9 +481,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String removePlayerConfirmation(String playerName) {
     return 'Seguro que quieres eliminar a \"$playerName\"?';
   }
-
-  @override
-  String get removeThisPlayer => 'Eliminar a este jugador';
 
   @override
   String get retry => 'Reintentar';

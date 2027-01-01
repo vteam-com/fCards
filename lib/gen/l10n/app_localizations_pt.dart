@@ -192,9 +192,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get findTableByName => 'Procurar uma mesa pelo nome';
 
   @override
-  String get firebaseId => 'ID do Firebase';
-
-  @override
   String get fullName => 'Nome completo';
 
   @override
@@ -259,9 +256,6 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get identitySignInWithGoogle => 'Iniciar sessao com Google';
-
-  @override
-  String get info => 'Informacao';
 
   @override
   String get instructionsFrenchCards9 =>
@@ -440,9 +434,6 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get playerName => 'Iniciais do jogador';
-
-  @override
   String get players => 'Jogadores';
 
   @override
@@ -488,9 +479,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String removePlayerConfirmation(String playerName) {
     return 'Tem a certeza de que quer remover \"$playerName\"?';
   }
-
-  @override
-  String get removeThisPlayer => 'Remover este jogador';
 
   @override
   String get retry => 'Tentar novamente';
@@ -886,9 +874,6 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   String get findTableByName => 'Procurar uma mesa pelo nome';
 
   @override
-  String get firebaseId => 'ID do Firebase';
-
-  @override
   String get fullName => 'Nome completo';
 
   @override
@@ -953,9 +938,6 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get identitySignInWithGoogle => 'Iniciar sessao com Google';
-
-  @override
-  String get info => 'Informacao';
 
   @override
   String get instructionsFrenchCards9 =>
@@ -1134,9 +1116,6 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   }
 
   @override
-  String get playerName => 'Iniciais do jogador';
-
-  @override
   String get players => 'Jogadores';
 
   @override
@@ -1182,9 +1161,6 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   String removePlayerConfirmation(String playerName) {
     return 'Tem a certeza de que quer remover \"$playerName\"?';
   }
-
-  @override
-  String get removeThisPlayer => 'Remover este jogador';
 
   @override
   String get retry => 'Tentar novamente';
