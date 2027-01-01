@@ -99,20 +99,7 @@ class Screen extends StatefulWidget {
   }) {
     final String? trimmedDisplayName = displayName?.trim();
     if (trimmedDisplayName != null && trimmedDisplayName.isNotEmpty) {
-      final List<String> displayNameParts = trimmedDisplayName
-          .split(RegExp(r'\s+'))
-          .where((String part) => part.isNotEmpty)
-          .toList();
-      if (displayNameParts.length >= ConstLayout.sizeXS.toInt()) {
-        return ('${displayNameParts.first.characters.first}'
-                '${displayNameParts[1].characters.first}')
-            .toUpperCase();
-      }
-
-      return trimmedDisplayName.characters
-          .take(ConstLayout.sizeXS.toInt())
-          .toString()
-          .toUpperCase();
+      return IdentityService.initialsFromName(trimmedDisplayName);
     }
 
     final String? trimmedEmail = email?.trim();
@@ -193,11 +180,13 @@ class _ScreenState extends State<Screen> with SingleTickerProviderStateMixin {
         milliseconds: ConstAnimation.tableTopAmbientDuration,
       ),
     )..repeat();
+    IdentityService.changes.addListener(_loadGuestInitials);
     _loadGuestInitials();
   }
 
   @override
   void dispose() {
+    IdentityService.changes.removeListener(_loadGuestInitials);
     _ambientAnimationController.dispose();
     super.dispose();
   }

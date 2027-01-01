@@ -370,6 +370,12 @@ abstract class AppLocalizations {
   /// **'Edit initials'**
   String get editInitials;
 
+  /// No description provided for @editName.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit name'**
+  String get editName;
+
   /// No description provided for @editPlayers.
   ///
   /// In en, this message translates to:
@@ -477,6 +483,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Google sign-in failed.'**
   String get googleSignInFailed;
+
+  /// No description provided for @guest.
+  ///
+  /// In en, this message translates to:
+  /// **'Guest'**
+  String get guest;
+
+  /// No description provided for @guestNamePrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Others see this name at the table. Pick one nobody else there is using.'**
+  String get guestNamePrompt;
+
+  /// No description provided for @guestNameTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s your name?'**
+  String get guestNameTitle;
+
+  /// No description provided for @guestStatsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'As a guest, your stats and tables stay on this device only. They may not move to an account later.'**
+  String get guestStatsNote;
 
   /// No description provided for @guideDraw.
   ///
@@ -808,11 +838,29 @@ abstract class AppLocalizations {
   /// **'It\'s not your turn!'**
   String get notYourTurn;
 
+  /// No description provided for @play.
+  ///
+  /// In en, this message translates to:
+  /// **'Play'**
+  String get play;
+
   /// No description provided for @playAgain.
   ///
   /// In en, this message translates to:
   /// **'Play Again'**
   String get playAgain;
+
+  /// No description provided for @playAsGuest.
+  ///
+  /// In en, this message translates to:
+  /// **'Play as a guest'**
+  String get playAsGuest;
+
+  /// No description provided for @playAsGuestHint.
+  ///
+  /// In en, this message translates to:
+  /// **'No account, just a name'**
+  String get playAsGuestHint;
 
   /// No description provided for @player.
   ///
@@ -843,6 +891,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{player} won {count} times at table {table}'**
   String playerWonTimesAtTable(String player, int count, String table);
+
+  /// No description provided for @playingAs.
+  ///
+  /// In en, this message translates to:
+  /// **'Playing as {name}'**
+  String playingAs(String name);
+
+  /// No description provided for @playingAsGuestHint.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re a guest. See why to sign in.'**
+  String get playingAsGuestHint;
 
   /// No description provided for @playInPerson.
   ///
@@ -1009,7 +1069,7 @@ abstract class AppLocalizations {
   /// No description provided for @scanQrToJoin.
   ///
   /// In en, this message translates to:
-  /// **'Scan to sign in and join this table.'**
+  /// **'Scan to join this table.'**
   String get scanQrToJoin;
 
   /// No description provided for @scanRankAce.
@@ -1101,6 +1161,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sign in'**
   String get signIn;
+
+  /// No description provided for @signInBenefitProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Your photo on the leaderboard'**
+  String get signInBenefitProfile;
+
+  /// No description provided for @signInBenefitStats.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep your stats on any device'**
+  String get signInBenefitStats;
+
+  /// No description provided for @signInBenefitsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Why sign in?'**
+  String get signInBenefitsTitle;
+
+  /// No description provided for @signInBenefitTables.
+  ///
+  /// In en, this message translates to:
+  /// **'Reopen your tables anywhere'**
+  String get signInBenefitTables;
 
   /// No description provided for @signOut.
   ///

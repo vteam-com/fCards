@@ -3,8 +3,10 @@ import 'package:cards/models/app/firebase_request.dart';
 import 'package:cards/utils/logger.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_database/firebase_database.dart';
+import 'package:flutter/widgets.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+const String _guestNameKey = 'guest_name';
 const String _initialsKey = 'guest_initials';
 const String _firebaseUsersNode = 'users';
 const String _firebaseInitialsNode = 'initials';
@@ -12,9 +14,67 @@ const int _maxInitialsLength = 2;
 
 /// Persists and retrieves the player's chosen identity.
 ///
-/// Identity is either a Google-authenticated display name or locally-stored
-/// two-character guest initials.
+/// Identity is either the display name of a signed-in account or the name a
+/// guest typed, which stays on this device.
 class IdentityService {
+  /// Longest name a guest can type (Fibonacci), so it fits beside the cards.
+  static const int maxGuestNameLength = 13;
+
+  /// Counts identity changes, so open screens can refresh the avatar.
+  static final ValueNotifier<int> changes = ValueNotifier<int>(0);
+
+  /// Forgets the guest's name, so the next player is asked who they are.
+  static Future<void> clearGuestName() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.remove(_guestNameKey);
+    changes.value++;
+  }
+
+  /// Returns the name this device's guest plays under, or null if none.
+  static Future<String?> getGuestName() async {
+    final prefs = await SharedPreferences.getInstance();
+    final String name = prefs.getString(_guestNameKey)?.trim() ?? '';
+    return name.isEmpty ? null : name;
+  }
+
+  /// Returns up to two initials for [name]: of its first two words, or the
+  /// start of its only word.
+  static String initialsFromName(String name) {
+    final List<String> words = name
+        .trim()
+        .split(RegExp(r'\s+'))
+        .where((String word) => word.isNotEmpty)
+        .toList();
+    if (words.length >= _maxInitialsLength) {
+      return words
+          .take(_maxInitialsLength)
+          .map((String word) => word.characters.first)
+          .join()
+          .toUpperCase();
+    }
+    return words
+        .join()
+        .characters
+        .take(_maxInitialsLength)
+        .toString()
+        .toUpperCase();
+  }
+
+  /// Saves the [name] a guest plays under on this device.
+  static Future<void> saveGuestName(String name) async {
+    final String trimmed = name
+        .trim()
+        .characters
+        .take(maxGuestNameLength)
+        .toString();
+    if (trimmed.isEmpty) {
+      return;
+    }
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_guestNameKey, trimmed);
+    changes.value++;
+  }
+
   /// Normalizes user-entered initials to an uppercase, max-two-character token.
   static String _normalizeInitials(String initials) {
     final normalized = initials.trim().toUpperCase();
@@ -34,8 +94,17 @@ class IdentityService {
         text.contains('permission_denied');
   }
 
-  /// Returns the stored guest initials, or null if none have been saved.
+  /// Returns the initials shown on the player's avatar, or null if unknown.
+  ///
+  /// A guest's initials follow the name they typed.
   static Future<String?> getStoredInitials() async {
+    if (!AuthService.isSignedInWithAccount) {
+      final String? guestName = await getGuestName();
+      if (guestName != null) {
+        return initialsFromName(guestName);
+      }
+    }
+
     final prefs = await SharedPreferences.getInstance();
     final String? localInitials = prefs.getString(_initialsKey);
     final String? normalizedLocal = localInitials == null
@@ -120,13 +189,13 @@ class IdentityService {
 
   /// Resolves the active identity display name.
   ///
-  /// Returns the Google display name when signed in, or the stored guest
-  /// initials, or null when no identity has been set.
+  /// Returns the account's display name when signed in, or the guest's name,
+  /// or stored initials, or null when no identity has been set.
   static Future<String?> resolveIdentityName() async {
     final googleName = googleDisplayName;
     if (googleName != null && googleName.isNotEmpty) {
       return googleName;
     }
-    return getStoredInitials();
+    return await getGuestName() ?? await getStoredInitials();
   }
 }

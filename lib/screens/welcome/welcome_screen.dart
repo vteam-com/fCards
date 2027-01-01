@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:cards/gen/l10n/app_localizations.dart';
 import 'package:cards/models/app/auth_service.dart';
 import 'package:cards/models/app/constants_layout.dart';
@@ -6,13 +8,15 @@ import 'package:cards/models/game/backend_model.dart';
 import 'package:cards/models/game/score_session.dart';
 import 'package:cards/models/game/score_session_service.dart';
 import 'package:cards/models/game/table_service.dart';
-import 'package:cards/screens/welcome/join_score_sheet_dialog.dart';
 import 'package:cards/utils/logger.dart';
 import 'package:cards/widgets/buttons/my_button_rectangle.dart';
 import 'package:cards/widgets/helpers/app_divider.dart';
 import 'package:cards/widgets/helpers/centered_scroll_view.dart';
 import 'package:cards/widgets/helpers/google_mark_icon.dart';
+import 'package:cards/widgets/helpers/guest_name_dialog.dart';
+import 'package:cards/widgets/helpers/name_entry_dialog.dart';
 import 'package:cards/widgets/helpers/screen.dart';
+import 'package:cards/widgets/helpers/sign_in_benefits.dart';
 import 'package:cards/widgets/text/app_text.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
@@ -32,7 +36,7 @@ enum _WelcomeStep {
   /// Checking stored identity – show spinner.
   loading,
 
-  /// No identity known – show Google / Initials picker.
+  /// No identity known – show the sign-in or guest picker.
   identityPicker,
 
   /// Identity resolved – ask how the group is playing.
@@ -48,7 +52,7 @@ enum _WelcomeStep {
 /// Welcome screen that guides players into hosting or joining a game.
 ///
 /// Follows an identity-first flow: before showing any options the screen
-/// resolves who the player is (Google or Apple sign-in). The player then picks
+/// resolves who the player is (Google or Apple sign-in, or a guest's name). The player then picks
 /// how the group is playing:
 ///
 /// * Online – virtual cards on every device with automatic scoring.
@@ -66,6 +70,7 @@ class WelcomeScreen extends StatefulWidget {
 }
 
 class _WelcomeScreenState extends State<WelcomeScreen> {
+  String? _guestName;
   bool _hasPendingDeepLink = false;
   bool _isBusy = false;
   _WelcomeStep _step = _WelcomeStep.loading;
@@ -150,7 +155,17 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
             onTap: _handleAppleSignIn,
           ),
         ],
-        SizedBox(height: ConstLayout.sizeL),
+        SizedBox(height: ConstLayout.sizeM),
+        const SignInBenefits(),
+        const AppDivider(),
+        MyButtonRectangle.menu(
+          key: const Key('welcome.playAsGuest'),
+          label: localizations.playAsGuest,
+          icon: Icons.person_outline,
+          subLabel: localizations.playAsGuestHint,
+          onTap: _playAsGuest,
+        ),
+        SizedBox(height: ConstLayout.sizeM),
         TextBody(
           localizations.identityChangeableLater,
           align: TextAlign.center,
@@ -225,6 +240,9 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
 
   /// Builds the play-mode step shown once identity is resolved.
   Widget _buildPlayModeStep(AppLocalizations localizations) {
+    final String? guestName = AuthService.isSignedInWithAccount
+        ? null
+        : _guestName;
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       spacing: ConstLayout.sizeL,
@@ -254,6 +272,14 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
           subLabel: localizations.leaderboardHint,
           onTap: () => Navigator.pushNamed(context, '/leaderboard'),
         ),
+        if (guestName != null)
+          MyButtonRectangle.menu(
+            key: const Key('welcome.guest'),
+            label: localizations.playingAs(guestName),
+            icon: Icons.person_outline,
+            subLabel: localizations.playingAsGuestHint,
+            onTap: _openGuestAccount,
+          ),
       ],
     );
   }
@@ -304,8 +330,8 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
   /// Redirects web users when URL query parameters target a game deep link.
   ///
   /// If the user is already signed in, navigates immediately.
-  /// Otherwise stores a flag so that [_handleGoogleSignIn] can redirect after
-  /// authentication completes.
+  /// Otherwise stores a flag so that [_enterApp] can redirect once the player
+  /// signs in or picks a guest name.
   void _checkForUrlParameters() {
     if (!kIsWeb) return;
     final uri = Uri.parse(Uri.base.toString());
@@ -318,12 +344,32 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
           }
         });
       } else {
-        // Not signed in — require Google sign-in first, then navigate.
+        // Not known yet — ask who is playing first, then navigate.
         setState(() {
           _hasPendingDeepLink = true;
         });
       }
     }
+  }
+
+  /// Goes to the game an invitation link asked for, or else to the play mode.
+  void _enterApp() {
+    if (_hasPendingDeepLink) {
+      Navigator.pushReplacementNamed(context, _deepLinkDestination());
+      return;
+    }
+    setState(() {
+      _isBusy = false;
+      _step = _WelcomeStep.playMode;
+    });
+  }
+
+  /// Enters the app as the guest [name], with the anonymous sign-in that
+  /// online play needs running behind it.
+  void _enterAsGuest(String name) {
+    unawaited(startBackend());
+    _guestName = name;
+    _enterApp();
   }
 
   /// Runs the selected account sign-in flow and advances on success.
@@ -337,14 +383,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
     try {
       await signIn();
       if (!mounted) return;
-      if (_hasPendingDeepLink) {
-        Navigator.pushReplacementNamed(context, _deepLinkDestination());
-      } else {
-        setState(() {
-          _isBusy = false;
-          _step = _WelcomeStep.playMode;
-        });
-      }
+      _enterApp();
     } on FirebaseAuthException catch (error) {
       if (!mounted) return;
       setState(() => _isBusy = false);
@@ -389,7 +428,13 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
     final AppLocalizations localizations = AppLocalizations.of(context);
     final String? tableName = await showDialog<String>(
       context: context,
-      builder: (BuildContext _) => const JoinScoreSheetDialog(),
+      builder: (BuildContext _) => NameEntryDialog(
+        title: localizations.joinScoreSheet,
+        prompt: localizations.joinScoreSheetPrompt,
+        hint: localizations.table,
+        confirmLabel: localizations.join,
+        fieldKey: const Key('welcome.joinScoreSheet.tableName'),
+      ),
     );
     if (!mounted || tableName == null) return;
 
@@ -422,10 +467,46 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
       return;
     }
 
+    final String? guestName = await IdentityService.getGuestName();
     if (!mounted) return;
+    if (guestName != null) {
+      _enterAsGuest(guestName);
+      return;
+    }
     setState(() {
       _step = _WelcomeStep.identityPicker;
     });
+  }
+
+  /// Opens the account screen, then picks up a new name or a sign-in.
+  Future<void> _openGuestAccount() async {
+    setState(() => _isBusy = true);
+    await startBackend();
+    if (!mounted) return;
+    setState(() => _isBusy = false);
+    if (AuthService.currentUser == null) {
+      // Offline there is no account to show, only the name to change.
+      await askGuestName(
+        context,
+        confirmLabel: AppLocalizations.of(context).save,
+      );
+    } else {
+      await Navigator.pushNamed(context, '/account');
+    }
+    final String? guestName = await IdentityService.getGuestName();
+    if (mounted) {
+      setState(() => _guestName = guestName);
+    }
+  }
+
+  /// Asks for a name, then plays without an account.
+  Future<void> _playAsGuest() async {
+    final String? name = await askGuestName(
+      context,
+      confirmLabel: AppLocalizations.of(context).play,
+    );
+    if (!mounted || name == null) return;
+    _enterAsGuest(name);
   }
 
   void _showMessage(String message) {

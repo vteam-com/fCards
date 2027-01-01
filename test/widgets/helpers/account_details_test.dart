@@ -1,5 +1,6 @@
 import 'package:cards/models/game/leaderboard_service.dart';
 import 'package:cards/widgets/helpers/account_details.dart';
+import 'package:cards/widgets/helpers/sign_in_benefits.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -77,6 +78,7 @@ void main() {
     );
 
     expect(tester.takeException(), isNull);
+    expect(find.byType(SignInBenefits), findsNothing);
     expect(signOuts, 1);
     expect(find.text('JP DUPLESSIS'), findsOneWidget);
     expect(find.text('jp@example.com'), findsOneWidget);
@@ -99,6 +101,8 @@ void main() {
     );
 
     expect(tester.takeException(), isNull);
+    expect(find.byType(SignInBenefits), findsOneWidget);
+    expect(find.text('Guest'), findsOneWidget);
     expect(signIns, 1);
     expect(find.text('Sign in'), findsOneWidget);
     expect(find.text('jp@example.com'), findsNothing);

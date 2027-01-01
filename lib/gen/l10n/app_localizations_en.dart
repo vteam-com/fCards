@@ -160,6 +160,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get editInitials => 'Edit initials';
 
   @override
+  String get editName => 'Edit name';
+
+  @override
   String get editPlayers => 'Edit players';
 
   @override
@@ -220,6 +223,20 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get googleSignInFailed => 'Google sign-in failed.';
+
+  @override
+  String get guest => 'Guest';
+
+  @override
+  String get guestNamePrompt =>
+      'Others see this name at the table. Pick one nobody else there is using.';
+
+  @override
+  String get guestNameTitle => 'What\'s your name?';
+
+  @override
+  String get guestStatsNote =>
+      'As a guest, your stats and tables stay on this device only. They may not move to an account later.';
 
   @override
   String get guideDraw => 'Draw a card from either pile';
@@ -409,7 +426,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notYourTurn => 'It\'s not your turn!';
 
   @override
+  String get play => 'Play';
+
+  @override
   String get playAgain => 'Play Again';
+
+  @override
+  String get playAsGuest => 'Play as a guest';
+
+  @override
+  String get playAsGuestHint => 'No account, just a name';
 
   @override
   String get player => 'Player';
@@ -437,6 +463,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String playerWonTimesAtTable(String player, int count, String table) {
     return '$player won $count times at table $table';
   }
+
+  @override
+  String playingAs(String name) {
+    return 'Playing as $name';
+  }
+
+  @override
+  String get playingAsGuestHint => 'You\'re a guest. See why to sign in.';
 
   @override
   String get playInPerson => 'Play in Person';
@@ -530,7 +564,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get scanNoCameraFound => 'No camera found on this device.';
 
   @override
-  String get scanQrToJoin => 'Scan to sign in and join this table.';
+  String get scanQrToJoin => 'Scan to join this table.';
 
   @override
   String get scanRankAce => 'A (1)';
@@ -577,6 +611,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get signIn => 'Sign in';
+
+  @override
+  String get signInBenefitProfile => 'Your photo on the leaderboard';
+
+  @override
+  String get signInBenefitStats => 'Keep your stats on any device';
+
+  @override
+  String get signInBenefitsTitle => 'Why sign in?';
+
+  @override
+  String get signInBenefitTables => 'Reopen your tables anywhere';
 
   @override
   String get signOut => 'Sign out';

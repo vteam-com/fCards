@@ -162,6 +162,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get editInitials => 'Editar iniciais';
 
   @override
+  String get editName => 'Editar nome';
+
+  @override
   String get editPlayers => 'Editar jogadores';
 
   @override
@@ -222,6 +225,20 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get googleSignInFailed => 'Falha ao iniciar sessao com Google.';
+
+  @override
+  String get guest => 'Convidado';
+
+  @override
+  String get guestNamePrompt =>
+      'Os outros veem este nome na mesa. Escolhe um que mais ninguém lá use.';
+
+  @override
+  String get guestNameTitle => 'Como te chamas?';
+
+  @override
+  String get guestStatsNote =>
+      'Como convidado, as tuas estatísticas e mesas ficam só neste dispositivo. Podem não passar para uma conta mais tarde.';
 
   @override
   String get guideDraw => 'Tire uma carta de uma das pilhas';
@@ -412,7 +429,16 @@ class AppLocalizationsPt extends AppLocalizations {
   String get notYourTurn => 'Nao e a tua vez!';
 
   @override
+  String get play => 'Jogar';
+
+  @override
   String get playAgain => 'Jogar novamente';
+
+  @override
+  String get playAsGuest => 'Jogar como convidado';
+
+  @override
+  String get playAsGuestHint => 'Sem conta, só um nome';
 
   @override
   String get player => 'Jogador';
@@ -440,6 +466,14 @@ class AppLocalizationsPt extends AppLocalizations {
   String playerWonTimesAtTable(String player, int count, String table) {
     return '$player ganhou $count vezes na mesa $table';
   }
+
+  @override
+  String playingAs(String name) {
+    return 'A jogar como $name';
+  }
+
+  @override
+  String get playingAsGuestHint => 'És convidado. Vê porquê iniciar sessão.';
 
   @override
   String get playInPerson => 'Jogar presencialmente';
@@ -535,8 +569,7 @@ class AppLocalizationsPt extends AppLocalizations {
       'Nao foi encontrada nenhuma camara neste dispositivo.';
 
   @override
-  String get scanQrToJoin =>
-      'Leia o codigo para iniciar sessao e entrar nesta mesa.';
+  String get scanQrToJoin => 'Lê o código para entrar nesta mesa.';
 
   @override
   String get scanRankAce => 'As (1)';
@@ -585,6 +618,18 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get signIn => 'Iniciar sessao';
+
+  @override
+  String get signInBenefitProfile => 'A tua foto na classificação';
+
+  @override
+  String get signInBenefitStats => 'As tuas estatísticas em todo o lado';
+
+  @override
+  String get signInBenefitsTitle => 'Porquê iniciar sessão?';
+
+  @override
+  String get signInBenefitTables => 'Reabre as tuas mesas onde for';
 
   @override
   String get signOut => 'Terminar sessao';
@@ -844,6 +889,9 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   String get editInitials => 'Editar iniciais';
 
   @override
+  String get editName => 'Editar nome';
+
+  @override
   String get editPlayers => 'Editar jogadores';
 
   @override
@@ -904,6 +952,20 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get googleSignInFailed => 'Falha ao iniciar sessao com Google.';
+
+  @override
+  String get guest => 'Convidado';
+
+  @override
+  String get guestNamePrompt =>
+      'Os outros veem este nome na mesa. Escolhe um que mais ninguém lá use.';
+
+  @override
+  String get guestNameTitle => 'Como te chamas?';
+
+  @override
+  String get guestStatsNote =>
+      'Como convidado, as tuas estatísticas e mesas ficam só neste dispositivo. Podem não passar para uma conta mais tarde.';
 
   @override
   String get guideDraw => 'Tira uma carta de um dos montes';
@@ -1094,7 +1156,16 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   String get notYourTurn => 'Nao e a tua vez!';
 
   @override
+  String get play => 'Jogar';
+
+  @override
   String get playAgain => 'Jogar novamente';
+
+  @override
+  String get playAsGuest => 'Jogar como convidado';
+
+  @override
+  String get playAsGuestHint => 'Sem conta, só um nome';
 
   @override
   String get player => 'Jogador';
@@ -1122,6 +1193,14 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   String playerWonTimesAtTable(String player, int count, String table) {
     return '$player ganhou $count vezes na mesa $table';
   }
+
+  @override
+  String playingAs(String name) {
+    return 'A jogar como $name';
+  }
+
+  @override
+  String get playingAsGuestHint => 'És convidado. Vê porquê iniciar sessão.';
 
   @override
   String get playInPerson => 'Jogar presencialmente';
@@ -1217,8 +1296,7 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
       'Nao foi encontrada nenhuma camara neste dispositivo.';
 
   @override
-  String get scanQrToJoin =>
-      'Leia o codigo para iniciar sessao e entrar nesta mesa.';
+  String get scanQrToJoin => 'Lê o código para entrar nesta mesa.';
 
   @override
   String get scanRankAce => 'As (1)';
@@ -1267,6 +1345,18 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get signIn => 'Iniciar sessao';
+
+  @override
+  String get signInBenefitProfile => 'A tua foto na classificação';
+
+  @override
+  String get signInBenefitStats => 'As tuas estatísticas em todo o lado';
+
+  @override
+  String get signInBenefitsTitle => 'Porquê iniciar sessão?';
+
+  @override
+  String get signInBenefitTables => 'Reabre as tuas mesas onde for';
 
   @override
   String get signOut => 'Terminar sessao';

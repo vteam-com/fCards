@@ -160,6 +160,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get editInitials => 'Modifier les initiales';
 
   @override
+  String get editName => 'Modifier le nom';
+
+  @override
   String get editPlayers => 'Modifier les joueurs';
 
   @override
@@ -220,6 +223,20 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get googleSignInFailed => 'Échec de la connexion Google.';
+
+  @override
+  String get guest => 'Invité';
+
+  @override
+  String get guestNamePrompt =>
+      'Les autres voient ce nom à la table. Choisissez-en un que personne d\'autre n\'y utilise.';
+
+  @override
+  String get guestNameTitle => 'Comment vous appelez-vous ?';
+
+  @override
+  String get guestStatsNote =>
+      'En tant qu\'invité, vos statistiques et vos tables restent sur cet appareil. Elles pourraient ne pas passer sur un compte plus tard.';
 
   @override
   String get guideDraw => 'Piochez une carte dans l\'une des piles';
@@ -411,7 +428,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get notYourTurn => 'Ce n\'est pas votre tour !';
 
   @override
+  String get play => 'Jouer';
+
+  @override
   String get playAgain => 'Rejouer';
+
+  @override
+  String get playAsGuest => 'Jouer en tant qu\'invité';
+
+  @override
+  String get playAsGuestHint => 'Sans compte, juste un nom';
 
   @override
   String get player => 'Joueur';
@@ -439,6 +465,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String playerWonTimesAtTable(String player, int count, String table) {
     return '$player a gagné $count fois à la table $table';
   }
+
+  @override
+  String playingAs(String name) {
+    return 'Vous jouez en tant que $name';
+  }
+
+  @override
+  String get playingAsGuestHint => 'Vous êtes invité. Pourquoi se connecter ?';
 
   @override
   String get playInPerson => 'Jouer en personne';
@@ -534,8 +568,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get scanNoCameraFound => 'Aucune caméra trouvée sur cet appareil.';
 
   @override
-  String get scanQrToJoin =>
-      'Scannez pour vous connecter et rejoindre cette table.';
+  String get scanQrToJoin => 'Scannez pour rejoindre cette table.';
 
   @override
   String get scanRankAce => 'As (1)';
@@ -584,6 +617,18 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get signIn => 'Se connecter';
+
+  @override
+  String get signInBenefitProfile => 'Votre photo au classement';
+
+  @override
+  String get signInBenefitStats => 'Vos statistiques partout';
+
+  @override
+  String get signInBenefitsTitle => 'Pourquoi se connecter ?';
+
+  @override
+  String get signInBenefitTables => 'Rouvrez vos tables partout';
 
   @override
   String get signOut => 'Se déconnecter';

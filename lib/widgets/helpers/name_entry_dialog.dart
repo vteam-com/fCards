@@ -5,19 +5,51 @@ import 'package:cards/widgets/buttons/my_button_rectangle.dart';
 import 'package:cards/widgets/text/app_text.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Asks an in-person player for the table name of a shared score sheet.
+/// Asks for a name, such as a shared score sheet's table or a guest's own.
 ///
-/// Pops with the entered table name, or `null` when cancelled.
-class JoinScoreSheetDialog extends StatefulWidget {
-  ///
-  const JoinScoreSheetDialog({super.key});
+/// Pops with the trimmed name, or `null` when cancelled.
+class NameEntryDialog extends StatefulWidget {
+  /// Creates a dialog titled [title] that explains what to type in [prompt].
+  const NameEntryDialog({
+    super.key,
+    required this.title,
+    required this.prompt,
+    required this.hint,
+    required this.confirmLabel,
+    required this.fieldKey,
+    this.initialValue = '',
+    this.maxLength,
+  });
+
+  /// Label of the button that accepts the name.
+  final String confirmLabel;
+
+  /// Key of the text field.
+  final Key fieldKey;
+
+  /// Shown in the field while it is empty.
+  final String hint;
+
+  /// Name shown when the dialog opens.
+  final String initialValue;
+
+  /// Longest name accepted, or null for no limit.
+  final int? maxLength;
+
+  /// Explains what to type.
+  final String prompt;
+
+  /// Heading of the dialog.
+  final String title;
 
   @override
-  State<JoinScoreSheetDialog> createState() => _JoinScoreSheetDialogState();
+  State<NameEntryDialog> createState() => _NameEntryDialogState();
 }
 
-class _JoinScoreSheetDialogState extends State<JoinScoreSheetDialog> {
-  final TextEditingController _controller = TextEditingController();
+class _NameEntryDialogState extends State<NameEntryDialog> {
+  late final TextEditingController _controller = TextEditingController(
+    text: widget.initialValue,
+  );
 
   @override
   void dispose() {
@@ -38,12 +70,9 @@ class _JoinScoreSheetDialogState extends State<JoinScoreSheetDialog> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              TextTitle(localizations.joinScoreSheet, align: TextAlign.center),
+              TextTitle(widget.title, align: TextAlign.center),
               const SizedBox(height: ConstLayout.sizeM),
-              TextBody(
-                localizations.joinScoreSheetPrompt,
-                align: TextAlign.center,
-              ),
+              TextBody(widget.prompt, align: TextAlign.center),
               const SizedBox(height: ConstLayout.sizeM),
               Container(
                 padding: const EdgeInsets.symmetric(
@@ -54,9 +83,10 @@ class _JoinScoreSheetDialogState extends State<JoinScoreSheetDialog> {
                   borderRadius: BorderRadius.circular(ConstLayout.radiusM),
                 ),
                 child: TextField(
-                  key: const Key('welcome.joinScoreSheet.tableName'),
+                  key: widget.fieldKey,
                   controller: _controller,
                   autofocus: true,
+                  maxLength: widget.maxLength,
                   textCapitalization: TextCapitalization.characters,
                   textAlign: TextAlign.center,
                   onSubmitted: (_) => _submit(),
@@ -67,7 +97,8 @@ class _JoinScoreSheetDialogState extends State<JoinScoreSheetDialog> {
                   ),
                   decoration: InputDecoration(
                     border: InputBorder.none,
-                    hintText: localizations.table,
+                    counterText: '',
+                    hintText: widget.hint,
                   ),
                 ),
               ),
@@ -86,7 +117,7 @@ class _JoinScoreSheetDialogState extends State<JoinScoreSheetDialog> {
                     width: ConstLayout.dialogButtonWidth,
                     height: ConstLayout.dialogButtonHeight,
                     onTap: _submit,
-                    child: TextLabel(localizations.join),
+                    child: TextLabel(widget.confirmLabel),
                   ),
                 ],
               ),
@@ -98,10 +129,10 @@ class _JoinScoreSheetDialogState extends State<JoinScoreSheetDialog> {
   }
 
   void _submit() {
-    final String tableName = _controller.text.trim();
-    if (tableName.isEmpty) {
+    final String name = _controller.text.trim();
+    if (name.isEmpty) {
       return;
     }
-    Navigator.of(context).pop(tableName);
+    Navigator.of(context).pop(name);
   }
 }

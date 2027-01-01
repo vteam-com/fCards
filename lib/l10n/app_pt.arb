@@ -75,6 +75,7 @@
   "deleteLastRow": "Apagar ultima linha",
   "done": "Concluido",
   "editInitials": "Editar iniciais",
+  "editName": "Editar nome",
   "editPlayers": "Editar jogadores",
   "email": "E-mail",
   "errorLoadingScores": "Erro ao carregar pontuacoes: {error}",
@@ -117,6 +118,10 @@
   "golf9Cards": "9 Cartas",
   "golf9CardsFull": "Golf 9 Cartas",
   "googleSignInFailed": "Falha ao iniciar sessao com Google.",
+  "guest": "Convidado",
+  "guestNamePrompt": "Os outros veem este nome na mesa. Escolhe um que mais ninguém lá use.",
+  "guestNameTitle": "Como te chamas?",
+  "guestStatsNote": "Como convidado, as tuas estatísticas e mesas ficam só neste dispositivo. Podem não passar para uma conta mais tarde.",
   "guideDraw": "Tire uma carta de uma das pilhas",
   "guideFlip": "Vire uma das suas cartas escondidas",
   "guideSwap": "Troque-a por uma das suas cartas",
@@ -198,7 +203,10 @@
   "noTablesYet": "Você ainda não tem mesas para este jogo.",
   "notAllowed": "Nao permitido!",
   "notYourTurn": "Nao e a tua vez!",
+  "play": "Jogar",
   "playAgain": "Jogar novamente",
+  "playAsGuest": "Jogar como convidado",
+  "playAsGuestHint": "Sem conta, só um nome",
   "player": "Jogador",
   "playerCount": "{count, plural, =1{1 jogador} other{{count} jogadores}}",
   "playerIsPlaying": "{player} está a jogar",
@@ -224,6 +232,15 @@
       }
     }
   },
+  "playingAs": "A jogar como {name}",
+  "@playingAs": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "playingAsGuestHint": "És convidado. Vê porquê iniciar sessão.",
   "playInPerson": "Jogar presencialmente",
   "playInPersonDescription": "Joguem com cartas reais. Uma pessoa regista os pontos, ou todos atualizam a mesma folha.",
   "playInPersonHint": "Cartas reais, a app regista os pontos",
@@ -273,7 +290,7 @@
   "scanModelError": "Nao foi possivel carregar o modelo: ",
   "scanModelLoading": "O modelo ainda esta a carregar. Aguarda.",
   "scanNoCameraFound": "Nao foi encontrada nenhuma camara neste dispositivo.",
-  "scanQrToJoin": "Leia o codigo para iniciar sessao e entrar nesta mesa.",
+  "scanQrToJoin": "Lê o código para entrar nesta mesa.",
   "scanRankAce": "As (1)",
   "scanRankAceTitle": "As (1)",
   "scanRankJack": "V (11)",
@@ -292,6 +309,10 @@
   "selectAStatus": "Seleciona um estado",
   "selectTableToJoin": "Seleciona uma mesa",
   "signIn": "Iniciar sessao",
+  "signInBenefitProfile": "A tua foto na classificação",
+  "signInBenefitStats": "As tuas estatísticas em todo o lado",
+  "signInBenefitsTitle": "Porquê iniciar sessão?",
+  "signInBenefitTables": "Reabre as tuas mesas onde for",
   "signOut": "Terminar sessao",
   "signOutFailed": "Falha ao terminar sessao.",
   "skyjo": "Skyjo",

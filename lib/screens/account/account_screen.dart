@@ -10,6 +10,7 @@ import 'package:cards/utils/logger.dart';
 import 'package:cards/widgets/helpers/account_details.dart';
 import 'package:cards/widgets/helpers/app_bottom_sheet.dart';
 import 'package:cards/widgets/helpers/google_mark_icon.dart';
+import 'package:cards/widgets/helpers/guest_name_dialog.dart';
 import 'package:cards/widgets/helpers/initials_dialog.dart';
 import 'package:cards/widgets/helpers/screen.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -30,6 +31,7 @@ class AccountScreen extends StatefulWidget {
 
 class _AccountScreenState extends State<AccountScreen> {
   String? _guestInitials;
+  String? _guestName;
   Future<List<LeaderboardStanding>>? _standings;
 
   @override
@@ -64,13 +66,16 @@ class _AccountScreenState extends State<AccountScreen> {
                         AccountDetails(
                           user: user,
                           guestInitials: _guestInitials,
+                          guestName: user.isAnonymous ? _guestName : null,
                           currentLocaleTag: LocaleController.localeTagFor(
                             Localizations.localeOf(context),
                           ),
                           onLocaleChanged: LocaleController.setLocaleTag,
                           onSignInTap: _signIn,
                           onSignOutTap: _signOut,
-                          onEditInitialsTap: () => _changeInitials(user),
+                          onEditInitialsTap: () => user.isAnonymous
+                              ? _changeGuestName()
+                              : _changeInitials(user),
                           signInProvider: AuthService.currentOAuthProviderType,
                           standings: _standings ??=
                               LeaderboardService.standings(user.uid),
@@ -89,6 +94,15 @@ class _AccountScreenState extends State<AccountScreen> {
               ),
             ),
     );
+  }
+
+  /// Lets a guest change the name they play under.
+  Future<void> _changeGuestName() async {
+    await askGuestName(
+      context,
+      confirmLabel: AppLocalizations.of(context).save,
+    );
+    await _loadGuestInitials();
   }
 
   /// Opens the initials sheet and saves the new value.
@@ -170,10 +184,16 @@ class _AccountScreenState extends State<AccountScreen> {
     return reviewerAccessStream();
   }
 
-  /// Loads the guest player's initials from shared preferences.
+  /// Loads the player's initials, and a guest's name, from this device.
   Future<void> _loadGuestInitials() async {
     final String? initials = await IdentityService.getStoredInitials();
-    if (mounted) setState(() => _guestInitials = initials);
+    final String? name = await IdentityService.getGuestName();
+    if (mounted) {
+      setState(() {
+        _guestInitials = initials;
+        _guestName = name;
+      });
+    }
   }
 
   /// Shows an auth error without leaving the screen.
@@ -202,6 +222,8 @@ class _AccountScreenState extends State<AccountScreen> {
         case _AccountSignInProvider.apple:
           await AuthService.signInWithApple();
       }
+      // The avatar now follows the account instead of the guest's name.
+      await _loadGuestInitials();
       if (mounted) setState(() => _standings = null);
     } on FirebaseAuthException catch (error) {
       if (error.code == 'sign_in_canceled') return;
@@ -218,7 +240,11 @@ class _AccountScreenState extends State<AccountScreen> {
     try {
       await Screen.signOutToHome(
         context: context,
-        signOut: AuthService.signOut,
+        signOut: () async {
+          await AuthService.signOut();
+          // Ask who is playing next instead of reviving an earlier guest.
+          await IdentityService.clearGuestName();
+        },
         ensureSignedIn: AuthService.ensureSignedIn,
       );
     } on FirebaseAuthException catch (error) {

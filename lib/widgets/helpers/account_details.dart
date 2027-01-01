@@ -9,6 +9,7 @@ import 'package:cards/widgets/buttons/button_icon_label.dart';
 import 'package:cards/widgets/buttons/my_button_rectangle.dart';
 import 'package:cards/widgets/helpers/app_panel.dart';
 import 'package:cards/widgets/helpers/player_avatar.dart';
+import 'package:cards/widgets/helpers/sign_in_benefits.dart';
 import 'package:cards/widgets/tables/table_summary.dart';
 import 'package:cards/widgets/text/app_text.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -43,6 +44,7 @@ class AccountDetails extends StatefulWidget {
     this.onCorrectionsTap,
     this.onHigTap,
     this.onLeaderboardTap,
+    this.guestName,
     this.standings,
     super.key,
   });
@@ -53,10 +55,13 @@ class AccountDetails extends StatefulWidget {
   /// Guest initials (for anonymous users).
   final String? guestInitials;
 
+  /// Name a guest typed; null for signed-in players.
+  final String? guestName;
+
   /// Opens the corrections reviewer screen; the entry is hidden when null.
   final VoidCallback? onCorrectionsTap;
 
-  /// Called when the edit initials button is tapped.
+  /// Called when the edit button is tapped: initials, or a guest's name.
   final VoidCallback onEditInitialsTap;
 
   /// Opens the text and button style reference; the entry is hidden when
@@ -107,6 +112,16 @@ class _AccountDetailsState extends State<AccountDetails> {
       spacing: ConstLayout.sizeL,
       children: [
         _buildHeader(colorScheme, localizations, isSignedIn),
+        // Guests see what an account adds, and how to get one, first.
+        if (!isSignedIn) ...[
+          const SignInBenefits(),
+          _buildSignInOutButton(localizations, isSignedIn),
+          TextBody(
+            localizations.guestStatsNote,
+            align: TextAlign.center,
+            color: TextColor.muted,
+          ),
+        ],
         if (widget.onLeaderboardTap != null)
           AppPanel(child: _buildStatsSection(colorScheme, localizations)),
         AppPanel(child: _buildLanguageSection(colorScheme, localizations)),
@@ -122,16 +137,7 @@ class _AccountDetailsState extends State<AccountDetails> {
             label: higTitle,
             onTap: widget.onHigTap!,
           ),
-        MyButtonRectangle.secondary(
-          key: const Key('account.signInOut'),
-          width: double.infinity,
-          height: _AccountDetailsConstants.buttonHeight,
-          onTap: isSignedIn ? widget.onSignOutTap : widget.onSignInTap,
-          child: ButtonIconLabel(
-            icon: isSignedIn ? Icons.logout : Icons.login,
-            label: isSignedIn ? localizations.signOut : localizations.signIn,
-          ),
-        ),
+        if (isSignedIn) _buildSignInOutButton(localizations, isSignedIn),
       ],
     );
   }
@@ -168,7 +174,9 @@ class _AccountDetailsState extends State<AccountDetails> {
                 ),
                 child: IconButton(
                   key: const Key('account.editInitials'),
-                  tooltip: localizations.editInitials,
+                  tooltip: isSignedIn
+                      ? localizations.editInitials
+                      : localizations.editName,
                   icon: Icon(Icons.edit, color: colorScheme.onSecondary),
                   onPressed: widget.onEditInitialsTap,
                 ),
@@ -177,14 +185,16 @@ class _AccountDetailsState extends State<AccountDetails> {
           ],
         ),
         TextTitle(
-          widget.user.displayName ?? _displayInitials,
+          widget.user.displayName ?? widget.guestName ?? _displayInitials,
           align: TextAlign.center,
         ),
         if (isSignedIn && email != null && email.isNotEmpty)
           TextBody(email, align: TextAlign.center, color: TextColor.muted),
         TextBody(
-          '${localizations.typeOfOAuthUsed}$_statsSeparator'
-          '${widget.signInProvider}',
+          isSignedIn
+              ? '${localizations.typeOfOAuthUsed}$_statsSeparator'
+                    '${widget.signInProvider}'
+              : localizations.guest,
           align: TextAlign.center,
           color: TextColor.muted,
         ),
@@ -247,6 +257,23 @@ class _AccountDetailsState extends State<AccountDetails> {
         Icon(icon, color: colorScheme.secondary, size: ConstLayout.iconXS),
         Flexible(child: TextLabel(label, color: TextColor.accent)),
       ],
+    );
+  }
+
+  /// Signs a guest in, or a signed-in player out.
+  Widget _buildSignInOutButton(
+    AppLocalizations localizations,
+    bool isSignedIn,
+  ) {
+    return MyButtonRectangle.secondary(
+      key: const Key('account.signInOut'),
+      width: double.infinity,
+      height: _AccountDetailsConstants.buttonHeight,
+      onTap: isSignedIn ? widget.onSignOutTap : widget.onSignInTap,
+      child: ButtonIconLabel(
+        icon: isSignedIn ? Icons.logout : Icons.login,
+        label: isSignedIn ? localizations.signOut : localizations.signIn,
+      ),
     );
   }
 

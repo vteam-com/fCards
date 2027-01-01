@@ -77,6 +77,7 @@
   "deleteLastRow": "Delete Last Row",
   "done": "Done",
   "editInitials": "Edit initials",
+  "editName": "Edit name",
   "editPlayers": "Edit players",
   "email": "Email",
   "errorLoadingScores": "Error loading scores: {error}",
@@ -126,6 +127,10 @@
   "golf9Cards": "9 Cards",
   "golf9CardsFull": "Golf 9 Cards",
   "googleSignInFailed": "Google sign-in failed.",
+  "guest": "Guest",
+  "guestNamePrompt": "Others see this name at the table. Pick one nobody else there is using.",
+  "guestNameTitle": "What's your name?",
+  "guestStatsNote": "As a guest, your stats and tables stay on this device only. They may not move to an account later.",
   "guideDraw": "Draw a card from either pile",
   "guideFlip": "Flip one of your hidden cards",
   "guideSwap": "Swap it with one of your cards",
@@ -242,7 +247,10 @@
   "noTablesYet": "You have no tables for this game yet.",
   "notAllowed": "Not allowed!",
   "notYourTurn": "It's not your turn!",
+  "play": "Play",
   "playAgain": "Play Again",
+  "playAsGuest": "Play as a guest",
+  "playAsGuestHint": "No account, just a name",
   "player": "Player",
   "playerCount": "{count, plural, =1{1 player} other{{count} players}}",
   "@playerCount": {
@@ -275,6 +283,15 @@
       }
     }
   },
+  "playingAs": "Playing as {name}",
+  "@playingAs": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "playingAsGuestHint": "You're a guest. See why to sign in.",
   "playInPerson": "Play in Person",
   "playInPersonDescription": "Play with real cards. One person keeps score, or everyone updates the same score sheet.",
   "playInPersonHint": "Real cards, the app keeps score",
@@ -326,7 +343,7 @@
   "scanModelError": "Could not load model: ",
   "scanModelLoading": "Model is still loading — please wait.",
   "scanNoCameraFound": "No camera found on this device.",
-  "scanQrToJoin": "Scan to sign in and join this table.",
+  "scanQrToJoin": "Scan to join this table.",
   "scanRankAce": "A (1)",
   "scanRankAceTitle": "Ace (1)",
   "scanRankJack": "J (11)",
@@ -345,6 +362,10 @@
   "selectAStatus": "Select a status",
   "selectTableToJoin": "Select a Table to Join",
   "signIn": "Sign in",
+  "signInBenefitProfile": "Your photo on the leaderboard",
+  "signInBenefitStats": "Keep your stats on any device",
+  "signInBenefitsTitle": "Why sign in?",
+  "signInBenefitTables": "Reopen your tables anywhere",
   "signOut": "Sign out",
   "signOutFailed": "Sign out failed.",
   "skyjo": "Skyjo",

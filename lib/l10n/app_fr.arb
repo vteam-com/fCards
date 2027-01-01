@@ -69,6 +69,7 @@
   "deleteLastRow": "Supprimer la dernière ligne",
   "done": "Terminé",
   "editInitials": "Modifier les initiales",
+  "editName": "Modifier le nom",
   "editPlayers": "Modifier les joueurs",
   "email": "E-mail",
   "errorLoadingScores": "Erreur lors du chargement des scores : {error}",
@@ -111,6 +112,10 @@
   "golf9Cards": "9 Cartes",
   "golf9CardsFull": "Golf 9 Cartes",
   "googleSignInFailed": "Échec de la connexion Google.",
+  "guest": "Invité",
+  "guestNamePrompt": "Les autres voient ce nom à la table. Choisissez-en un que personne d'autre n'y utilise.",
+  "guestNameTitle": "Comment vous appelez-vous ?",
+  "guestStatsNote": "En tant qu'invité, vos statistiques et vos tables restent sur cet appareil. Elles pourraient ne pas passer sur un compte plus tard.",
   "guideDraw": "Piochez une carte dans l'une des piles",
   "guideFlip": "Retournez une de vos cartes cachées",
   "guideSwap": "Échangez-la avec une de vos cartes",
@@ -192,7 +197,10 @@
   "noTablesYet": "Vous n'avez pas encore de table pour ce jeu.",
   "notAllowed": "Action non autorisée !",
   "notYourTurn": "Ce n'est pas votre tour !",
+  "play": "Jouer",
   "playAgain": "Rejouer",
+  "playAsGuest": "Jouer en tant qu'invité",
+  "playAsGuestHint": "Sans compte, juste un nom",
   "player": "Joueur",
   "playerCount": "{count, plural, =1{1 joueur} other{{count} joueurs}}",
   "playerIsPlaying": "{player} joue",
@@ -218,6 +226,15 @@
       }
     }
   },
+  "playingAs": "Vous jouez en tant que {name}",
+  "@playingAs": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "playingAsGuestHint": "Vous êtes invité. Pourquoi se connecter ?",
   "playInPerson": "Jouer en personne",
   "playInPersonDescription": "Jouez avec de vraies cartes. Une personne note le score, ou tout le monde met à jour la même feuille.",
   "playInPersonHint": "Vraies cartes, l'app tient le score",
@@ -267,7 +284,7 @@
   "scanModelError": "Impossible de charger le modèle : ",
   "scanModelLoading": "Le modèle est en cours de chargement — veuillez patienter.",
   "scanNoCameraFound": "Aucune caméra trouvée sur cet appareil.",
-  "scanQrToJoin": "Scannez pour vous connecter et rejoindre cette table.",
+  "scanQrToJoin": "Scannez pour rejoindre cette table.",
   "scanRankAce": "As (1)",
   "scanRankAceTitle": "As (1)",
   "scanRankJack": "V (11)",
@@ -283,6 +300,10 @@
   "selectAStatus": "Sélectionnez un statut",
   "selectTableToJoin": "Sélectionnez une table",
   "signIn": "Se connecter",
+  "signInBenefitProfile": "Votre photo au classement",
+  "signInBenefitStats": "Vos statistiques partout",
+  "signInBenefitsTitle": "Pourquoi se connecter ?",
+  "signInBenefitTables": "Rouvrez vos tables partout",
   "signOut": "Se déconnecter",
   "signOutFailed": "Échec de la déconnexion.",
   "skyjo": "Skyjo",
