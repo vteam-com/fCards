@@ -78,8 +78,8 @@ flutter:
   assets:
     - assets/app_icon.png
     - assets/images/background.png
-    - assets/images/table_top.png
-    - assets/images/back_of_card.png
+    - assets/images/table_top.webp
+    - assets/images/back_of_card.webp
     - assets/images/google.svg
     - assets/generated/
       # for read the config

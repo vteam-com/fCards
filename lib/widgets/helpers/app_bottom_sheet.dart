@@ -45,7 +45,7 @@ Future<T?> showAppBottomSheet<T>({
                 ),
                 borderRadius: borderRadius,
                 image: const DecorationImage(
-                  image: AssetImage('assets/images/table_top.png'),
+                  image: AssetImage('assets/images/table_top.webp'),
                   fit: BoxFit.cover,
                 ),
               ),

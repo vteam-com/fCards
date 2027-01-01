@@ -324,7 +324,7 @@ class _ScreenState extends State<Screen> with SingleTickerProviderStateMixin {
             child: DecoratedBox(
               decoration: BoxDecoration(
                 image: DecorationImage(
-                  image: AssetImage('assets/images/table_top.png'),
+                  image: AssetImage('assets/images/table_top.webp'),
                   fit: BoxFit.cover,
                 ),
               ),

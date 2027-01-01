@@ -31,7 +31,7 @@ class CardFaceFrenchWidget extends StatelessWidget {
     return const DecoratedBox(
       decoration: BoxDecoration(
         image: DecorationImage(
-          image: AssetImage('assets/images/back_of_card.png'),
+          image: AssetImage('assets/images/back_of_card.webp'),
           fit: BoxFit.fill, // adjust the fit as needed
         ),
       ),
