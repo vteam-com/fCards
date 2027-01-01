@@ -2,6 +2,7 @@ import 'package:cards/gen/l10n/app_localizations.dart';
 import 'package:cards/models/app/auth_service.dart';
 import 'package:cards/models/app/constants_layout.dart';
 import 'package:cards/models/app/identity_service.dart';
+import 'package:cards/models/game/backend_model.dart';
 import 'package:cards/models/game/score_session.dart';
 import 'package:cards/models/game/score_session_service.dart';
 import 'package:cards/models/game/table_service.dart';
@@ -71,10 +72,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
   @override
   void initState() {
     super.initState();
-    _loadIdentity();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      _checkForUrlParameters();
-    });
+    _start();
   }
 
   @override
@@ -396,6 +394,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
     if (!mounted || tableName == null) return;
 
     setState(() => _isBusy = true);
+    await startBackend();
     final List<GameLobby> lobbies = await TableService.findLobbies(
       tableName,
       cards: CardMedium.physical,
@@ -443,5 +442,15 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
   /// Switches to [step], e.g. from the play-mode pick to its Start / Join list.
   void _showStep(_WelcomeStep step) {
     setState(() => _step = step);
+  }
+
+  /// Waits for Firebase to restore the player's sign-in, then shows the first
+  /// step or follows an invitation link.
+  Future<void> _start() async {
+    await startFirebase();
+    await _loadIdentity();
+    if (mounted) {
+      _checkForUrlParameters();
+    }
   }
 }

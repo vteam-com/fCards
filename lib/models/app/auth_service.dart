@@ -17,6 +17,7 @@ const String anonymousOAuthProviderType = 'Anonymous';
 class AuthService {
   static final FirebaseAuth _auth = FirebaseAuth.instance;
   static bool _initialized = false;
+  static Future<void>? _pendingGuestSignIn;
 
   /// Emits auth updates whenever Firebase user state changes.
   static Stream<User?> authStateChanges() => _auth.authStateChanges();
@@ -50,12 +51,16 @@ class AuthService {
   }
 
   /// Ensures there is at least an anonymous authenticated user session.
+  ///
+  /// Callers that overlap share one sign-in, so only one guest is created.
   static Future<void> ensureSignedIn() async {
     if (_auth.currentUser != null) {
       return;
     }
 
-    await _auth.signInAnonymously();
+    await (_pendingGuestSignIn ??= _auth.signInAnonymously().whenComplete(
+      () => _pendingGuestSignIn = null,
+    ));
   }
 
   static bool get _usesGoogleSignInPluginFlow =>

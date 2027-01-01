@@ -12,6 +12,16 @@ import 'package:firebase_database/firebase_database.dart';
 export 'package:cards/models/app/firebase_request.dart';
 
 const String _firebaseRoomsNode = 'rooms';
+
+/// Longest wait for the Firebase SDK to initialize before going offline.
+const int _firebaseInitTimeoutSeconds = 13;
+
+/// Longest wait for the (anonymous) sign-in before going offline.
+///
+/// Some browsers (e.g. Brave on iOS with strict shields) never settle Firebase
+/// Auth's storage, so without a limit the app would wait forever.
+const int _signInTimeoutSeconds = 8;
+
 const List<String> _offlineDemoPlayerNames = ['BOB', 'SUE', 'JOHN', 'MARY'];
 
 /// Returns true when [error] represents a Firebase permission denial.
@@ -42,6 +52,55 @@ bool get backendReady => _backendReady;
 set backendReady(bool value) {
   _backendReady = value;
 }
+
+Future<void>? _firebaseStart;
+Future<void>? _backendStart;
+
+/// Runs one startup [step], going offline for this session when it fails.
+Future<void> _runStartupStep(Future<void> Function() step) async {
+  try {
+    await step();
+  } catch (e) {
+    backendReady = false;
+    isRunningOffLine = true;
+    logger.w('Firebase startup failed - falling back to offline mode: $e');
+  }
+}
+
+/// Starts Firebase once and restores the player's earlier sign-in, if any.
+///
+/// This never signs anyone in, so the welcome screen can offer account sign-in
+/// without an anonymous sign-in finishing late and replacing it.
+Future<void> startFirebase() async {
+  if (isRunningOffLine) {
+    return;
+  }
+  await (_firebaseStart ??= _runStartupStep(
+    () =>
+        Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform)
+            .timeout(const Duration(seconds: _firebaseInitTimeoutSeconds)),
+  ));
+}
+
+/// Starts Firebase and signs in anonymously when nobody is signed in.
+///
+/// Completes once the backend is ready or the app has gone offline, and never
+/// throws.
+Future<void> startBackend() async {
+  await startFirebase();
+  if (isBackendStartSettled) {
+    return;
+  }
+  await (_backendStart ??= _runStartupStep(() async {
+    await AuthService.ensureSignedIn().timeout(
+      const Duration(seconds: _signInTimeoutSeconds),
+    );
+    backendReady = true;
+  }));
+}
+
+/// True once startup has either reached the backend or gone offline.
+bool get isBackendStartSettled => backendReady || isRunningOffLine;
 
 /// Initializes the Firebase backend and sets the [backendReady] flag accordingly.
 ///
