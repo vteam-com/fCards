@@ -218,6 +218,7 @@ class GameModel with ChangeNotifier {
   /// - 'state': string representation of game state
   /// - 'gameStartedAt': host start time, shared so every device uses one game id
   void _loadGameState(Map<String, dynamic> json) {
+    // The WebAssembly build reads every Firebase number as a double.
     final gameStartedAtValue = json['gameStartedAt'];
     if (gameStartedAtValue is num) {
       gameStartDate = DateTime.fromMillisecondsSinceEpoch(
@@ -232,12 +233,12 @@ class GameModel with ChangeNotifier {
 
     final playerIdPlayingValue = json['playerIdPlaying'];
     if (playerIdPlayingValue != null) {
-      setActivePlayer(playerIdPlayingValue as int);
+      setActivePlayer((playerIdPlayingValue as num).toInt());
     }
 
     final playerIdAttackingValue = json['playerIdAttacking'];
     if (playerIdAttackingValue != null) {
-      playerIdAttacking = playerIdAttackingValue as int;
+      playerIdAttacking = (playerIdAttackingValue as num).toInt();
     }
 
     final stateValue = json['state'];

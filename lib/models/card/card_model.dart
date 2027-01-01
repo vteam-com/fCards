@@ -18,7 +18,7 @@ class CardModel {
     return CardModel(
       suit: suit,
       rank: rank,
-      value: json['value'] ?? int.tryParse(rank),
+      value: (json['value'] as num?)?.toInt() ?? int.parse(rank),
       isRevealed: json['isRevealed'] ?? false,
     );
   }

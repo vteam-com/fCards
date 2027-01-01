@@ -143,6 +143,35 @@ void main() {
       expect(json['state'], equals(gameModel.gameState.toString()));
     });
 
+    test('should accept whole numbers sent as doubles by WebAssembly', () {
+      final gameModel = getNewSkyjoInstance();
+      gameModel.fromJson({
+        'deck': {
+          'numberOfDecks': 2.0,
+          'cardsDeckPile': [
+            {'rank': '-2', 'suit': '', 'value': -2.0},
+          ],
+        },
+        'playerIdPlaying': 1.0,
+        'playerIdAttacking': 0.0,
+        'players': [
+          for (final String name in testPlayers)
+            {
+              'name': name,
+              'hand': [
+                {'rank': '12', 'suit': '', 'value': 12.0},
+              ],
+            },
+        ],
+      });
+
+      expect(gameModel.deck.numberOfDecks, 2);
+      expect(gameModel.deck.cardsDeckPile.single.value, -2);
+      expect(gameModel.playerIdPlaying, 1);
+      expect(gameModel.playerIdAttacking, 0);
+      expect(gameModel.players.first.hand.first.value, 12);
+    });
+
     test('should correctly deserialize from JSON', () {
       final newGameModel = GameModel(
         gameStyle: GameStyles.skyjo,
