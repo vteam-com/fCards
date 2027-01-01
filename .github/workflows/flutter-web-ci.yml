@@ -121,7 +121,9 @@ jobs:
               echo "✓ Updated hosting configuration using jq: removed source, set public to build/web"
               # Flutter's entry files keep the same names across releases, so
               # make browsers revalidate them instead of caching an old build.
-              jq '.hosting.headers = [{"source": "**/@(index.html|flutter_bootstrap.js|flutter.js|main.dart.js|main.dart.mjs|main.dart.wasm|flutter_service_worker.js|version.json|manifest.json)", "headers": [{"key": "Cache-Control", "value": "no-cache"}]}, {"source": "/", "headers": [{"key": "Cache-Control", "value": "no-cache"}]}]' firebase.json > firebase.json.tmp && mv firebase.json.tmp firebase.json
+              # The icon font holds only the icons a build uses, so an old copy
+              # shows blanks for new icons.
+              jq '.hosting.headers = [{"source": "**/@(index.html|flutter_bootstrap.js|flutter.js|main.dart.js|main.dart.mjs|main.dart.wasm|flutter_service_worker.js|version.json|manifest.json)", "headers": [{"key": "Cache-Control", "value": "no-cache"}]}, {"source": "/assets/fonts/**", "headers": [{"key": "Cache-Control", "value": "no-cache"}]}, {"source": "/", "headers": [{"key": "Cache-Control", "value": "no-cache"}]}]' firebase.json > firebase.json.tmp && mv firebase.json.tmp firebase.json
               echo "✓ Set no-cache headers on Flutter entry files"
             else
               # Fallback to sed if jq is not available - remove source line and add public
