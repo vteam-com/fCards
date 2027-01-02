@@ -30,8 +30,20 @@ class IdentityService {
     changes.value++;
   }
 
-  /// Returns the name this device's guest plays under, or null if none.
+  /// Forgets the guest's name when this device still has one.
+  static Future<void> forgetGuest() async {
+    final prefs = await SharedPreferences.getInstance();
+    if (prefs.containsKey(_guestNameKey)) {
+      await clearGuestName();
+    }
+  }
+
+  /// Returns the name this device's guest plays under, or null if none or if
+  /// an account is signed in.
   static Future<String?> getGuestName() async {
+    if (AuthService.isSignedInWithAccount) {
+      return null;
+    }
     final prefs = await SharedPreferences.getInstance();
     final String name = prefs.getString(_guestNameKey)?.trim() ?? '';
     return name.isEmpty ? null : name;
@@ -186,23 +198,31 @@ class IdentityService {
     }
   }
 
-  /// Returns the Google sign-in display name, or null if not signed in.
-  static String? get googleDisplayName {
-    if (!AuthService.isSignedInWithAccount) {
-      return null;
+  /// Gives the signed-in account the [name] its player typed.
+  static Future<void> saveAccountName(String name) async {
+    try {
+      await AuthService.saveAccountName(
+        name.trim().characters.take(maxGuestNameLength).toString(),
+      );
+      changes.value++;
+    } catch (error) {
+      // The player can go on; the next visit asks again.
+      logger.w('saveAccountName failed: $error');
     }
-    return AuthService.currentUser?.displayName;
   }
 
   /// Resolves the active identity display name.
   ///
-  /// Returns the account's display name when signed in, or the guest's name,
-  /// or stored initials, or null when no identity has been set.
-  static Future<String?> resolveIdentityName() async {
-    final googleName = googleDisplayName;
-    if (googleName != null && googleName.isNotEmpty) {
-      return googleName;
-    }
-    return await getGuestName() ?? await getStoredInitials();
-  }
+  /// Returns the account's name when signed in, never a guest's; otherwise the
+  /// guest's name, or stored initials, or null when no identity has been set.
+  static Future<String?> resolveIdentityName() async =>
+      AuthService.accountName ??
+      await getGuestName() ??
+      await getStoredInitials() ??
+      AuthService.currentUser?.email?.split('@').first;
+
+  /// Returns [resolveIdentityName] the way players are listed at a table, or
+  /// an empty text when unknown.
+  static Future<String> resolvePlayerName() async =>
+      (await resolveIdentityName() ?? '').trim().toUpperCase();
 }

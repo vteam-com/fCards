@@ -73,6 +73,7 @@ class _GolfScoreScreenState extends State<GolfScoreScreen>
   @override
   void initState() {
     super.initState();
+    IdentityService.changes.addListener(_reseat);
     _scoreModelFuture = GolfScoreModel.load().then((model) async {
       final ScoreSheetSetup? setup = widget.setup;
       if (setup != null) {
@@ -95,6 +96,7 @@ class _GolfScoreScreenState extends State<GolfScoreScreen>
 
   @override
   void dispose() {
+    IdentityService.changes.removeListener(_reseat);
     _scoreSessionParticipantsSubscription?.cancel();
     _scoreSessionStateSubscription?.cancel();
     _scoreSessionClosureSubscription?.cancel();

@@ -4,6 +4,8 @@ import 'dart:core';
 import 'package:cards/models/app/auth_service.dart';
 import 'package:cards/models/app/firebase_options.dart';
 import 'package:cards/models/app/firebase_request.dart';
+import 'package:cards/models/app/identity_service.dart';
+import 'package:cards/models/game/golf_score_model.dart';
 import 'package:cards/utils/logger.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -67,9 +69,18 @@ Future<void> _runStartupStep(Future<void> Function() step) async {
   }
 }
 
+/// Connects to Firebase, ends a guest visit left over from an earlier tab, and
+/// forgets the guest whenever an account is signed in.
 Future<void> _initializeFirebase() async {
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   await AuthService.endEarlierGuestVisit();
+  AuthService.userChanges().listen((User? user) {
+    if (user != null && !user.isAnonymous) {
+      // An account plays under its own name only.
+      unawaited(IdentityService.forgetGuest());
+      GolfScoreModel.forgetGuestSheet();
+    }
+  });
 }
 
 /// Starts Firebase once and restores the player's earlier sign-in, if any.

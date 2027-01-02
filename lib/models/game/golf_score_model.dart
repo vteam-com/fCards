@@ -285,6 +285,14 @@ class GolfScoreModel {
     values.forEach(prefs.setString);
   }
 
+  /// Forgets the sheet a guest left behind in this visit.
+  static void forgetGuestSheet() => <String>[
+    _prefsKeyPlayerNames,
+    _prefsKeyScores,
+    _prefsKeyGameType,
+    _prefsKeyTableName,
+  ].forEach(removeGuestSession);
+
   /// Loads the sheet in progress; a guest's lasts only as long as the visit.
   static Future<GolfScoreModel> load() async {
     final prefs = await SharedPreferences.getInstance();

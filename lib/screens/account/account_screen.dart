@@ -225,6 +225,7 @@ class _AccountScreenState extends State<AccountScreen> {
         case _AccountSignInProvider.apple:
           await AuthService.signInWithApple();
       }
+      if (mounted) await askMissingAccountName(context);
       // The avatar now follows the account instead of the guest's name.
       await _loadGuestInitials();
       if (mounted) setState(() => _standings = null);

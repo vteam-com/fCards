@@ -56,6 +56,26 @@ void main() {
     expect(state.movePlayer('missing', 'b'), same(state));
   });
 
+  test('a guest who signs in keeps their column under the new name', () {
+    const ScoreSessionState state = ScoreSessionState(
+      playerIds: ['guest', 'b'],
+      playerNames: ['DUDE', 'SAM'],
+      scores: [
+        [12, 7],
+      ],
+    );
+
+    final ScoreSessionState seated = state.replacePlayer(
+      'guest',
+      'account',
+      'ALEX',
+    );
+    expect(seated.playerIds, ['account', 'b']);
+    expect(seated.playerNames, ['ALEX', 'SAM']);
+    expect(seated.scores, state.scores);
+    expect(state.replacePlayer('missing', 'x', 'X'), same(state));
+  });
+
   test('a returning guest gets their column and scores back', () {
     const ScoreSessionState state = ScoreSessionState(
       playerIds: ['host', 'old-guest'],

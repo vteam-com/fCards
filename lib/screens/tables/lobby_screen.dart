@@ -56,11 +56,13 @@ class _LobbyScreenState extends State<LobbyScreen> {
   @override
   void initState() {
     super.initState();
+    IdentityService.changes.addListener(_reseat);
     _join();
   }
 
   @override
   void dispose() {
+    IdentityService.changes.removeListener(_reseat);
     _lobbySubscription?.cancel();
     _playersSubscription?.cancel();
     super.dispose();
@@ -244,9 +246,7 @@ class _LobbyScreenState extends State<LobbyScreen> {
   /// Loads the lobby, adds this player, and follows everyone who joins.
   Future<void> _join() async {
     final GameLobby? lobby = await TableService.getLobby(widget.lobbyId);
-    final String me = (await IdentityService.resolveIdentityName() ?? '')
-        .trim()
-        .toUpperCase();
+    final String me = await IdentityService.resolvePlayerName();
     if (!mounted) return;
     if (lobby == null) {
       setState(() => _loading = false);
@@ -323,6 +323,23 @@ class _LobbyScreenState extends State<LobbyScreen> {
           ? TableService.renameTable(table.id, name)
           : TableService.renameLobby(lobby, name),
     );
+    await _findGroupTable();
+  }
+
+  /// Puts this player's new name on their seat, after they signed in or
+  /// changed it from the account screen.
+  Future<void> _reseat() async {
+    final String me = await IdentityService.resolvePlayerName();
+    if (!mounted || _lobby == null || _starting || me.isEmpty || me == _me) {
+      return;
+    }
+    setState(() {
+      _players = _players
+          .map((String player) => player == _me ? me : player)
+          .toSet();
+      _me = me;
+    });
+    setPlayersInRoom(widget.lobbyId, _players);
     await _findGroupTable();
   }
 

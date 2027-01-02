@@ -40,6 +40,37 @@ class AuthService {
   /// Whether an anonymous guest session is active; false while offline.
   static bool get isGuestVisit => currentUser?.isAnonymous ?? false;
 
+  /// The signed-in account's own name, or null without an account or a name.
+  static String? get accountName => nameOf(currentUser);
+
+  /// The name of [user]'s account, or null for guests and nameless accounts.
+  ///
+  /// Apple often shares no name, and an account linked to a guest keeps its
+  /// name with the provider only.
+  static String? nameOf(User? user) {
+    if (user == null || user.isAnonymous) {
+      return null;
+    }
+    final String ownName = user.displayName?.trim() ?? '';
+    if (ownName.isNotEmpty) {
+      return ownName;
+    }
+    for (final UserInfo provider in user.providerData) {
+      final String name = provider.displayName?.trim() ?? '';
+      if (name.isNotEmpty) {
+        return name;
+      }
+    }
+    return null;
+  }
+
+  /// Names an account whose provider shared no name.
+  static Future<void> saveAccountName(String name) async =>
+      await currentUser?.updateDisplayName(name);
+
+  /// Emits at startup, on every sign-in, and when a guest becomes an account.
+  static Stream<User?> userChanges() => _auth.userChanges();
+
   /// Returns the linked OAuth provider type, or [anonymousOAuthProviderType].
   static String get currentOAuthProviderType {
     final Set<String> providerIds =

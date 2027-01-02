@@ -391,6 +391,8 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
     try {
       await signIn();
       if (!mounted) return;
+      await askMissingAccountName(context);
+      if (!mounted) return;
       _enterApp();
     } on FirebaseAuthException catch (error) {
       if (!mounted) return;
@@ -466,8 +468,9 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
 
   /// Checks stored identity and advances to the correct step.
   Future<void> _loadIdentity() async {
-    final googleName = IdentityService.googleDisplayName;
-    if (googleName != null && googleName.isNotEmpty) {
+    if (!mounted) return;
+    if (AuthService.isSignedInWithAccount) {
+      await askMissingAccountName(context);
       if (!mounted) return;
       _enterApp();
       return;

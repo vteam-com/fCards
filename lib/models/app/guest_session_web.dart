@@ -19,3 +19,12 @@ void writeGuestSession(String key, String value) {
     logger.w('guest session write failed: $error');
   }
 }
+
+/// Forgets the value under [key].
+void removeGuestSession(String key) {
+  try {
+    web.window.sessionStorage.removeItem(key);
+  } catch (error) {
+    logger.w('guest session clean-up failed: $error');
+  }
+}

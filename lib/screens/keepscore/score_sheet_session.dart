@@ -14,6 +14,7 @@ mixin _ScoreSheetSession on State<GolfScoreScreen> {
 
   /// Table id [_groupTable] was looked up for.
   String? _groupTableLookupId;
+  String? _myPlayerId;
 
   /// Follows the shared sheet's lobby, whose table the host decides.
   StreamSubscription<GameLobby?>? _lobbySubscription;
@@ -371,6 +372,19 @@ mixin _ScoreSheetSession on State<GolfScoreScreen> {
     await _showScoreSessionQrCode(session);
   }
 
+  /// Puts this player's new name on their shared column, after they signed in
+  /// or changed it from the account screen.
+  Future<void> _reseat() async {
+    final ScoreSession? session = _activeScoreSession;
+    final String? oldId = _myPlayerId;
+    final String me = await IdentityService.resolvePlayerName();
+    if (!mounted || session == null || oldId == null || me.isEmpty) {
+      return;
+    }
+    _myPlayerId = AuthService.currentUser?.uid;
+    await ScoreSessionService.reseat(session.id, oldId, me);
+  }
+
   /// The name of the players' table, or of the sheet before it has one.
   String _tableName(GolfScoreModel model) =>
       _groupTable?.name ?? model.tableName;
@@ -385,6 +399,7 @@ mixin _ScoreSheetSession on State<GolfScoreScreen> {
         .listen(_onScoreSessionClosure);
     setState(() {
       _activeScoreSession = session;
+      _myPlayerId = AuthService.currentUser?.uid;
       _scoreSessionParticipants.clear();
       _scoreSessionPlayerIds.clear();
       _groupTable = null;

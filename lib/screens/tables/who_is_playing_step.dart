@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:cards/gen/l10n/app_localizations.dart';
+import 'package:cards/models/app/auth_service.dart';
 import 'package:cards/models/app/constants_layout.dart';
 import 'package:cards/models/app/identity_service.dart';
 import 'package:cards/models/game/backend_model.dart';
@@ -42,6 +43,7 @@ class WhoIsPlayingStep extends StatefulWidget {
 class _WhoIsPlayingStepState extends State<WhoIsPlayingStep> {
   GameLobby? _lobby;
   String _me = '';
+  String? _myId;
   bool _opening = true;
   List<String> _playerIds = <String>[];
   List<String> _players = <String>[];
@@ -50,11 +52,13 @@ class _WhoIsPlayingStepState extends State<WhoIsPlayingStep> {
   @override
   void initState() {
     super.initState();
+    IdentityService.changes.addListener(_reseat);
     _open();
   }
 
   @override
   void dispose() {
+    IdentityService.changes.removeListener(_reseat);
     _stateSubscription?.cancel();
     super.dispose();
   }
@@ -103,9 +107,7 @@ class _WhoIsPlayingStepState extends State<WhoIsPlayingStep> {
 
   /// Adds this player, then opens the shared sheet players can scan into.
   Future<void> _open() async {
-    _me = (await IdentityService.resolveIdentityName() ?? '')
-        .trim()
-        .toUpperCase();
+    _me = await IdentityService.resolvePlayerName();
     if (!mounted) return;
     setState(() => _players = <String>[if (_me.isNotEmpty) _me]);
     _report();
@@ -125,6 +127,7 @@ class _WhoIsPlayingStepState extends State<WhoIsPlayingStep> {
     setState(() {
       _opening = false;
       _session = session;
+      _myId = AuthService.currentUser?.uid;
       _lobby = session == null ? null : lobby;
     });
     if (session == null) return;
@@ -161,4 +164,30 @@ class _WhoIsPlayingStepState extends State<WhoIsPlayingStep> {
   void _report() => widget.onChanged(
     PlayerSelection(players: List<String>.from(_players), lobby: _lobby),
   );
+
+  /// Puts this player's new name on the sheet, after they signed in or
+  /// changed it from the account screen.
+  Future<void> _reseat() async {
+    final String me = await IdentityService.resolvePlayerName();
+    if (!mounted || _opening || me.isEmpty || me == _me) {
+      return;
+    }
+    final String previous = _me;
+    final ScoreSession? session = _session;
+    final String? oldId = _myId;
+    _myId = AuthService.currentUser?.uid;
+    setState(() {
+      _me = me;
+      if (session == null) {
+        _players = _players
+            .map((String player) => player == previous ? me : player)
+            .toList();
+      }
+    });
+    if (session == null) {
+      _report();
+    } else if (oldId != null) {
+      await ScoreSessionService.reseat(session.id, oldId, me);
+    }
+  }
 }

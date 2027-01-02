@@ -353,5 +353,8 @@ void main() {
     final SharedPreferences prefs = await SharedPreferences.getInstance();
     expect(prefs.getKeys(), <String>{'guest_name'});
     expect((await GolfScoreModel.load()).scores.first.first, 21);
+
+    GolfScoreModel.forgetGuestSheet();
+    expect((await GolfScoreModel.load()).scores.first.first, 0);
   });
 }

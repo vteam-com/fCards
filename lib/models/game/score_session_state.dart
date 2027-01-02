@@ -35,6 +35,19 @@ class ScoreSessionState {
     );
   }
 
+  /// Hands the column of [oldId] to the player [newId] called [name].
+  ScoreSessionState replacePlayer(String oldId, String newId, String name) {
+    final int index = playerIds.indexOf(oldId);
+    if (index < 0) {
+      return this;
+    }
+    return ScoreSessionState(
+      playerIds: <String>[...playerIds]..[index] = newId,
+      playerNames: <String>[...playerNames]..[index] = name,
+      scores: scores,
+    );
+  }
+
   /// Gives a returning guest their column back, or returns null when [name]
   /// has none.
   ///

@@ -1,4 +1,5 @@
 import 'package:cards/gen/l10n/app_localizations.dart';
+import 'package:cards/models/app/auth_service.dart';
 import 'package:cards/models/app/constants_layout.dart';
 import 'package:cards/models/app/hig.dart';
 import 'package:cards/models/app/locale_controller.dart';
@@ -186,7 +187,9 @@ class _AccountDetailsState extends State<AccountDetails> {
           ],
         ),
         TextTitle(
-          widget.user.displayName ?? widget.guestName ?? _displayInitials,
+          AuthService.nameOf(widget.user) ??
+              widget.guestName ??
+              _displayInitials,
           align: TextAlign.center,
         ),
         if (isSignedIn && email != null && email.isNotEmpty)

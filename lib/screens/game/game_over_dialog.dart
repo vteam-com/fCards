@@ -1,6 +1,7 @@
 import 'package:cards/gen/l10n/app_localizations.dart';
 import 'package:cards/models/app/auth_service.dart';
 import 'package:cards/models/app/constants_layout.dart';
+import 'package:cards/models/app/identity_service.dart';
 import 'package:cards/models/game/finished_game.dart';
 import 'package:cards/models/game/game_history.dart';
 import 'package:cards/models/game/game_model.dart';
@@ -134,9 +135,11 @@ Future<void> showGameResults(
 /// player to their account, and the service merges the reports. Guests stay a
 /// name in the table's history, without stats.
 Future<void> _recordLeaderboardResult(FinishedGame game) async {
-  final String? uid = AuthService.isSignedInWithAccount
-      ? AuthService.currentUser?.uid
-      : null;
+  // A game begun as a guest stays a guest's, even after signing in.
+  final bool isAccountsGame =
+      AuthService.isSignedInWithAccount &&
+      await IdentityService.resolvePlayerName() == game.loginUserName;
+  final String? uid = isAccountsGame ? AuthService.currentUser?.uid : null;
   final GameResult result = GameResult.fromScores(
     id: '${game.tableId}_${game.startedAt.millisecondsSinceEpoch}',
     tableKey: game.tableId,

@@ -136,6 +136,36 @@ class ScoreSessionService {
     }
   }
 
+  /// Hands the column this device held as [oldId] to whoever plays on it now,
+  /// after a guest signed in or changed their name.
+  static Future<void> reseat(
+    String sessionId,
+    String oldId,
+    String participantName,
+  ) async {
+    final String? uid = AuthService.currentUser?.uid;
+    if (!backendReady || uid == null) {
+      return;
+    }
+    try {
+      await withFirebaseRequestTimeout(
+        () => FirebaseDatabase.instance
+            .ref('$_scoreSessionsNode/$sessionId/$_participantsNode')
+            .update(<String, Object?>{
+              oldId: null,
+              uid: _participantValue(uid, participantName),
+            }),
+      );
+      await _updateState(
+        sessionId,
+        (ScoreSessionState state) =>
+            state.replacePlayer(oldId, uid, _participantName(participantName)),
+      );
+    } catch (error) {
+      logger.w('reseat failed: $error');
+    }
+  }
+
   /// Loads the table details for [sessionId].
   static Future<ScoreSession?> getSession(String sessionId) async {
     await useFirebase();
