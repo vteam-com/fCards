@@ -159,6 +159,15 @@ class _WhoIsPlayingStepState extends State<WhoIsPlayingStep> {
   }
 
   void _report() => widget.onChanged(
-    PlayerSelection(players: List<String>.from(_players), lobby: _lobby),
+    PlayerSelection(
+      players: List<String>.from(_players),
+      lobby: _lobby,
+      typedPlayers: <String>[
+        for (int index = 0; index < _players.length; index++)
+          if (index >= _playerIds.length ||
+              _playerIds[index].startsWith(manualPlayerIdPrefix))
+            _players[index],
+      ],
+    ),
   );
 }

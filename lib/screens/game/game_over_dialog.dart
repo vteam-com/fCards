@@ -93,9 +93,13 @@ void showGameOverDialog(BuildContext context, GameModel gameModel) async {
 
 /// Saves the finished game to the leaderboards.
 ///
-/// Every device in the room calls this; each one links only its own signed-in
-/// player to their account, and the service merges the reports.
+/// Every device in the room calls this; each one reports only its own
+/// signed-in player, and the service merges the reports. Guests report
+/// nothing, so nothing is kept about them.
 Future<void> _recordLeaderboardResult(GameModel gameModel) async {
+  if (!AuthService.isSignedInWithAccount) {
+    return;
+  }
   final String? uid = AuthService.currentUser?.uid;
   final List<String> names = gameModel.getPlayersNames();
   final GameResult result = GameResult.fromScores(
@@ -117,7 +121,7 @@ Future<void> _recordLeaderboardResult(GameModel gameModel) async {
         .toList(),
   );
   await LeaderboardService.recordResult(
-    result,
+    result.withoutGuests(names),
     avatarUrls: <String, String>{?uid: AuthService.currentUser?.photoURL ?? ''},
   );
 }

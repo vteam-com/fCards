@@ -229,14 +229,18 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get guestNamePrompt =>
-      'Les autres voient ce nom à la table. Choisissez-en un que personne d\'autre n\'y utilise.';
+      'Les autres voient ce nom à la table. Choisissez-en un que personne d\'autre n\'y utilise. Seul cet appareil le retient.';
 
   @override
   String get guestNameTitle => 'Comment vous appelez-vous ?';
 
   @override
   String get guestStatsNote =>
-      'En tant qu\'invité, vos statistiques et vos tables restent sur cet appareil. Elles pourraient ne pas passer sur un compte plus tard.';
+      'Les invités ne gardent rien. Nous n\'enregistrons ni vos statistiques ni vos tables. Les parties en ligne et les feuilles partagées sont effacées environ deux jours après. Seul cet appareil retient votre nom.';
+
+  @override
+  String get guestTablesNote =>
+      'Les tables des invités ne sont pas enregistrées. Connectez-vous pour garder les vôtres.';
 
   @override
   String get guideDraw => 'Piochez une carte dans l\'une des piles';
@@ -428,6 +432,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get notYourTurn => 'Ce n\'est pas votre tour !';
 
   @override
+  String get pileDiscard => 'Défausse';
+
+  @override
+  String get pileDraw => 'Pioche';
+
+  @override
   String get play => 'Jouer';
 
   @override
@@ -437,7 +447,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get playAsGuest => 'Jouer en tant qu\'invité';
 
   @override
-  String get playAsGuestHint => 'Sans compte, juste un nom';
+  String get playAsGuestHint => 'Juste un nom. Rien d\'autre n\'est gardé.';
 
   @override
   String get player => 'Joueur';
@@ -472,7 +482,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get playingAsGuestHint => 'Vous êtes invité. Pourquoi se connecter ?';
+  String get playingAsGuestHint => 'Rien n\'est gardé. Pourquoi se connecter ?';
 
   @override
   String get playInPerson => 'Jouer en personne';
@@ -661,6 +671,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get statusFeelingGood => 'Ça va !';
 
   @override
+  String get statusLabel => 'Statut';
+
+  @override
   String get statusOhNo => 'Oh non !';
 
   @override
@@ -723,15 +736,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get youAreDone => 'Vous avez terminé.';
-
-  @override
-  String get pileDiscard => 'Défausse';
-
-  @override
-  String get pileDraw => 'Pioche';
-
-  @override
-  String get statusLabel => 'Statut';
 
   @override
   String get yourTurn => 'À vous';

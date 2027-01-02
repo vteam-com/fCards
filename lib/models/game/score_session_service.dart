@@ -65,6 +65,7 @@ class ScoreSessionService {
           _scoreStateNode: state.toValue(),
         }),
       );
+      await _markGuest(id, participantName);
       return session;
     } on FirebaseException catch (error) {
       logger.w('createScoreSession failed: $error');
@@ -86,7 +87,11 @@ class ScoreSessionService {
       return;
     }
 
+    await _markGuest(sessionId, participantName);
     try {
+      final Set<String> guestIds = AuthService.isSignedInWithAccount
+          ? <String>{}
+          : await _guestIds(sessionId);
       await withFirebaseRequestTimeout(
         () => FirebaseDatabase.instance
             .ref('$_scoreSessionsNode/$sessionId/$_participantsNode/$uid')
@@ -97,6 +102,14 @@ class ScoreSessionService {
           final ScoreSessionState state = ScoreSessionState.fromValue(value);
           if (state.playerIds.contains(uid)) {
             return Transaction.success(value);
+          }
+          final ScoreSessionState? resumed = state.resumeGuest(
+            uid,
+            _participantName(participantName),
+            guestIds,
+          );
+          if (resumed != null) {
+            return Transaction.success(resumed.toValue());
           }
           final List<String> playerIds = [...state.playerIds, uid];
           final List<String> playerNames = [
@@ -428,6 +441,36 @@ class ScoreSessionService {
       logger.w('updateScoreSessionState failed: $error');
     } catch (error) {
       logger.w('updateScoreSessionState failed: $error');
+    }
+  }
+
+  /// Loads the ids of everyone who joined [sessionId] without an account.
+  static Future<Set<String>> _guestIds(String sessionId) async {
+    final DataSnapshot snapshot = await withFirebaseRequestTimeout(
+      () => FirebaseDatabase.instance
+          .ref('$_scoreSessionsNode/$sessionId/$_participantsNode')
+          .get(),
+    );
+    final Object? value = snapshot.value;
+    return <String>{
+      if (value is Map)
+        for (final MapEntry<Object?, Object?> entry in value.entries)
+          if (entry.value case final Map<Object?, Object?> participant
+              when participant[_oAuthTypeNode] == anonymousOAuthProviderType)
+            '${entry.key}',
+    };
+  }
+
+  /// Notes a guest in the session's lobby, which shares its id.
+  static Future<void> _markGuest(
+    String sessionId,
+    String participantName,
+  ) async {
+    if (AuthService.isGuestVisit) {
+      await TableService.markGuest(
+        sessionId,
+        _participantName(participantName),
+      );
     }
   }
 

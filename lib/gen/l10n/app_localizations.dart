@@ -493,7 +493,7 @@ abstract class AppLocalizations {
   /// No description provided for @guestNamePrompt.
   ///
   /// In en, this message translates to:
-  /// **'Others see this name at the table. Pick one nobody else there is using.'**
+  /// **'Others see this name at the table. Pick one nobody else there is using. Only this device remembers it.'**
   String get guestNamePrompt;
 
   /// No description provided for @guestNameTitle.
@@ -505,8 +505,14 @@ abstract class AppLocalizations {
   /// No description provided for @guestStatsNote.
   ///
   /// In en, this message translates to:
-  /// **'As a guest, your stats and tables stay on this device only. They may not move to an account later.'**
+  /// **'Guests keep nothing. We don\'t save your stats or tables. Online games and shared score sheets are erased about two days later. Only this device remembers your name.'**
   String get guestStatsNote;
+
+  /// No description provided for @guestTablesNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Guests\' tables aren\'t saved. Sign in to keep yours.'**
+  String get guestTablesNote;
 
   /// No description provided for @guideDraw.
   ///
@@ -838,6 +844,18 @@ abstract class AppLocalizations {
   /// **'It\'s not your turn!'**
   String get notYourTurn;
 
+  /// No description provided for @pileDiscard.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get pileDiscard;
+
+  /// No description provided for @pileDraw.
+  ///
+  /// In en, this message translates to:
+  /// **'Draw'**
+  String get pileDraw;
+
   /// No description provided for @play.
   ///
   /// In en, this message translates to:
@@ -859,7 +877,7 @@ abstract class AppLocalizations {
   /// No description provided for @playAsGuestHint.
   ///
   /// In en, this message translates to:
-  /// **'No account, just a name'**
+  /// **'Just a name. No stats or tables saved.'**
   String get playAsGuestHint;
 
   /// No description provided for @player.
@@ -901,7 +919,7 @@ abstract class AppLocalizations {
   /// No description provided for @playingAsGuestHint.
   ///
   /// In en, this message translates to:
-  /// **'You\'re a guest. See why to sign in.'**
+  /// **'Nothing is saved. See why to sign in.'**
   String get playingAsGuestHint;
 
   /// No description provided for @playInPerson.
@@ -1246,6 +1264,12 @@ abstract class AppLocalizations {
   /// **'Feeling Good!'**
   String get statusFeelingGood;
 
+  /// No description provided for @statusLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get statusLabel;
+
   /// No description provided for @statusOhNo.
   ///
   /// In en, this message translates to:
@@ -1365,24 +1389,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You are done.'**
   String get youAreDone;
-
-  /// No description provided for @pileDiscard.
-  ///
-  /// In en, this message translates to:
-  /// **'Discard'**
-  String get pileDiscard;
-
-  /// No description provided for @pileDraw.
-  ///
-  /// In en, this message translates to:
-  /// **'Draw'**
-  String get pileDraw;
-
-  /// No description provided for @statusLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Status'**
-  String get statusLabel;
 
   /// No description provided for @yourTurn.
   ///

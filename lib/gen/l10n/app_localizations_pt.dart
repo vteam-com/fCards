@@ -231,14 +231,18 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get guestNamePrompt =>
-      'Os outros veem este nome na mesa. Escolhe um que mais ninguém lá use.';
+      'Os outros veem este nome na mesa. Escolhe um que mais ninguém lá use. Só este dispositivo o memoriza.';
 
   @override
   String get guestNameTitle => 'Como te chamas?';
 
   @override
   String get guestStatsNote =>
-      'Como convidado, as tuas estatísticas e mesas ficam só neste dispositivo. Podem não passar para uma conta mais tarde.';
+      'Os convidados não guardam nada. Não guardamos as tuas estatísticas nem as tuas mesas. Os jogos online e as folhas partilhadas são apagados cerca de dois dias depois. Só este dispositivo memoriza o teu nome.';
+
+  @override
+  String get guestTablesNote =>
+      'As mesas dos convidados não são guardadas. Inicia sessão para guardares as tuas.';
 
   @override
   String get guideDraw => 'Tire uma carta de uma das pilhas';
@@ -429,6 +433,12 @@ class AppLocalizationsPt extends AppLocalizations {
   String get notYourTurn => 'Nao e a tua vez!';
 
   @override
+  String get pileDiscard => 'Descarte';
+
+  @override
+  String get pileDraw => 'Baralho';
+
+  @override
   String get play => 'Jogar';
 
   @override
@@ -438,7 +448,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get playAsGuest => 'Jogar como convidado';
 
   @override
-  String get playAsGuestHint => 'Sem conta, só um nome';
+  String get playAsGuestHint => 'Só um nome. Nada mais é guardado.';
 
   @override
   String get player => 'Jogador';
@@ -473,7 +483,7 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get playingAsGuestHint => 'És convidado. Vê porquê iniciar sessão.';
+  String get playingAsGuestHint => 'Nada é guardado. Vê porquê iniciar sessão.';
 
   @override
   String get playInPerson => 'Jogar presencialmente';
@@ -662,6 +672,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get statusFeelingGood => 'A sentir-me bem!';
 
   @override
+  String get statusLabel => 'Estado';
+
+  @override
   String get statusOhNo => 'Oh nao!';
 
   @override
@@ -724,15 +737,6 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get youAreDone => 'Terminaste.';
-
-  @override
-  String get pileDiscard => 'Descarte';
-
-  @override
-  String get pileDraw => 'Baralho';
-
-  @override
-  String get statusLabel => 'Estado';
 
   @override
   String get yourTurn => 'Sua vez';
@@ -964,14 +968,18 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get guestNamePrompt =>
-      'Os outros veem este nome na mesa. Escolhe um que mais ninguém lá use.';
+      'Os outros veem este nome na mesa. Escolhe um que mais ninguém lá use. Só este dispositivo o memoriza.';
 
   @override
   String get guestNameTitle => 'Como te chamas?';
 
   @override
   String get guestStatsNote =>
-      'Como convidado, as tuas estatísticas e mesas ficam só neste dispositivo. Podem não passar para uma conta mais tarde.';
+      'Os convidados não guardam nada. Não guardamos as tuas estatísticas nem as tuas mesas. Os jogos online e as folhas partilhadas são apagados cerca de dois dias depois. Só este dispositivo memoriza o teu nome.';
+
+  @override
+  String get guestTablesNote =>
+      'As mesas dos convidados não são guardadas. Inicia sessão para guardares as tuas.';
 
   @override
   String get guideDraw => 'Tira uma carta de um dos montes';
@@ -1162,6 +1170,12 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   String get notYourTurn => 'Nao e a tua vez!';
 
   @override
+  String get pileDiscard => 'Descarte';
+
+  @override
+  String get pileDraw => 'Baralho';
+
+  @override
   String get play => 'Jogar';
 
   @override
@@ -1171,7 +1185,7 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   String get playAsGuest => 'Jogar como convidado';
 
   @override
-  String get playAsGuestHint => 'Sem conta, só um nome';
+  String get playAsGuestHint => 'Só um nome. Nada mais é guardado.';
 
   @override
   String get player => 'Jogador';
@@ -1206,7 +1220,7 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   }
 
   @override
-  String get playingAsGuestHint => 'És convidado. Vê porquê iniciar sessão.';
+  String get playingAsGuestHint => 'Nada é guardado. Vê porquê iniciar sessão.';
 
   @override
   String get playInPerson => 'Jogar presencialmente';
@@ -1395,6 +1409,9 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   String get statusFeelingGood => 'A sentir-me bem!';
 
   @override
+  String get statusLabel => 'Estado';
+
+  @override
   String get statusOhNo => 'Oh nao!';
 
   @override
@@ -1457,15 +1474,6 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get youAreDone => 'Terminaste.';
-
-  @override
-  String get pileDiscard => 'Descarte';
-
-  @override
-  String get pileDraw => 'Baralho';
-
-  @override
-  String get statusLabel => 'Estado';
 
   @override
   String get yourTurn => 'A tua vez';

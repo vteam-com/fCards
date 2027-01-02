@@ -1,3 +1,4 @@
+import 'package:cards/models/app/identity_service.dart';
 import 'package:cards/models/game/golf_score_model.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -338,5 +339,19 @@ void main() {
         expect(scoreModel.getPlayerTotalScore(0), equals(largeScore));
       });
     });
+  });
+
+  test("a guest's sheet is never written to the device", () async {
+    SharedPreferences.setMockInitialValues(<String, Object>{});
+    await IdentityService.saveGuestName('SAM');
+    final GolfScoreModel sheet = GolfScoreModel(
+      playerNames: <String>['SAM', 'ALEX'],
+    );
+    sheet.updateScore(0, 0, 21);
+    await pumpEventQueue();
+
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    expect(prefs.getKeys(), <String>{'guest_name'});
+    expect((await GolfScoreModel.load()).scores.first.first, 21);
   });
 }

@@ -15,7 +15,7 @@ const int _maxInitialsLength = 2;
 /// Persists and retrieves the player's chosen identity.
 ///
 /// Identity is either the display name of a signed-in account or the name a
-/// guest typed, which stays on this device.
+/// guest last typed, which this device alone remembers.
 class IdentityService {
   /// Longest name a guest can type (Fibonacci), so it fits beside the cards.
   static const int maxGuestNameLength = 13;
@@ -36,6 +36,15 @@ class IdentityService {
     final String name = prefs.getString(_guestNameKey)?.trim() ?? '';
     return name.isEmpty ? null : name;
   }
+
+  /// Whether this player has no account, so nothing about their games may be
+  /// kept.
+  static Future<bool> isGuest() async =>
+      isGuestOn(await SharedPreferences.getInstance());
+
+  /// Same as [isGuest], for callers that already hold this device's [prefs].
+  static bool isGuestOn(SharedPreferences prefs) =>
+      AuthService.currentUser?.isAnonymous ?? prefs.containsKey(_guestNameKey);
 
   /// Returns up to two initials for [name]: of its first two words, or the
   /// start of its only word.
@@ -103,6 +112,10 @@ class IdentityService {
       if (guestName != null) {
         return initialsFromName(guestName);
       }
+      if (AuthService.isGuestVisit) {
+        // Initials left on the device belong to an account's player.
+        return null;
+      }
     }
 
     final prefs = await SharedPreferences.getInstance();
@@ -111,9 +124,7 @@ class IdentityService {
         ? null
         : _normalizeInitials(localInitials);
 
-    final String? uid = AuthService.isSignedInWithAccount
-        ? AuthService.currentUser?.uid
-        : null;
+    final String? uid = AuthService.currentUser?.uid;
     if (uid != null) {
       try {
         final DataSnapshot snapshot = await withFirebaseRequestTimeout(

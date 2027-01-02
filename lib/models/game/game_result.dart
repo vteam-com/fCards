@@ -141,29 +141,51 @@ class GameResult {
   Iterable<GameResultPlayer> get winners =>
       players.where((GameResultPlayer player) => player.isWinner);
 
-  /// Returns this result with account ids from [other] filled in where this
-  /// copy only knows the player's name.
+  /// Returns this result without [guests], whose games aren't kept.
+  GameResult withoutGuests(Iterable<String> guests) {
+    final Set<String> names = guests.toSet();
+    return _withPlayers(
+      players
+          .where(
+            (GameResultPlayer player) =>
+                player.hasAccount || !names.contains(player.name),
+          )
+          .toList(),
+    );
+  }
+
+  /// Returns this result with the players and account ids of [other] added.
   ///
-  /// Each device of an online game only knows its own player's account, so
-  /// results are merged as devices report in.
+  /// Each device of an online game reports only its own player, so results
+  /// are merged as devices report in.
   GameResult mergeAccounts(GameResult other) {
     final Map<String, String> uidsByName = <String, String>{
       for (final GameResultPlayer player in other.players)
         if (player.hasAccount) player.name: player.uid,
     };
-    return GameResult(
-      id: id,
-      tableKey: tableKey,
-      tableName: tableName,
-      style: style,
-      cards: cards,
-      endedAt: endedAt,
-      players: players.map((GameResultPlayer player) {
-        final String? uid = uidsByName[player.name];
-        return player.hasAccount || uid == null ? player : player.withUid(uid);
-      }).toList(),
-    );
+    final Set<String> names = players
+        .map((GameResultPlayer player) => player.name)
+        .toSet();
+    return _withPlayers(<GameResultPlayer>[
+      for (final GameResultPlayer player in players)
+        player.hasAccount || !uidsByName.containsKey(player.name)
+            ? player
+            : player.withUid(uidsByName[player.name]!),
+      ...other.players.where(
+        (GameResultPlayer player) => !names.contains(player.name),
+      ),
+    ]);
   }
+
+  GameResult _withPlayers(List<GameResultPlayer> players) => GameResult(
+    id: id,
+    tableKey: tableKey,
+    tableName: tableName,
+    style: style,
+    cards: cards,
+    endedAt: endedAt,
+    players: players,
+  );
 
   /// Serializes the result for Firebase.
   Map<String, Object> toValue() => <String, Object>{

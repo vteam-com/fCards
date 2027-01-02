@@ -232,14 +232,18 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get guestNamePrompt =>
-      'Los demás verán este nombre en la mesa. Elige uno que nadie más use allí.';
+      'Los demás verán este nombre en la mesa. Elige uno que nadie más use allí. Solo este dispositivo lo recuerda.';
 
   @override
   String get guestNameTitle => '¿Cómo te llamas?';
 
   @override
   String get guestStatsNote =>
-      'Como invitado, tus estadísticas y mesas se quedan solo en este dispositivo. Puede que no pasen a una cuenta más adelante.';
+      'Los invitados no conservan nada. No guardamos tus estadísticas ni tus mesas. Las partidas en línea y las hojas compartidas se borran unos dos días después. Solo este dispositivo recuerda tu nombre.';
+
+  @override
+  String get guestTablesNote =>
+      'Las mesas de los invitados no se guardan. Inicia sesión para conservar las tuyas.';
 
   @override
   String get guideDraw => 'Roba una carta de uno de los montones';
@@ -431,6 +435,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get notYourTurn => 'No es tu turno!';
 
   @override
+  String get pileDiscard => 'Descarte';
+
+  @override
+  String get pileDraw => 'Mazo';
+
+  @override
   String get play => 'Jugar';
 
   @override
@@ -440,7 +450,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get playAsGuest => 'Jugar como invitado';
 
   @override
-  String get playAsGuestHint => 'Sin cuenta, solo un nombre';
+  String get playAsGuestHint => 'Solo un nombre. No se guarda nada más.';
 
   @override
   String get player => 'Jugador';
@@ -476,7 +486,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get playingAsGuestHint =>
-      'Eres invitado. Mira por qué iniciar sesión.';
+      'No se guarda nada. Mira por qué iniciar sesión.';
 
   @override
   String get playInPerson => 'Jugar en persona';
@@ -666,6 +676,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get statusFeelingGood => 'Todo bien!';
 
   @override
+  String get statusLabel => 'Estado';
+
+  @override
   String get statusOhNo => 'Ay no!';
 
   @override
@@ -729,15 +742,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get youAreDone => 'Has terminado.';
-
-  @override
-  String get pileDiscard => 'Descarte';
-
-  @override
-  String get pileDraw => 'Mazo';
-
-  @override
-  String get statusLabel => 'Estado';
 
   @override
   String get yourTurn => 'Tu turno';

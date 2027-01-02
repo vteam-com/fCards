@@ -122,7 +122,8 @@ class _AccountDetailsState extends State<AccountDetails> {
             color: TextColor.muted,
           ),
         ],
-        if (widget.onLeaderboardTap != null)
+        // A guest has no stats to show: none are kept.
+        if (isSignedIn && widget.onLeaderboardTap != null)
           AppPanel(child: _buildStatsSection(colorScheme, localizations)),
         AppPanel(child: _buildLanguageSection(colorScheme, localizations)),
         if (widget.onCorrectionsTap != null)

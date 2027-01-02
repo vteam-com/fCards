@@ -1,6 +1,7 @@
 import 'package:cards/gen/l10n/app_localizations.dart';
 import 'package:cards/models/app/auth_service.dart';
 import 'package:cards/models/app/constants_layout.dart';
+import 'package:cards/models/app/identity_service.dart';
 import 'package:cards/models/card/card_model.dart';
 import 'package:cards/models/game/game_styles.dart';
 import 'package:cards/models/game/golf_score_model.dart';
@@ -204,7 +205,9 @@ class _StartTableScreenState extends State<StartTableScreen> {
           const CircularProgressIndicator()
         else if (tables.isEmpty)
           TextBody(
-            localizations.noTablesYet,
+            AuthService.isGuestVisit
+                ? localizations.guestTablesNote
+                : localizations.noTablesYet,
             align: TextAlign.center,
             color: TextColor.muted,
           )
@@ -247,12 +250,20 @@ class _StartTableScreenState extends State<StartTableScreen> {
   Future<void> _openSheet() async {
     final PlayerSelection selection = _selection;
     setState(() => _busy = true);
+    final GameLobby? opened = selection.lobby;
+    final GameLobby? lobby = opened == null
+        ? null
+        : await TableService.getLobby(opened.id) ?? opened;
     final GameTable table = await TableService.resolveTable(
       gameType: _gameType,
       players: selection.players,
-      proposedName: selection.lobby?.name ?? '',
+      proposedName: lobby?.name ?? '',
+      guests: <String>[
+        ...?lobby?.guests,
+        // Names a guest typed are as much theirs as their own.
+        if (await IdentityService.isGuest()) ...selection.typedPlayers,
+      ],
     );
-    final GameLobby? lobby = selection.lobby;
     if (lobby != null) {
       await TableService.attachLobby(lobby, table);
     }

@@ -1,3 +1,5 @@
+import 'package:cards/models/app/guest_session.dart';
+import 'package:cards/utils/logger.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
@@ -15,6 +17,8 @@ const String anonymousOAuthProviderType = 'Anonymous';
 
 /// Authentication helper for guest mode and Google sign-in flows.
 class AuthService {
+  static const String _guestVisitKey = 'guest_visit';
+  static const String _guestVisitActive = 'active';
   static final FirebaseAuth _auth = FirebaseAuth.instance;
   static bool _initialized = false;
   static Future<void>? _pendingGuestSignIn;
@@ -32,6 +36,9 @@ class AuthService {
     final user = currentUser;
     return user != null && !user.isAnonymous;
   }
+
+  /// Whether an anonymous guest session is active; false while offline.
+  static bool get isGuestVisit => currentUser?.isAnonymous ?? false;
 
   /// Returns the linked OAuth provider type, or [anonymousOAuthProviderType].
   static String get currentOAuthProviderType {
@@ -58,9 +65,40 @@ class AuthService {
       return;
     }
 
-    await (_pendingGuestSignIn ??= _auth.signInAnonymously().whenComplete(
+    await (_pendingGuestSignIn ??= _signInGuest().whenComplete(
       () => _pendingGuestSignIn = null,
     ));
+  }
+
+  /// Signs in a new guest, whose session ends when the browser tab closes.
+  static Future<void> _signInGuest() async {
+    if (kIsWeb) {
+      await _auth.setPersistence(Persistence.SESSION);
+    }
+    await _auth.signInAnonymously();
+    writeGuestSession(_guestVisitKey, _guestVisitActive);
+  }
+
+  /// Drops a guest session left over from an earlier visit, so each visit
+  /// starts as a new guest. A page reload belongs to the same visit.
+  static Future<void> endEarlierGuestVisit() async {
+    final bool isGuest = _auth.currentUser?.isAnonymous ?? false;
+    if (isGuest && readGuestSession(_guestVisitKey) == null) {
+      await _auth.signOut();
+    }
+  }
+
+  /// Signs in with a popup, then keeps the account signed in after the tab
+  /// closes, which a guest session before it would not.
+  static Future<UserCredential> _signInWithPopup(AuthProvider provider) async {
+    // The popup comes first: browsers block one that does not open right away.
+    final UserCredential credential = await _auth.signInWithPopup(provider);
+    try {
+      await _auth.setPersistence(Persistence.LOCAL);
+    } catch (error) {
+      logger.w('keeping the account signed in failed: $error');
+    }
+    return credential;
   }
 
   static bool get _usesGoogleSignInPluginFlow =>
@@ -171,7 +209,7 @@ class AuthService {
     AuthProvider provider,
   ) async {
     if (kIsWeb) {
-      return _auth.signInWithPopup(provider);
+      return _signInWithPopup(provider);
     }
 
     final User? user = _auth.currentUser;

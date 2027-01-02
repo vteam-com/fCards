@@ -35,6 +35,28 @@ class ScoreSessionState {
     );
   }
 
+  /// Gives a returning guest their column back, or returns null when [name]
+  /// has none.
+  ///
+  /// A guest who closed the app comes back with a new [uid], so their column
+  /// is found by name among those of the [guestIds].
+  ScoreSessionState? resumeGuest(
+    String uid,
+    String name,
+    Set<String> guestIds,
+  ) {
+    for (int index = 0; index < playerIds.length; index++) {
+      if (playerNames[index] == name && guestIds.contains(playerIds[index])) {
+        return ScoreSessionState(
+          playerIds: <String>[...playerIds]..[index] = uid,
+          playerNames: playerNames,
+          scores: scores,
+        );
+      }
+    }
+    return null;
+  }
+
   /// Parses a Firebase Realtime Database score-state value.
   factory ScoreSessionState.fromValue(Object? value) {
     if (value is! Map) {

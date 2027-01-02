@@ -1,3 +1,5 @@
+import 'package:cards/models/app/auth_service.dart';
+
 /// A score-session participant with a score label and account metadata.
 class ScoreSessionParticipant {
   /// Creates participant metadata read from a score session.
@@ -27,4 +29,7 @@ class ScoreSessionParticipant {
 
   /// Provider type used to authenticate the account.
   final String oAuthType;
+
+  /// Whether the participant plays without an account.
+  bool get isGuest => oAuthType == anonymousOAuthProviderType;
 }

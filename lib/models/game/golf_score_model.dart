@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+import 'package:cards/models/app/guest_session.dart';
+import 'package:cards/models/app/identity_service.dart';
 import 'package:cards/models/game/game_styles.dart';
 import 'package:cards/models/game/score_sheet_setup.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -269,18 +271,28 @@ class GolfScoreModel {
     if (!persistChanges) {
       return;
     }
+    final Map<String, String> values = <String, String>{
+      _prefsKeyPlayerNames: jsonEncode(playerNames),
+      _prefsKeyScores: jsonEncode(scores),
+      _prefsKeyGameType: gameType.name,
+      _prefsKeyTableName: tableName,
+    };
     final prefs = await SharedPreferences.getInstance();
-    prefs.setString(_prefsKeyPlayerNames, jsonEncode(playerNames));
-    prefs.setString(_prefsKeyScores, jsonEncode(scores));
-    prefs.setString(_prefsKeyGameType, gameType.name);
-    prefs.setString(_prefsKeyTableName, tableName);
+    if (IdentityService.isGuestOn(prefs)) {
+      values.forEach(writeGuestSession);
+      return;
+    }
+    values.forEach(prefs.setString);
   }
 
-  ///
+  /// Loads the sheet in progress; a guest's lasts only as long as the visit.
   static Future<GolfScoreModel> load() async {
     final prefs = await SharedPreferences.getInstance();
-    final playerNamesJson = prefs.getString(_prefsKeyPlayerNames);
-    final scoresJson = prefs.getString(_prefsKeyScores);
+    final String? Function(String) read = IdentityService.isGuestOn(prefs)
+        ? readGuestSession
+        : prefs.getString;
+    final playerNamesJson = read(_prefsKeyPlayerNames);
+    final scoresJson = read(_prefsKeyScores);
 
     if (playerNamesJson != null && scoresJson != null) {
       try {
@@ -293,11 +305,9 @@ class GolfScoreModel {
           playerNames: playerNames,
           scores: scores,
           gameType:
-              GameStyles.values.asNameMap()[prefs.getString(
-                _prefsKeyGameType,
-              )] ??
+              GameStyles.values.asNameMap()[read(_prefsKeyGameType)] ??
               GameStyles.frenchCards9,
-          tableName: prefs.getString(_prefsKeyTableName) ?? '',
+          tableName: read(_prefsKeyTableName) ?? '',
         );
       } catch (_) {
         // Handle corrupted JSON data by returning default model

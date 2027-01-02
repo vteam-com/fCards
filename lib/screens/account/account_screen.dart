@@ -77,8 +77,11 @@ class _AccountScreenState extends State<AccountScreen> {
                               ? _changeGuestName()
                               : _changeInitials(user),
                           signInProvider: AuthService.currentOAuthProviderType,
-                          standings: _standings ??=
-                              LeaderboardService.standings(user.uid),
+                          standings: user.isAnonymous
+                              ? null
+                              : _standings ??= LeaderboardService.standings(
+                                  user.uid,
+                                ),
                           onLeaderboardTap: () =>
                               Navigator.pushNamed(context, '/leaderboard'),
                           onHigTap: kDebugMode

@@ -229,14 +229,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guestNamePrompt =>
-      'Others see this name at the table. Pick one nobody else there is using.';
+      'Others see this name at the table. Pick one nobody else there is using. Only this device remembers it.';
 
   @override
   String get guestNameTitle => 'What\'s your name?';
 
   @override
   String get guestStatsNote =>
-      'As a guest, your stats and tables stay on this device only. They may not move to an account later.';
+      'Guests keep nothing. We don\'t save your stats or tables. Online games and shared score sheets are erased about two days later. Only this device remembers your name.';
+
+  @override
+  String get guestTablesNote =>
+      'Guests\' tables aren\'t saved. Sign in to keep yours.';
 
   @override
   String get guideDraw => 'Draw a card from either pile';
@@ -426,6 +430,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notYourTurn => 'It\'s not your turn!';
 
   @override
+  String get pileDiscard => 'Discard';
+
+  @override
+  String get pileDraw => 'Draw';
+
+  @override
   String get play => 'Play';
 
   @override
@@ -435,7 +445,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get playAsGuest => 'Play as a guest';
 
   @override
-  String get playAsGuestHint => 'No account, just a name';
+  String get playAsGuestHint => 'Just a name. No stats or tables saved.';
 
   @override
   String get player => 'Player';
@@ -470,7 +480,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get playingAsGuestHint => 'You\'re a guest. See why to sign in.';
+  String get playingAsGuestHint => 'Nothing is saved. See why to sign in.';
 
   @override
   String get playInPerson => 'Play in Person';
@@ -655,6 +665,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get statusFeelingGood => 'Feeling Good!';
 
   @override
+  String get statusLabel => 'Status';
+
+  @override
   String get statusOhNo => 'Oh NO!';
 
   @override
@@ -717,15 +730,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get youAreDone => 'You are done.';
-
-  @override
-  String get pileDiscard => 'Discard';
-
-  @override
-  String get pileDraw => 'Draw';
-
-  @override
-  String get statusLabel => 'Status';
 
   @override
   String get yourTurn => 'Your turn';

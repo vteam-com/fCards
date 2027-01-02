@@ -67,6 +67,11 @@ Future<void> _runStartupStep(Future<void> Function() step) async {
   }
 }
 
+Future<void> _initializeFirebase() async {
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  await AuthService.endEarlierGuestVisit();
+}
+
 /// Starts Firebase once and restores the player's earlier sign-in, if any.
 ///
 /// This never signs anyone in, so the welcome screen can offer account sign-in
@@ -76,9 +81,9 @@ Future<void> startFirebase() async {
     return;
   }
   await (_firebaseStart ??= _runStartupStep(
-    () =>
-        Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform)
-            .timeout(const Duration(seconds: _firebaseInitTimeoutSeconds)),
+    () => _initializeFirebase().timeout(
+      const Duration(seconds: _firebaseInitTimeoutSeconds),
+    ),
   ));
 }
 

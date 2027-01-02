@@ -116,7 +116,11 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
   /// Builds the ranked list, or a message while empty or unavailable.
   Widget _buildBoard(AppLocalizations localizations) {
     if (_scope == _LeaderboardScope.tables && _tableKey == null) {
-      return _buildMessage(localizations.leaderboardNoTables);
+      return _buildMessage(
+        AuthService.isGuestVisit
+            ? localizations.guestTablesNote
+            : localizations.leaderboardNoTables,
+      );
     }
     return FutureBuilder<List<LeaderboardEntry>>(
       future: _entries,

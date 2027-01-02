@@ -55,4 +55,21 @@ void main() {
     expect(moved.movePlayer('a', 'b').playerIds, state.playerIds);
     expect(state.movePlayer('missing', 'b'), same(state));
   });
+
+  test('a returning guest gets their column and scores back', () {
+    const ScoreSessionState state = ScoreSessionState(
+      playerIds: ['host', 'old-guest'],
+      playerNames: ['JP', 'SAM'],
+      scores: [
+        [12, 7],
+      ],
+    );
+
+    final ScoreSessionState? resumed = state.resumeGuest('new-guest', 'SAM', {
+      'old-guest',
+    });
+    expect(resumed?.playerIds, ['host', 'new-guest']);
+    expect(resumed?.scores, state.scores);
+    expect(state.resumeGuest('new-guest', 'JP', {'old-guest'}), isNull);
+  });
 }

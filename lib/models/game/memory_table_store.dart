@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:cards/models/game/table_store.dart';
 
+const String _pathSeparator = '/';
+
 /// In-memory [TableStore] for the offline demo and tests.
 class MemoryTableStore implements TableStore {
   final Map<String, Object?> _root = <String, Object?>{};
@@ -27,6 +29,18 @@ class MemoryTableStore implements TableStore {
     }
     parent[parts.last] = _copy(value);
     _changes.add(path);
+  }
+
+  @override
+  Future<void> remove(String path) async {
+    final List<String> parts = _parts(path);
+    final Object? parent = _node(
+      parts.take(parts.length - 1).join(_pathSeparator),
+    );
+    if (parent is Map) {
+      parent.remove(parts.last);
+      _changes.add(path);
+    }
   }
 
   @override
@@ -92,8 +106,10 @@ class MemoryTableStore implements TableStore {
     return node;
   }
 
-  static List<String> _parts(String path) =>
-      path.split('/').where((String part) => part.isNotEmpty).toList();
+  static List<String> _parts(String path) => path
+      .split(_pathSeparator)
+      .where((String part) => part.isNotEmpty)
+      .toList();
 
   /// Deep-copies maps and lists so stored values can't be mutated from outside.
   static Object? _copy(Object? value) {

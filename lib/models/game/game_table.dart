@@ -7,6 +7,9 @@ const String _createdAtNode = 'created_at';
 const String _lastPlayedNode = 'last_played';
 const String _idSeparator = '|';
 
+/// Stands in for every guest in a saved table.
+const String guestPlayerName = 'GUEST';
+
 /// A group of players who play one game type together.
 ///
 /// A table is identified by its game type and its exact set of players, so a
@@ -53,7 +56,8 @@ class GameTable {
     );
   }
 
-  /// Derived from [gameType] and [players]; see [idFor].
+  /// Derived from [gameType] and [players]; see [idFor]. Empty for a group of
+  /// guests, whose table is never saved.
   final String id;
 
   /// Editable display name, unique among tables.
@@ -79,6 +83,27 @@ class GameTable {
           .toSet()
           .toList()
         ..sort();
+
+  /// Whether the table is kept after the game.
+  bool get isSaved => id.isNotEmpty;
+
+  /// The normalized [players] with everyone in [guests] as an unnamed guest,
+  /// or nobody when they are all guests: there is no one to keep a table for.
+  static List<String> withoutGuestNames(
+    Iterable<String> players,
+    Iterable<String> guests,
+  ) {
+    final Set<String> hidden = normalizePlayers(guests).toSet();
+    final List<String> named = normalizePlayers(players);
+    if (named.every(hidden.contains)) {
+      return <String>[];
+    }
+    return normalizePlayers(
+      named.map(
+        (String player) => hidden.contains(player) ? guestPlayerName : player,
+      ),
+    );
+  }
 
   /// Returns [name] in double quotes, the way table names are displayed:
   /// they are two random words, so the quotes keep them together.

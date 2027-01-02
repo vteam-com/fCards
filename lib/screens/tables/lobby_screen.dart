@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:cards/gen/l10n/app_localizations.dart';
+import 'package:cards/models/app/auth_service.dart';
 import 'package:cards/models/app/constants_layout.dart';
 import 'package:cards/models/app/identity_service.dart';
 import 'package:cards/models/game/backend_model.dart';
@@ -232,6 +233,7 @@ class _LobbyScreenState extends State<LobbyScreen> {
     final GameTable? table = await TableService.findTable(
       lobby.gameType,
       players,
+      guests: lobby.guests,
     );
     if (mounted && players.length == _players.length) {
       setState(() => _groupTable = table);
@@ -249,6 +251,9 @@ class _LobbyScreenState extends State<LobbyScreen> {
       setState(() => _loading = false);
       return;
     }
+    if (AuthService.isGuestVisit) {
+      await TableService.markGuest(widget.lobbyId, me);
+    }
     final List<String> players = await getPlayersInRoom(widget.lobbyId);
     if (!mounted) return;
     setState(() {
@@ -262,6 +267,7 @@ class _LobbyScreenState extends State<LobbyScreen> {
         .listen((GameLobby? updated) {
           if (updated != null && mounted) {
             setState(() => _lobby = updated);
+            _findGroupTable();
           }
         });
     if (!isRunningOffLine) {
@@ -303,10 +309,12 @@ class _LobbyScreenState extends State<LobbyScreen> {
     final GameLobby? lobby = _lobby;
     if (lobby == null) return;
     setState(() => _starting = true);
+    final GameLobby latest = await TableService.getLobby(lobby.id) ?? lobby;
     final GameTable table = await TableService.resolveTable(
       gameType: lobby.gameType,
       players: _players,
       proposedName: lobby.name,
+      guests: latest.guests,
     );
     final List<GameHistory> history = await LeaderboardService.roomWinHistory(
       table.id,
