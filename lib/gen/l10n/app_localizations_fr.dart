@@ -229,18 +229,18 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get guestNamePrompt =>
-      'Les autres voient ce nom à la table. Choisissez-en un que personne d\'autre n\'y utilise. Seul cet appareil le retient.';
+      'Les autres voient ce nom à la table et il peut rester dans son historique. Choisissez-en un que personne d\'autre n\'y utilise.';
 
   @override
   String get guestNameTitle => 'Comment vous appelez-vous ?';
 
   @override
   String get guestStatsNote =>
-      'Les invités ne gardent rien. Nous n\'enregistrons ni vos statistiques ni vos tables. Les parties en ligne et les feuilles partagées sont effacées environ deux jours après. Seul cet appareil retient votre nom.';
+      'Les invités n\'ont ni statistiques ni place au classement, et rien ne passe sur un compte plus tard. Votre nom peut rester dans l\'historique des tables où vous jouez. Cet appareil le retient pour la prochaine fois.';
 
   @override
   String get guestTablesNote =>
-      'Les tables des invités ne sont pas enregistrées. Connectez-vous pour garder les vôtres.';
+      'Les invités n\'ont pas de liste de tables. Connectez-vous pour garder les vôtres.';
 
   @override
   String get guideDraw => 'Piochez une carte dans l\'une des piles';
@@ -447,7 +447,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get playAsGuest => 'Jouer en tant qu\'invité';
 
   @override
-  String get playAsGuestHint => 'Juste un nom. Rien d\'autre n\'est gardé.';
+  String get playAsGuestHint => 'Juste un nom. Sans statistiques.';
 
   @override
   String get player => 'Joueur';
@@ -482,7 +482,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get playingAsGuestHint => 'Rien n\'est gardé. Pourquoi se connecter ?';
+  String get playingAsGuestHint => 'Sans statistiques. Pourquoi se connecter ?';
 
   @override
   String get playInPerson => 'Jouer en personne';

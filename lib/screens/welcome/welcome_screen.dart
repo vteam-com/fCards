@@ -362,7 +362,6 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
 
   /// Goes to the game an invitation link asked for, or else to the play mode.
   void _enterApp() {
-    _eraseOldGuestGames();
     if (_hasPendingDeepLink) {
       Navigator.pushReplacementNamed(context, _deepLinkDestination());
       return;
@@ -379,12 +378,6 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
     unawaited(startBackend());
     _guestName = name;
     _enterApp();
-  }
-
-  /// Erases finished games that guests took part in, behind the scenes.
-  Future<void> _eraseOldGuestGames() async {
-    await startBackend();
-    await TableService.eraseOldGuestGames();
   }
 
   /// Runs the selected account sign-in flow and advances on success.

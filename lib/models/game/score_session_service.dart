@@ -65,7 +65,6 @@ class ScoreSessionService {
           _scoreStateNode: state.toValue(),
         }),
       );
-      await _markGuest(id, participantName);
       return session;
     } on FirebaseException catch (error) {
       logger.w('createScoreSession failed: $error');
@@ -87,7 +86,6 @@ class ScoreSessionService {
       return;
     }
 
-    await _markGuest(sessionId, participantName);
     try {
       final Set<String> guestIds = AuthService.isSignedInWithAccount
           ? <String>{}
@@ -459,19 +457,6 @@ class ScoreSessionService {
               when participant[_oAuthTypeNode] == anonymousOAuthProviderType)
             '${entry.key}',
     };
-  }
-
-  /// Notes a guest in the session's lobby, which shares its id.
-  static Future<void> _markGuest(
-    String sessionId,
-    String participantName,
-  ) async {
-    if (AuthService.isGuestVisit) {
-      await TableService.markGuest(
-        sessionId,
-        _participantName(participantName),
-      );
-    }
   }
 
   static String _participantName(String participantName) {

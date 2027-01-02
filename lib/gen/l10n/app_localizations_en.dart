@@ -229,18 +229,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guestNamePrompt =>
-      'Others see this name at the table. Pick one nobody else there is using. Only this device remembers it.';
+      'Others see this name at the table, and it can stay in the table\'s history. Pick one nobody else there is using.';
 
   @override
   String get guestNameTitle => 'What\'s your name?';
 
   @override
   String get guestStatsNote =>
-      'Guests keep nothing. We don\'t save your stats or tables. Online games and shared score sheets are erased about two days later. Only this device remembers your name.';
+      'Guests get no stats or leaderboard spot, and nothing moves to an account later. Your name can stay in the history of tables you play at. This device remembers it for next time.';
 
   @override
   String get guestTablesNote =>
-      'Guests\' tables aren\'t saved. Sign in to keep yours.';
+      'Guests have no list of tables. Sign in to keep yours.';
 
   @override
   String get guideDraw => 'Draw a card from either pile';
@@ -445,7 +445,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get playAsGuest => 'Play as a guest';
 
   @override
-  String get playAsGuestHint => 'Just a name. No stats or tables saved.';
+  String get playAsGuestHint => 'Just a name. No stats saved.';
 
   @override
   String get player => 'Player';
@@ -480,7 +480,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get playingAsGuestHint => 'Nothing is saved. See why to sign in.';
+  String get playingAsGuestHint => 'No stats saved. See why to sign in.';
 
   @override
   String get playInPerson => 'Play in Person';

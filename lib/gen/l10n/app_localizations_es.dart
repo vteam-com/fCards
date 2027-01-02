@@ -232,18 +232,18 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get guestNamePrompt =>
-      'Los demás verán este nombre en la mesa. Elige uno que nadie más use allí. Solo este dispositivo lo recuerda.';
+      'Los demás verán este nombre en la mesa y puede quedar en su historial. Elige uno que nadie más use allí.';
 
   @override
   String get guestNameTitle => '¿Cómo te llamas?';
 
   @override
   String get guestStatsNote =>
-      'Los invitados no conservan nada. No guardamos tus estadísticas ni tus mesas. Las partidas en línea y las hojas compartidas se borran unos dos días después. Solo este dispositivo recuerda tu nombre.';
+      'Los invitados no tienen estadísticas ni puesto en la clasificación, y nada pasa a una cuenta más adelante. Tu nombre puede quedar en el historial de las mesas donde juegas. Este dispositivo lo recuerda para la próxima vez.';
 
   @override
   String get guestTablesNote =>
-      'Las mesas de los invitados no se guardan. Inicia sesión para conservar las tuyas.';
+      'Los invitados no tienen lista de mesas. Inicia sesión para conservar las tuyas.';
 
   @override
   String get guideDraw => 'Roba una carta de uno de los montones';
@@ -450,7 +450,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get playAsGuest => 'Jugar como invitado';
 
   @override
-  String get playAsGuestHint => 'Solo un nombre. No se guarda nada más.';
+  String get playAsGuestHint => 'Solo un nombre. Sin estadísticas.';
 
   @override
   String get player => 'Jugador';
@@ -486,7 +486,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get playingAsGuestHint =>
-      'No se guarda nada. Mira por qué iniciar sesión.';
+      'Sin estadísticas. Mira por qué iniciar sesión.';
 
   @override
   String get playInPerson => 'Jugar en persona';

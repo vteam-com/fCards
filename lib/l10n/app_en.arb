@@ -128,10 +128,10 @@
   "golf9CardsFull": "Golf 9 Cards",
   "googleSignInFailed": "Google sign-in failed.",
   "guest": "Guest",
-  "guestNamePrompt": "Others see this name at the table. Pick one nobody else there is using. Only this device remembers it.",
+  "guestNamePrompt": "Others see this name at the table, and it can stay in the table's history. Pick one nobody else there is using.",
   "guestNameTitle": "What's your name?",
-  "guestStatsNote": "Guests keep nothing. We don't save your stats or tables. Online games and shared score sheets are erased about two days later. Only this device remembers your name.",
-  "guestTablesNote": "Guests' tables aren't saved. Sign in to keep yours.",
+  "guestStatsNote": "Guests get no stats or leaderboard spot, and nothing moves to an account later. Your name can stay in the history of tables you play at. This device remembers it for next time.",
+  "guestTablesNote": "Guests have no list of tables. Sign in to keep yours.",
   "guideDraw": "Draw a card from either pile",
   "guideFlip": "Flip one of your hidden cards",
   "guideSwap": "Swap it with one of your cards",
@@ -253,7 +253,7 @@
   "play": "Play",
   "playAgain": "Play Again",
   "playAsGuest": "Play as a guest",
-  "playAsGuestHint": "Just a name. No stats or tables saved.",
+  "playAsGuestHint": "Just a name. No stats saved.",
   "player": "Player",
   "playerCount": "{count, plural, =1{1 player} other{{count} players}}",
   "@playerCount": {
@@ -294,7 +294,7 @@
       }
     }
   },
-  "playingAsGuestHint": "Nothing is saved. See why to sign in.",
+  "playingAsGuestHint": "No stats saved. See why to sign in.",
   "playInPerson": "Play in Person",
   "playInPersonDescription": "Play with real cards. One person keeps score, or everyone updates the same score sheet.",
   "playInPersonHint": "Real cards, the app keeps score",

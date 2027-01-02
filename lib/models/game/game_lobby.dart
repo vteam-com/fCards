@@ -6,10 +6,6 @@ const String _gameTypeNode = 'game_type';
 const String _cardsNode = 'cards';
 const String _tableIdNode = 'table_id';
 const String _createdAtNode = 'created_at';
-const String _erasableNode = 'erasable';
-
-/// Child of a lobby that lists the guests who joined it.
-const String lobbyGuestsNode = 'guests';
 
 /// Host of the web app that invitation links and QR codes open.
 const String appInviteHost = 'cards.vteam.com';
@@ -32,8 +28,6 @@ class GameLobby {
     required this.cards,
     required this.createdAt,
     this.tableId,
-    this.guests = const <String>{},
-    this.isErasable = true,
   });
 
   /// Parses a lobby stored at `lobbies/{id}`, or null when absent.
@@ -47,7 +41,6 @@ class GameLobby {
     final CardMedium? cards = CardMedium.values.asNameMap()[value[_cardsNode]];
     final Object? tableId = value[_tableIdNode];
     final Object? createdAt = value[_createdAtNode];
-    final Object? guests = value[lobbyGuestsNode];
     if (name is! String || gameType == null || cards == null) {
       return null;
     }
@@ -60,10 +53,6 @@ class GameLobby {
       createdAt: DateTime.fromMillisecondsSinceEpoch(
         createdAt is num ? createdAt.toInt() : 0,
       ),
-      guests: guests is Map
-          ? guests.values.whereType<String>().toSet()
-          : const <String>{},
-      isErasable: value[_erasableNode] == true,
     );
   }
 
@@ -90,16 +79,6 @@ class GameLobby {
   /// When the lobby was opened.
   final DateTime createdAt;
 
-  /// Names of the players without an account, which are erased with the
-  /// lobby instead of being kept.
-  final Set<String> guests;
-
-  /// Whether the game may be erased when guests joined it.
-  ///
-  /// False for games opened before guests were promised that nothing is
-  /// kept, so a guest who reopens one doesn't erase the others' scores.
-  final bool isErasable;
-
   /// Returns a copy with a new [name].
   GameLobby renamed(String name) => GameLobby(
     id: id,
@@ -108,8 +87,6 @@ class GameLobby {
     cards: cards,
     tableId: tableId,
     createdAt: createdAt,
-    guests: guests,
-    isErasable: isErasable,
   );
 
   /// Serializes the lobby for Firebase.
@@ -119,6 +96,5 @@ class GameLobby {
     _cardsNode: cards.name,
     _tableIdNode: ?tableId,
     _createdAtNode: createdAt.millisecondsSinceEpoch,
-    if (isErasable) _erasableNode: true,
   };
 }

@@ -493,7 +493,7 @@ abstract class AppLocalizations {
   /// No description provided for @guestNamePrompt.
   ///
   /// In en, this message translates to:
-  /// **'Others see this name at the table. Pick one nobody else there is using. Only this device remembers it.'**
+  /// **'Others see this name at the table, and it can stay in the table\'s history. Pick one nobody else there is using.'**
   String get guestNamePrompt;
 
   /// No description provided for @guestNameTitle.
@@ -505,13 +505,13 @@ abstract class AppLocalizations {
   /// No description provided for @guestStatsNote.
   ///
   /// In en, this message translates to:
-  /// **'Guests keep nothing. We don\'t save your stats or tables. Online games and shared score sheets are erased about two days later. Only this device remembers your name.'**
+  /// **'Guests get no stats or leaderboard spot, and nothing moves to an account later. Your name can stay in the history of tables you play at. This device remembers it for next time.'**
   String get guestStatsNote;
 
   /// No description provided for @guestTablesNote.
   ///
   /// In en, this message translates to:
-  /// **'Guests\' tables aren\'t saved. Sign in to keep yours.'**
+  /// **'Guests have no list of tables. Sign in to keep yours.'**
   String get guestTablesNote;
 
   /// No description provided for @guideDraw.
@@ -877,7 +877,7 @@ abstract class AppLocalizations {
   /// No description provided for @playAsGuestHint.
   ///
   /// In en, this message translates to:
-  /// **'Just a name. No stats or tables saved.'**
+  /// **'Just a name. No stats saved.'**
   String get playAsGuestHint;
 
   /// No description provided for @player.
@@ -919,7 +919,7 @@ abstract class AppLocalizations {
   /// No description provided for @playingAsGuestHint.
   ///
   /// In en, this message translates to:
-  /// **'Nothing is saved. See why to sign in.'**
+  /// **'No stats saved. See why to sign in.'**
   String get playingAsGuestHint;
 
   /// No description provided for @playInPerson.

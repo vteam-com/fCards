@@ -37,12 +37,8 @@ class IdentityService {
     return name.isEmpty ? null : name;
   }
 
-  /// Whether this player has no account, so nothing about their games may be
-  /// kept.
-  static Future<bool> isGuest() async =>
-      isGuestOn(await SharedPreferences.getInstance());
-
-  /// Same as [isGuest], for callers that already hold this device's [prefs].
+  /// Whether this player has no account, going by this device's [prefs] while
+  /// offline.
   static bool isGuestOn(SharedPreferences prefs) =>
       AuthService.currentUser?.isAnonymous ?? prefs.containsKey(_guestNameKey);
 

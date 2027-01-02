@@ -9,9 +9,6 @@ abstract class TableStore {
   /// Replaces the value at [path].
   Future<void> write(String path, Object value);
 
-  /// Deletes the value at [path].
-  Future<void> remove(String path);
-
   /// Writes [value] at [path] unless a value is already there.
   ///
   /// Returns the value stored afterwards, so concurrent callers agree.

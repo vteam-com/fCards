@@ -72,13 +72,10 @@ mixin _ScoreSheetSession on State<GolfScoreScreen> {
     }
 
     final ScoreSession? session = _activeScoreSession;
-    final bool keptByGuest = await IdentityService.isGuest();
-    final List<String> guests = _guestNames(names, keptByGuest: keptByGuest);
     final GameTable table = await TableService.resolveTable(
       gameType: model.gameType,
       players: names,
       proposedName: model.tableName,
-      guests: guests,
     );
     if (!mounted) {
       return;
@@ -106,18 +103,20 @@ mixin _ScoreSheetSession on State<GolfScoreScreen> {
           scores: totals,
           userIds: userIds,
           winnerIndex: winnerIndex,
-        ).withoutGuests(guests),
+        ),
         avatarUrls: <String, String>{
           for (final ScoreSessionParticipant participant
               in _scoreSessionParticipants)
             if (participant.avatarUrl.isNotEmpty)
               participant.firebaseId: participant.avatarUrl,
         },
-        recorderUid: keptByGuest ? null : AuthService.currentUser?.uid,
+        recorderUid: AuthService.isSignedInWithAccount
+            ? AuthService.currentUser?.uid
+            : null,
       ),
     );
     setState(() {
-      _groupTable = table.isSaved ? table : null;
+      _groupTable = table;
       _groupTableLookupId = table.id;
     });
     model.setTableName(table.name);
@@ -154,28 +153,13 @@ mixin _ScoreSheetSession on State<GolfScoreScreen> {
             participant.firebaseId == playerId && !participant.isGuest,
       );
 
-  /// Returns which of [names], in column order, must not be kept: players who
-  /// joined without an account, and names a guest typed.
-  List<String> _guestNames(List<String> names, {required bool keptByGuest}) {
-    return <String>[
-      for (int index = 0; index < names.length; index++)
-        if (index >= _scoreSessionPlayerIds.length ||
-                _scoreSessionPlayerIds[index].startsWith(manualPlayerIdPrefix)
-            ? keptByGuest
-            : !_isAccount(_scoreSessionPlayerIds[index]))
-          names[index],
-    ];
-  }
-
   /// Looks up the table for the sheet's current players when they change.
   ///
   /// A shared sheet follows its lobby instead (see [_followLobby]): players
   /// join one by one, so matching them early would pick the table of whoever
   /// joined first rather than of the whole group the host gathers.
   void _followGroupTable(GolfScoreModel model) {
-    // A guest's own sheet has no saved table to find.
-    final bool isGuest = AuthService.isGuestVisit;
-    if (_activeScoreSession != null || isGuest) {
+    if (_activeScoreSession != null) {
       return;
     }
     final String id = GameTable.idFor(model.gameType, model.playerNames);

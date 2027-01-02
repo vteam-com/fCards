@@ -93,24 +93,6 @@ void main() {
       expect(parsed.players[0].isWinner, isTrue);
     });
 
-    test('leaves guests out and merges the players who reported', () {
-      GameResult report(List<String> uids) => _result(
-        id: 'g1',
-        names: <String>['BOB', 'SUE', 'SAM'],
-        scores: <int>[3, 8, 1],
-        uids: uids,
-      ).withoutGuests(<String>['BOB', 'SUE', 'SAM']);
-
-      final GameResult merged = report(<String>['uid-bob', '', ''])
-          .mergeAccounts(report(<String>['', 'uid-sue', '']));
-
-      expect(merged.players.map((GameResultPlayer p) => p.uid), <String>[
-        'uid-bob',
-        'uid-sue',
-      ]);
-      expect(merged.winners, isEmpty);
-    });
-
     test('merges account ids reported by other devices by name', () {
       final GameResult fromBob = _result(
         id: 'g1',

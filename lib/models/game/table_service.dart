@@ -1,9 +1,10 @@
 import 'dart:math';
 
 import 'package:cards/models/game/backend_model.dart';
+import 'package:cards/models/game/card_medium.dart';
 import 'package:cards/models/game/firebase_table_store.dart';
 import 'package:cards/models/game/game_lobby.dart';
-import 'package:cards/models/game/game_result.dart';
+import 'package:cards/models/game/game_styles.dart';
 import 'package:cards/models/game/game_table.dart';
 import 'package:cards/models/game/memory_table_store.dart';
 import 'package:cards/models/game/table_names.dart';
@@ -19,17 +20,12 @@ export 'package:cards/models/game/table_rename_result.dart';
 const String _tablesNode = 'tables';
 const String _lobbiesNode = 'lobbies';
 const String _playerTablesNode = 'player_tables';
-const String _roomsNode = 'rooms';
-const String _scoreSessionsNode = 'score_sessions';
 const String _nameChild = 'name';
 const String _tableIdChild = 'table_id';
 const String _createdAtChild = 'created_at';
 const String _lastPlayedChild = 'last_played';
 const int _nameAttempts = 13;
 const int _recentLobbyLimit = 34;
-
-/// How long a game with guests stays, so that it can be finished.
-const Duration _guestGameLifetime = Duration(days: 2);
 const int _idRadix = 36;
 const int _idRandomRange = 1296;
 
@@ -55,34 +51,25 @@ class TableService {
   }
 
   /// Finds the table where exactly [players] play [gameType], or null.
-  ///
-  /// Any of the [guests] matches any other guest, as their names aren't kept.
   static Future<GameTable?> findTable(
     GameStyles gameType,
-    Iterable<String> players, {
-    Iterable<String> guests = const <String>[],
-  }) {
-    final List<String> saved = GameTable.withoutGuestNames(players, guests);
-    if (saved.isEmpty) {
+    Iterable<String> players,
+  ) {
+    if (GameTable.normalizePlayers(players).isEmpty) {
       return Future<GameTable?>.value();
     }
-    return getTable(GameTable.idFor(gameType, saved));
+    return getTable(GameTable.idFor(gameType, players));
   }
 
   /// Returns the table for [gameType] and exactly [players], creating it with
   /// [proposedName] (or a fresh name when that one is taken) if it is new.
-  ///
-  /// The names of [guests] are left out, and a group of only guests gets a
-  /// table that isn't saved.
   static Future<GameTable> resolveTable({
     required GameStyles gameType,
     required Iterable<String> players,
     String proposedName = '',
-    Iterable<String> guests = const <String>[],
   }) async {
-    final List<String> saved = GameTable.withoutGuestNames(players, guests);
-    final String id = saved.isEmpty ? '' : GameTable.idFor(gameType, saved);
-    final GameTable? existing = id.isEmpty ? null : await getTable(id);
+    final String id = GameTable.idFor(gameType, players);
+    final GameTable? existing = await getTable(id);
     if (existing != null) {
       return existing;
     }
@@ -94,12 +81,9 @@ class TableService {
       id: id,
       name: name,
       gameType: gameType,
-      players: saved,
+      players: GameTable.normalizePlayers(players),
       createdAt: DateTime.now(),
     );
-    if (!table.isSaved) {
-      return table;
-    }
     try {
       final Object? stored = await store.createIfAbsent(
         '$_tablesNode/$id',
@@ -171,53 +155,6 @@ class TableService {
     return lobby;
   }
 
-  /// Notes that [name] joined lobby [id] without an account, so the name is
-  /// left out of everything that outlives the game.
-  static Future<void> markGuest(String id, String name) async {
-    final String guest = name.trim().toUpperCase();
-    if (guest.isEmpty) {
-      return;
-    }
-    try {
-      await store.write(
-        '$_lobbiesNode/$id/$lobbyGuestsNode/${firebaseSafeKey(guest)}',
-        guest,
-      );
-    } catch (error) {
-      logger.w('markGuest failed: $error');
-    }
-  }
-
-  /// Erases games with guests that were opened long enough ago to be over.
-  ///
-  /// Every visitor runs this, so a guest's name and scores are gone once
-  /// anyone opens the app after the game's lifetime.
-  static Future<void> eraseOldGuestGames() async {
-    try {
-      final DateTime oldest = DateTime.now().subtract(_guestGameLifetime);
-      final Map<String, Object?> lobbies = await store.latest(
-        _lobbiesNode,
-        _createdAtChild,
-        _recentLobbyLimit,
-      );
-      for (final MapEntry<String, Object?> entry in lobbies.entries) {
-        final GameLobby? lobby = GameLobby.fromValue(entry.key, entry.value);
-        if (lobby == null ||
-            !lobby.isErasable ||
-            lobby.guests.isEmpty ||
-            lobby.createdAt.isAfter(oldest)) {
-          continue;
-        }
-        await store.remove('$_roomsNode/${lobby.id}');
-        await store.remove('$_scoreSessionsNode/${lobby.id}');
-        // Last, so that an interrupted clean-up is tried again.
-        await store.remove('$_lobbiesNode/${lobby.id}');
-      }
-    } catch (error) {
-      logger.w('eraseOldGuestGames failed: $error');
-    }
-  }
-
   /// Loads the lobby with [id], or null.
   static Future<GameLobby?> getLobby(String id) async {
     try {
@@ -254,9 +191,6 @@ class TableService {
   static Future<void> attachLobby(GameLobby lobby, GameTable table) async {
     try {
       await store.write('$_lobbiesNode/${lobby.id}/$_nameChild', table.name);
-      if (!table.isSaved) {
-        return;
-      }
       await store.write('$_lobbiesNode/${lobby.id}/$_tableIdChild', table.id);
     } catch (error) {
       logger.w('attachLobby failed: $error');

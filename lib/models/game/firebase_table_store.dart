@@ -21,14 +21,6 @@ class FirebaseTableStore implements TableStore {
   }
 
   @override
-  Future<void> remove(String path) async {
-    await _ready();
-    await withFirebaseRequestTimeout(
-      () => FirebaseDatabase.instance.ref(path).remove(),
-    );
-  }
-
-  @override
   Future<Object?> createIfAbsent(String path, Object value) async {
     await _ready();
     final TransactionResult result = await withFirebaseRequestTimeout(
