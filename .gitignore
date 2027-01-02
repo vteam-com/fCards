@@ -55,3 +55,6 @@ coverage/lcov_units.info
 coverage/html
 graph.dot
 graph.dot
+android/key.properties
+*.jks
+*.keystore

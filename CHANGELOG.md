@@ -1,5 +1,17 @@
 # CHANGELOG
 
+## 1.15.0
+
+- First beta for TestFlight and Google Play: `tool/release_beta.sh`, steps in PUBLISH.md
+- New look: a green felt poker table with painted lettering
+- Mini table on phones shows every player without scrolling
+- Play as a guest, and see what signing in adds
+- Scoring: an attacker's points double unless they beat every other player, and ties for the lowest score all win
+- Camera scans follow the same scoring rules as the dealt game
+- Web: WebAssembly build and smaller startup images
+- iPhone: Apple sign-in works in store builds, and the icon fills its frame
+- Android: the app icon shows on Android 8 and later
+
 ## 1.14.3
 
 - Wizard Back and Next buttons shrink to fit narrow screens instead of running off the edge

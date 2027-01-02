@@ -42,3 +42,30 @@ Push the commit to the remote:
 ```bash
 git push
 ```
+
+## 6) Beta on TestFlight and Google Play
+
+Pushing to `main` releases the web version only. The phone betas are built on a Mac:
+
+```bash
+tool/release_beta.sh ios
+tool/release_beta.sh android
+```
+
+- The build number is the commit count, so each upload needs a new commit.
+- **iOS**: needs Xcode signed in to the team, and the app in App Store Connect (bundle ID `com.vteam.cards`). The script uploads the build.
+- **Android**: drop the `.aab` the script names on Play Console > Testing > Internal testing.
+- **Android upload key**, once per Mac: create it and point `android/key.properties` at it. Keep a backup of both; neither is in git.
+
+```bash
+keytool -genkey -v -keystore ~/cards-upload.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload
+```
+
+```properties
+storeFile=/Users/<you>/cards-upload.jks
+storePassword=...
+keyAlias=upload
+keyPassword=...
+```
+
+- **Google sign-in on Android**: add the SHA-1 of both the upload key and Google's app signing key (Play Console > App integrity) to the Android app in the Firebase console.
