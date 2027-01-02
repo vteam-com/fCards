@@ -1,21 +1,20 @@
 import 'dart:math';
 
-import 'package:cards/gen/l10n/app_localizations.dart';
 import 'package:cards/models/app/constants_layout.dart';
 import 'package:cards/models/game/game_model.dart';
-import 'package:cards/widgets/buttons/my_button_rectangle.dart';
+import 'package:cards/screens/game/play_for_dialog.dart';
 import 'package:cards/widgets/helpers/screen.dart';
 import 'package:cards/widgets/player/mini_table_widget.dart';
 import 'package:cards/widgets/player/player_zone_widget.dart';
-import 'package:cards/widgets/text/app_text.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The game on a phone held upright: everyone's cards in a mini table on top
 /// and one hand at full size below, all without scrolling.
 ///
-/// The large hand is the one of the person using this device. Tapping a
-/// player in the mini table shows that player instead, until it is this
-/// person's turn. Someone who only watches follows the active player.
+/// The large hand is the one of the person using this device, also while
+/// others play. To help someone who is away or new to the game, they can tap
+/// the player whose turn it is and, once confirmed, play that one turn for
+/// them. Someone who only watches follows the active player.
 class PhoneTableLayout extends StatefulWidget {
   /// Creates the phone layout of [gameModel].
   const PhoneTableLayout({super.key, required this.gameModel});
@@ -32,11 +31,12 @@ class _PhoneTableLayoutState extends State<PhoneTableLayout> {
   List<List<String>> _knownHands = [];
   CardPosition? _lastChangedCard;
 
-  /// Player picked in the mini table, or null to show the default one.
-  int? _pickedPlayerIndex;
-
   /// Player whose turn it was when last shown.
   int _playingIndex = 0;
+
+  /// Player this person plays the current turn for, or null when they only
+  /// play for themselves.
+  int? _standInIndex;
   @override
   void initState() {
     super.initState();
@@ -73,7 +73,7 @@ class _PhoneTableLayoutState extends State<PhoneTableLayout> {
                 ownPlayerIndex: ownIndex,
                 lastChangedCard: _lastChangedCard,
                 onPlayerTap: (int index) =>
-                    setState(() => _pickedPlayerIndex = index),
+                    index == ownIndex ? _stopStandIn() : _startStandIn(index),
               ),
               Expanded(child: _buildLargeHand(viewedIndex, ownIndex)),
             ],
@@ -83,11 +83,11 @@ class _PhoneTableLayoutState extends State<PhoneTableLayout> {
     );
   }
 
-  /// Builds the full-size zone of the player at [viewedIndex], with a way
-  /// back when it is not the one at [ownIndex].
+  /// Builds the full-size zone of the player at [viewedIndex], with a way to
+  /// stop when that is someone [ownIndex] plays for.
   Widget _buildLargeHand(int viewedIndex, int? ownIndex) {
     return LayoutBuilder(
-      builder: (BuildContext context, BoxConstraints constraints) {
+      builder: (BuildContext _, BoxConstraints constraints) {
         final double height = min(
           constraints.maxHeight,
           ConstLayout.playerZoneHeight,
@@ -109,19 +109,17 @@ class _PhoneTableLayoutState extends State<PhoneTableLayout> {
             highlightedCardIndex: _lastChangedCard?.playerIndex == viewedIndex
                 ? _lastChangedCard?.cardIndex
                 : null,
-            headerAction: ownIndex == null || viewedIndex == ownIndex
+            onStopPlayingFor: ownIndex == null || viewedIndex == ownIndex
                 ? null
-                : MyButtonRectangle(
-                    key: const Key('phoneTable.myCards'),
-                    width: ConstLayout.dialogButtonWideWidth,
-                    onTap: () => setState(() => _pickedPlayerIndex = null),
-                    child: TextLabel(AppLocalizations.of(context).myCards),
-                  ),
+                : _stopStandIn,
           ),
         );
       },
     );
   }
+
+  /// True once the game has ended.
+  bool get _isGameOver => widget.gameModel.gameState == GameStates.gameOver;
 
   /// Index of the person using this device, or null when they only watch.
   int? get _ownPlayerIndex {
@@ -140,6 +138,25 @@ class _PhoneTableLayoutState extends State<PhoneTableLayout> {
               '${player.hand[i].isRevealed}',
       ],
   ];
+
+  /// Asks whether to play the turn of the player at [index], then shows their
+  /// cards, unless that turn ended in the meantime.
+  Future<void> _startStandIn(int index) async {
+    final bool isConfirmed = await confirmPlayFor(
+      context,
+      widget.gameModel.players[index].name,
+    );
+    if (!isConfirmed ||
+        !mounted ||
+        _isGameOver ||
+        widget.gameModel.playerIdPlaying != index) {
+      return;
+    }
+    setState(() => _standInIndex = index);
+  }
+
+  /// Returns to this person's own cards.
+  void _stopStandIn() => setState(() => _standInIndex = null);
 
   /// Remembers the card that changed since the last update. A new deal
   /// changes many cards at once and clears it.
@@ -162,23 +179,20 @@ class _PhoneTableLayoutState extends State<PhoneTableLayout> {
     }
   }
 
-  /// Returns to this person's own cards when their turn starts.
+  /// Ends playing for someone else as soon as that turn is over.
   void _trackTurn() {
     final int playingIndex = widget.gameModel.playerIdPlaying;
-    if (playingIndex == _playingIndex) {
+    if (playingIndex == _playingIndex && !_isGameOver) {
       return;
     }
     _playingIndex = playingIndex;
-    final int? ownIndex = _ownPlayerIndex;
-    if (ownIndex == null || ownIndex == playingIndex) {
-      _pickedPlayerIndex = null;
-    }
+    _standInIndex = null;
   }
 
   /// Index of the player to show at full size.
   int _viewedPlayerIndex(int? ownIndex) {
     final int index =
-        _pickedPlayerIndex ?? ownIndex ?? widget.gameModel.playerIdPlaying;
+        _standInIndex ?? ownIndex ?? widget.gameModel.playerIdPlaying;
     return index.clamp(0, max(0, widget.gameModel.numPlayers - 1)).toInt();
   }
 }

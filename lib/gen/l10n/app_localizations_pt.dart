@@ -402,9 +402,6 @@ class AppLocalizationsPt extends AppLocalizations {
       'Seus amigos também podem entrar com o nome da mesa ou um link compartilhado.';
 
   @override
-  String get myCards => 'As minhas cartas';
-
-  @override
   String get newGame => 'Novo jogo';
 
   @override
@@ -741,6 +738,26 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get yourTurn => 'Sua vez';
+
+  @override
+  String playForTitle(String player) {
+    return 'Jogar por $player?';
+  }
+
+  @override
+  String get playForHint =>
+      'Faça isso só em caso de ausência ou se precisar de ajuda. As cartas aparecem aqui até o fim desta vez.';
+
+  @override
+  String playingFor(String player) {
+    return 'Jogando por $player';
+  }
+
+  @override
+  String get playForConfirm => 'Jogar';
+
+  @override
+  String get playForStop => 'Parar';
 }
 
 /// The translations for Portuguese, as used in Portugal (`pt_PT`).
@@ -1140,9 +1157,6 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
       'Os seus amigos também podem entrar com o nome da mesa ou uma ligação partilhada.';
 
   @override
-  String get myCards => 'As minhas cartas';
-
-  @override
   String get newGame => 'Novo jogo';
 
   @override
@@ -1479,4 +1493,24 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get yourTurn => 'A tua vez';
+
+  @override
+  String playForTitle(String player) {
+    return 'Jogar por $player?';
+  }
+
+  @override
+  String get playForHint =>
+      'Faz isto só em caso de ausência ou se precisar de ajuda. As cartas aparecem aqui até ao fim desta vez.';
+
+  @override
+  String playingFor(String player) {
+    return 'A jogar por $player';
+  }
+
+  @override
+  String get playForConfirm => 'Jogar';
+
+  @override
+  String get playForStop => 'Parar';
 }

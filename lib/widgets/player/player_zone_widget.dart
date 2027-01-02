@@ -44,7 +44,7 @@ class PlayerZoneWidget extends StatelessWidget {
     required this.heightZone,
     required this.heightOfCTA,
     required this.heightOfCardGrid,
-    this.headerAction,
+    this.onStopPlayingFor,
     this.isFramed = true,
     this.highlightedCardIndex,
     this.showPilesWhileWaiting = false,
@@ -52,9 +52,6 @@ class PlayerZoneWidget extends StatelessWidget {
 
   /// The game model containing the current game state and logic
   final GameModel gameModel;
-
-  /// Shown in the header in place of the status picker, when given.
-  final Widget? headerAction;
 
   /// The height allocated for the call-to-action section
   final double heightOfCTA;
@@ -71,6 +68,9 @@ class PlayerZoneWidget extends StatelessWidget {
   /// Whether a painted box sets the zone off from the zones of the other
   /// players; without one a line parts the piles from the hand instead.
   final bool isFramed;
+
+  /// Set while someone else plays for this player: ends that.
+  final VoidCallback? onStopPlayingFor;
 
   /// The player model representing this zone's player
   final PlayerModel player;
@@ -117,7 +117,7 @@ class PlayerZoneWidget extends StatelessWidget {
         gameModel.updatePlayerStatus(player, newStatus);
       },
       sumOfRevealedCards: gameModel.scoreOf(player),
-      action: headerAction,
+      onStopPlayingFor: onStopPlayingFor,
     );
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -131,6 +131,7 @@ class PlayerZoneWidget extends StatelessWidget {
             player: player,
             gameModel: gameModel,
             showPilesWhileWaiting: showPilesWhileWaiting,
+            isPlayedForOther: onStopPlayingFor != null,
           ),
         ),
         if (!isFramed) ...[const TableLine(), header],

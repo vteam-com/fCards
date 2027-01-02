@@ -38,7 +38,8 @@ class MiniTableWidget extends StatelessWidget {
   /// Most height the table takes; cards shrink to stay within it.
   final double maxHeight;
 
-  /// Called with the index of the player whose tile is tapped.
+  /// Called with the index of the tapped player: the one playing, to play for
+  /// them, or the person using this device, to return to their own cards.
   final ValueChanged<int> onPlayerTap;
 
   /// Index of the person using this device, or null when they only watch.
@@ -103,9 +104,17 @@ class MiniTableWidget extends StatelessWidget {
       highlightedCardIndex: lastChangedCard?.playerIndex == index
           ? lastChangedCard?.cardIndex
           : null,
-      onTap: () => onPlayerTap(index),
+      onTap: _canTap(index) ? () => onPlayerTap(index) : null,
     );
   }
+
+  /// Whether a tap on the player at [index] does something. The large hand
+  /// needs no tap, and the cards of those who wait are all in view already.
+  bool _canTap(int index) =>
+      ownPlayerIndex != null &&
+      index != viewedPlayerIndex &&
+      gameModel.gameState != GameStates.gameOver &&
+      (index == ownPlayerIndex || index == gameModel.playerIdPlaying);
 
   /// Height of each card that keeps [rows] rows of tiles within [maxHeight].
   double _cardHeight(int rows) {

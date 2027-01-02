@@ -784,12 +784,6 @@ abstract class AppLocalizations {
   /// **'Friends can also join with the table name or a shared link.'**
   String get lobbyInviteHint;
 
-  /// No description provided for @myCards.
-  ///
-  /// In en, this message translates to:
-  /// **'My cards'**
-  String get myCards;
-
   /// No description provided for @newGame.
   ///
   /// In en, this message translates to:
@@ -1395,6 +1389,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your turn'**
   String get yourTurn;
+
+  /// No description provided for @playForTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Play for {player}?'**
+  String playForTitle(String player);
+
+  /// No description provided for @playForHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Do it only when they are away or need help. Their cards show here until this turn ends.'**
+  String get playForHint;
+
+  /// No description provided for @playingFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Playing for {player}'**
+  String playingFor(String player);
+
+  /// No description provided for @playForConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Play'**
+  String get playForConfirm;
+
+  /// No description provided for @playForStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get playForStop;
 }
 
 class _AppLocalizationsDelegate

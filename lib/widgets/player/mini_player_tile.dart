@@ -10,8 +10,8 @@ import 'package:material_ui/material_ui.dart';
 
 /// One player of the mini table: name, points and the whole hand.
 ///
-/// The tile of the player whose turn it is turns yellow. Tapping a tile asks
-/// to show that player's cards at full size.
+/// The tile of the player whose turn it is turns yellow. A tile
+/// answers to taps only when [onTap] is set.
 class MiniPlayerTile extends StatelessWidget {
   /// Creates the tile of [player].
   const MiniPlayerTile({
@@ -51,8 +51,8 @@ class MiniPlayerTile extends StatelessWidget {
   /// Name shown on the tile.
   final String label;
 
-  /// Called when the tile is tapped.
-  final VoidCallback onTap;
+  /// Called when the tile is tapped; null when a tap does nothing.
+  final VoidCallback? onTap;
 
   /// The player shown.
   final PlayerModel player;
@@ -70,7 +70,7 @@ class MiniPlayerTile extends StatelessWidget {
         ? AppTheme.cream
         : stateColor;
     return Semantics(
-      button: true,
+      button: onTap != null,
       selected: isViewed,
       label: _isPlaying
           ? '${localizations.playerIsPlaying(player.name)}, $points'

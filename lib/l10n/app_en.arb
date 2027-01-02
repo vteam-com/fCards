@@ -238,7 +238,6 @@
   "leaderboardWins": "Wins",
   "lobbyAddPlayer": "Add a player",
   "lobbyInviteHint": "Friends can also join with the table name or a shared link.",
-  "myCards": "My cards",
   "newGame": "New Game",
   "newTable": "New Table",
   "newTableForThisGroup": "New table for this group. Its name is yours to change.",
@@ -286,6 +285,17 @@
       }
     }
   },
+  "playForConfirm": "Play",
+  "playForHint": "Do it only when they are away or need help. Their cards show here until this turn ends.",
+  "playForStop": "Stop",
+  "playForTitle": "Play for {player}?",
+  "@playForTitle": {
+    "placeholders": {
+      "player": {
+        "type": "String"
+      }
+    }
+  },
   "playingAs": "Playing as {name}",
   "@playingAs": {
     "placeholders": {
@@ -295,6 +305,14 @@
     }
   },
   "playingAsGuestHint": "No stats saved. See why to sign in.",
+  "playingFor": "Playing for {player}",
+  "@playingFor": {
+    "placeholders": {
+      "player": {
+        "type": "String"
+      }
+    }
+  },
   "playInPerson": "Play in Person",
   "playInPersonDescription": "Play with real cards. One person keeps score, or everyone updates the same score sheet.",
   "playInPersonHint": "Real cards, the app keeps score",

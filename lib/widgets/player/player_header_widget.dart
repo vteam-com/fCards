@@ -1,5 +1,7 @@
 import 'package:cards/gen/l10n/app_localizations.dart';
+import 'package:cards/models/app/constants_layout.dart';
 import 'package:cards/models/game/game_model.dart';
+import 'package:cards/widgets/buttons/my_button_rectangle.dart';
 import 'package:cards/widgets/helpers/date_importance.dart';
 import 'package:cards/widgets/helpers/dialog.dart';
 import 'package:cards/widgets/player/status_picker.dart';
@@ -15,12 +17,8 @@ class PlayerHeaderWidget extends StatelessWidget {
     required this.player,
     required this.onStatusChanged,
     required this.sumOfRevealedCards,
-    this.action,
+    this.onStopPlayingFor,
   });
-
-  /// Shown in place of the status picker, when given. The status emoji then
-  /// moves next to the name.
-  final Widget? action;
 
   ///
   final GameModel gameModel;
@@ -28,12 +26,15 @@ class PlayerHeaderWidget extends StatelessWidget {
   ///
   final Function(PlayerStatus) onStatusChanged;
 
+  /// Set while someone else plays for this player: ends that. A button for
+  /// it replaces the status picker, and the status emoji joins the name.
+  final VoidCallback? onStopPlayingFor;
+
   ///
   final PlayerModel player;
 
   ///
   final int sumOfRevealedCards;
-
   @override
   Widget build(BuildContext context) {
     final List<DateTime> listOfWinsForThisPlayer = gameModel
@@ -54,7 +55,7 @@ class PlayerHeaderWidget extends StatelessWidget {
                   showHistory(context, listOfWinsForThisPlayer);
                 },
                 child: TextTitle(
-                  action == null
+                  onStopPlayingFor == null
                       ? player.name
                       : '${player.name} ${player.status.emoji}'.trim(),
                 ),
@@ -66,12 +67,17 @@ class PlayerHeaderWidget extends StatelessWidget {
         Flexible(
           child: FittedBox(
             fit: BoxFit.scaleDown,
-            child:
-                action ??
-                StatusPicker(
-                  status: player.status,
-                  onStatusChanged: onStatusChanged,
-                ),
+            child: onStopPlayingFor == null
+                ? StatusPicker(
+                    status: player.status,
+                    onStatusChanged: onStatusChanged,
+                  )
+                : MyButtonRectangle.secondary(
+                    key: const Key('playFor.stop'),
+                    width: ConstLayout.dialogButtonWideWidth,
+                    onTap: onStopPlayingFor!,
+                    child: TextLabel(AppLocalizations.of(context).playForStop),
+                  ),
           ),
         ),
 

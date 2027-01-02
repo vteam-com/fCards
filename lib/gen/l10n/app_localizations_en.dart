@@ -399,9 +399,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Friends can also join with the table name or a shared link.';
 
   @override
-  String get myCards => 'My cards';
-
-  @override
   String get newGame => 'New Game';
 
   @override
@@ -733,4 +730,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get yourTurn => 'Your turn';
+
+  @override
+  String playForTitle(String player) {
+    return 'Play for $player?';
+  }
+
+  @override
+  String get playForHint =>
+      'Do it only when they are away or need help. Their cards show here until this turn ends.';
+
+  @override
+  String playingFor(String player) {
+    return 'Playing for $player';
+  }
+
+  @override
+  String get playForConfirm => 'Play';
+
+  @override
+  String get playForStop => 'Stop';
 }

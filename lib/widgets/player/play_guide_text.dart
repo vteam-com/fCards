@@ -12,10 +12,14 @@ class PlayGuideText extends StatelessWidget {
     super.key,
     required this.gameModel,
     required this.player,
+    required this.isPlayedForOther,
   });
 
   /// The game being played.
   final GameModel gameModel;
+
+  /// Whether the person using this device plays this turn for [player].
+  final bool isPlayedForOther;
 
   /// The player whose zone shows the guide.
   final PlayerModel player;
@@ -43,6 +47,11 @@ class PlayGuideText extends StatelessWidget {
                   TextBody(_finalRound(localizations), color: TextColor.accent),
                 if (isOwnTurn)
                   TextHero(localizations.yourTurn, color: TextColor.accent)
+                else if (isPlayedForOther)
+                  TextLabel(
+                    localizations.playingFor(playing),
+                    color: TextColor.accent,
+                  )
                 else
                   TextLabel(localizations.playerIsPlaying(playing)),
                 if (instruction.isNotEmpty) TextSubtitle(instruction),

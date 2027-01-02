@@ -194,7 +194,6 @@
   "leaderboardWins": "Victorias",
   "lobbyAddPlayer": "Añadir un jugador",
   "lobbyInviteHint": "Tus amigos también pueden unirse con el nombre de la mesa o un enlace compartido.",
-  "myCards": "Mis cartas",
   "newGame": "Nueva partida",
   "newTable": "Mesa nueva",
   "newTableForThisGroup": "Mesa nueva para este grupo. Puedes cambiarle el nombre.",
@@ -235,6 +234,17 @@
       }
     }
   },
+  "playForConfirm": "Jugar",
+  "playForHint": "Hazlo solo si no está o necesita ayuda. Sus cartas se muestran aquí hasta que termine este turno.",
+  "playForStop": "Parar",
+  "playForTitle": "¿Jugar por {player}?",
+  "@playForTitle": {
+    "placeholders": {
+      "player": {
+        "type": "String"
+      }
+    }
+  },
   "playingAs": "Juegas como {name}",
   "@playingAs": {
     "placeholders": {
@@ -244,6 +254,14 @@
     }
   },
   "playingAsGuestHint": "Sin estadísticas. Mira por qué iniciar sesión.",
+  "playingFor": "Juegas por {player}",
+  "@playingFor": {
+    "placeholders": {
+      "player": {
+        "type": "String"
+      }
+    }
+  },
   "playInPerson": "Jugar en persona",
   "playInPersonDescription": "Jueguen con cartas reales. Una persona anota, o todos actualizan la misma hoja.",
   "playInPersonHint": "Cartas reales, la app lleva los puntos",

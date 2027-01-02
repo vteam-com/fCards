@@ -188,7 +188,6 @@
   "leaderboardWins": "Victoires",
   "lobbyAddPlayer": "Ajouter un joueur",
   "lobbyInviteHint": "Vos amis peuvent aussi rejoindre avec le nom de la table ou un lien partagé.",
-  "myCards": "Mes cartes",
   "newGame": "Nouvelle partie",
   "newTable": "Nouvelle table",
   "newTableForThisGroup": "Nouvelle table pour ce groupe. Vous pouvez changer son nom.",
@@ -229,6 +228,17 @@
       }
     }
   },
+  "playForConfirm": "Jouer",
+  "playForHint": "À faire seulement en cas d'absence ou de besoin d'aide. Ses cartes s'affichent ici jusqu'à la fin de ce tour.",
+  "playForStop": "Arrêter",
+  "playForTitle": "Jouer pour {player} ?",
+  "@playForTitle": {
+    "placeholders": {
+      "player": {
+        "type": "String"
+      }
+    }
+  },
   "playingAs": "Vous jouez en tant que {name}",
   "@playingAs": {
     "placeholders": {
@@ -238,6 +248,14 @@
     }
   },
   "playingAsGuestHint": "Sans statistiques. Pourquoi se connecter ?",
+  "playingFor": "Vous jouez pour {player}",
+  "@playingFor": {
+    "placeholders": {
+      "player": {
+        "type": "String"
+      }
+    }
+  },
   "playInPerson": "Jouer en personne",
   "playInPersonDescription": "Jouez avec de vraies cartes. Une personne note le score, ou tout le monde met à jour la même feuille.",
   "playInPersonHint": "Vraies cartes, l'app tient le score",

@@ -19,10 +19,14 @@ class PlayerZoneCtaWidget extends StatelessWidget {
     required this.player,
     required this.gameModel,
     required this.showPilesWhileWaiting,
+    required this.isPlayedForOther,
   });
 
   /// The game being played.
   final GameModel gameModel;
+
+  /// Whether the person using this device plays this turn for [player].
+  final bool isPlayedForOther;
 
   /// The player this zone belongs to.
   final PlayerModel player;
@@ -54,7 +58,11 @@ class PlayerZoneCtaWidget extends StatelessWidget {
         _buildSpot(localizations.pileDraw, _buildDrawPile(context)),
         _buildSpot(localizations.pileDiscard, _buildDiscardPile(context)),
         Expanded(
-          child: PlayGuideText(gameModel: gameModel, player: player),
+          child: PlayGuideText(
+            gameModel: gameModel,
+            player: player,
+            isPlayedForOther: isPlayedForOther,
+          ),
         ),
       ],
     );

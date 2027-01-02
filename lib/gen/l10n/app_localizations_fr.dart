@@ -401,9 +401,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Vos amis peuvent aussi rejoindre avec le nom de la table ou un lien partagé.';
 
   @override
-  String get myCards => 'Mes cartes';
-
-  @override
   String get newGame => 'Nouvelle partie';
 
   @override
@@ -739,4 +736,24 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get yourTurn => 'À vous';
+
+  @override
+  String playForTitle(String player) {
+    return 'Jouer pour $player ?';
+  }
+
+  @override
+  String get playForHint =>
+      'À faire seulement en cas d\'absence ou de besoin d\'aide. Ses cartes s\'affichent ici jusqu\'à la fin de ce tour.';
+
+  @override
+  String playingFor(String player) {
+    return 'Vous jouez pour $player';
+  }
+
+  @override
+  String get playForConfirm => 'Jouer';
+
+  @override
+  String get playForStop => 'Arrêter';
 }

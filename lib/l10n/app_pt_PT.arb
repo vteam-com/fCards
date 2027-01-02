@@ -194,7 +194,6 @@
   "leaderboardWins": "Vitórias",
   "lobbyAddPlayer": "Adicionar um jogador",
   "lobbyInviteHint": "Os seus amigos também podem entrar com o nome da mesa ou uma ligação partilhada.",
-  "myCards": "As minhas cartas",
   "newGame": "Novo jogo",
   "newTable": "Mesa nova",
   "newTableForThisGroup": "Mesa nova para este grupo. Pode mudar-lhe o nome.",
@@ -235,6 +234,17 @@
       }
     }
   },
+  "playForConfirm": "Jogar",
+  "playForHint": "Faz isto só em caso de ausência ou se precisar de ajuda. As cartas aparecem aqui até ao fim desta vez.",
+  "playForStop": "Parar",
+  "playForTitle": "Jogar por {player}?",
+  "@playForTitle": {
+    "placeholders": {
+      "player": {
+        "type": "String"
+      }
+    }
+  },
   "playingAs": "A jogar como {name}",
   "@playingAs": {
     "placeholders": {
@@ -244,6 +254,14 @@
     }
   },
   "playingAsGuestHint": "Sem estatísticas. Vê porquê iniciar sessão.",
+  "playingFor": "A jogar por {player}",
+  "@playingFor": {
+    "placeholders": {
+      "player": {
+        "type": "String"
+      }
+    }
+  },
   "playInPerson": "Jogar presencialmente",
   "playInPersonDescription": "Joguem com cartas reais. Uma pessoa regista os pontos, ou todos atualizam a mesma folha.",
   "playInPersonHint": "Cartas reais, a app regista os pontos",
