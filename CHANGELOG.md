@@ -3,6 +3,7 @@
 ## 1.15.0
 
 - First beta for TestFlight and Google Play: `tool/release_beta.sh`, steps in PUBLISH.md
+- Two new games: Flip 7 and 31
 - New look: a green felt poker table with painted lettering
 - Mini table on phones shows every player without scrolling
 - Play as a guest, and see what signing in adds
