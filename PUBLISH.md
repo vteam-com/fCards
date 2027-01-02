@@ -54,7 +54,7 @@ tool/release_beta.sh android
 
 - The build number is the commit count, so each upload needs a new commit.
 - **iOS**: needs Xcode signed in to the team, and the app in App Store Connect (bundle ID `com.vteam.cards`). The script uploads the build.
-- **Android**: drop the `.aab` the script names on Play Console > Testing > Internal testing.
+- **Android**: needs Java 21 or later (`flutter config --jdk-dir <path>`); 17 fails in lint. Drop the `.aab` the script names on Play Console > Testing > Internal testing.
 - **Android upload key**, once per Mac: create it and point `android/key.properties` at it. Keep a backup of both; neither is in git.
 
 ```bash

@@ -11,7 +11,8 @@ cd "$(dirname "$0")/.."
 # The stores refuse a build number they have seen, so count the commits.
 BUILD_NUMBER=$(git rev-list --count HEAD)
 
-if [ -n "$(git status --porcelain --untracked-files=no)" ]; then
+# The build itself rewrites the translations and the Swift package lists.
+if [ -n "$(git status --porcelain --untracked-files=no -- . ':!lib/gen' ':!*Package.resolved')" ]; then
   echo "ERROR: commit your changes first, so the beta matches a commit."
   exit 1
 fi
