@@ -283,6 +283,9 @@ class GameModel with ChangeNotifier {
           rows: CardModel.standardRows,
           skyjoLogic: false,
         );
+      case GameStyles.flip7:
+      case GameStyles.thirtyOne:
+        throw StateError('$gameStyle is played as a TableGame');
     }
   }
 

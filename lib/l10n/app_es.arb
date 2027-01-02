@@ -1,5 +1,8 @@
 {
   "account": "Cuenta",
+  "actionFlip": "Voltear",
+  "actionKnock": "Tocar",
+  "actionStay": "Plantarse",
   "addAnotherPlayer": "Anadir otro jugador",
   "appleSignInFailed": "Fallo el inicio de sesion con Apple.",
   "appTitle": "VTeam Cards",
@@ -16,6 +19,9 @@
       }
     }
   },
+  "cardFlipThree": "Voltea tres",
+  "cardFreeze": "Congelar",
+  "cardSecondChance": "Segunda oportunidad",
   "cardsTitle": "Cards",
   "@cardsTitle": {
     "description": "DO NOT TRANSLATE."
@@ -86,6 +92,117 @@
       }
     }
   },
+  "eventBusted": "{player} se pasó",
+  "@eventBusted": {
+    "placeholders": {
+      "player": {
+        "type": "String"
+      }
+    }
+  },
+  "eventDrew": "{player} robó una carta",
+  "@eventDrew": {
+    "placeholders": {
+      "player": {
+        "type": "String"
+      }
+    }
+  },
+  "eventFlipped": "{player} volteó {cards}",
+  "@eventFlipped": {
+    "placeholders": {
+      "player": {
+        "type": "String"
+      },
+      "cards": {
+        "type": "String"
+      }
+    }
+  },
+  "eventFlippedSeven": "¡{player} volteó 7 números!",
+  "@eventFlippedSeven": {
+    "placeholders": {
+      "player": {
+        "type": "String"
+      }
+    }
+  },
+  "eventFroze": "{player} jugó Congelar contra {target}",
+  "@eventFroze": {
+    "placeholders": {
+      "player": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "eventGaveSecondChance": "{player} dio a {target} una segunda oportunidad",
+  "@eventGaveSecondChance": {
+    "placeholders": {
+      "player": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "eventHas31": "¡{player} tiene 31!",
+  "@eventHas31": {
+    "placeholders": {
+      "player": {
+        "type": "String"
+      }
+    }
+  },
+  "eventKnocked": "{player} tocó",
+  "@eventKnocked": {
+    "placeholders": {
+      "player": {
+        "type": "String"
+      }
+    }
+  },
+  "eventMadeFlipThree": "{player} jugó Voltea tres contra {target}",
+  "@eventMadeFlipThree": {
+    "placeholders": {
+      "player": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "eventSaved": "Una segunda oportunidad salvó a {player}",
+  "@eventSaved": {
+    "placeholders": {
+      "player": {
+        "type": "String"
+      }
+    }
+  },
+  "eventStayed": "{player} se plantó",
+  "@eventStayed": {
+    "placeholders": {
+      "player": {
+        "type": "String"
+      }
+    }
+  },
+  "eventTookDiscard": "{player} tomó {cards}",
+  "@eventTookDiscard": {
+    "placeholders": {
+      "player": {
+        "type": "String"
+      },
+      "cards": {
+        "type": "String"
+      }
+    }
+  },
   "exit": "Salir",
   "finalRound": "Ronda final",
   "finalRoundBeat": "Ronda final: vence a {player}",
@@ -108,6 +225,8 @@
     }
   },
   "findTableByName": "Buscar una mesa por nombre",
+  "flip7": "Flip 7",
+  "flip7Hint": "7 números distintos, sin repetir",
   "fullName": "Nombre completo",
   "gameClosed": "Partida cerrada",
   "gameClosedWinner": "¡{name} gana!",
@@ -123,10 +242,33 @@
   "guestNameTitle": "¿Cómo te llamas?",
   "guestStatsNote": "Los invitados no tienen estadísticas ni puesto en la clasificación, y nada pasa a una cuenta más adelante. Tu nombre puede quedar en el historial de las mesas donde juegas. Este dispositivo lo recuerda para la próxima vez.",
   "guestTablesNote": "Los invitados no tienen lista de mesas. Inicia sesión para conservar las tuyas.",
+  "guideDiscard": "Toca la carta que quieres descartar.",
   "guideDraw": "Roba una carta de uno de los montones",
+  "guideDrawOrKnock": "Roba una carta de cualquier pila, o toca.",
   "guideFlip": "Da la vuelta a una de tus cartas ocultas",
+  "guideFlipFirst": "Voltea tu primera carta.",
+  "guideFlipOrStay": "Voltea otra carta, o plántate y guarda tus puntos.",
+  "guideFlipThree": "¿Quién tiene que voltear tres cartas?",
+  "guideFreeze": "¿Quién tiene que parar ahora?",
+  "guideLastTurn": "{player} ha tocado. Es tu último turno.",
+  "@guideLastTurn": {
+    "placeholders": {
+      "player": {
+        "type": "String"
+      }
+    }
+  },
+  "guideSecondChance": "Ya tienes una. ¿Quién recibe esta segunda oportunidad?",
   "guideSwap": "Cámbiala por una de tus cartas",
   "guideSwapOrDiscard": "Cámbiala por una de tus cartas o descártala",
+  "handPoints": "Tu mano: {points}",
+  "@handPoints": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
   "identityChangeableLater": "Puedes cambiar esto mas tarde",
   "identityFirstSubtitle": "Los demas veran este nombre en la mesa.",
   "identityFirstTitle": "Quien eres?",
@@ -134,8 +276,10 @@
   "identityJoinHint": "Tienes un enlace o el nombre de la mesa.",
   "identitySignInWithApple": "Iniciar sesion con Apple",
   "identitySignInWithGoogle": "Iniciar sesion con Google",
+  "instructionsFlip7": "- Consigue la mayor cantidad de puntos. La primera ronda que termine con alguien en 200 decide la partida.\n- En tu turno, voltea una carta o plántate. Si te plantas, guardas los puntos que tienes delante.\n- Si volteas un número que ya tienes, te pasas: cero puntos en esta ronda.\n- Siete números distintos terminan la ronda al instante y dan 15 puntos más.\n- Hay un 1, dos 2, y así hasta doce 12, y un solo 0.\n- **x2** duplica tus números. **+2** a **+10** se suman después.\n- **Congelar**: el jugador que elijas para y guarda sus puntos.\n- **Voltea tres**: el jugador que elijas voltea tres cartas.\n- **Segunda oportunidad**: te salva una vez de un número repetido.\n\n\nMás información [Flip 7](https://www.geekyhobbies.com/flip-7-rules/)",
   "instructionsFrenchCards9": "- Intenta conseguir la puntuacion mas baja.\n- Elige una carta del mazo o del descarte.\n- Intercambia la carta elegida con una carta de tu cuadrícula de 3x3, o descartala y da la vuelta a una de tus cartas boca abajo.\n- Tres cartas del mismo valor en una fila o columna valen cero.\n- El primer jugador que revele sus nueve cartas desafia al resto y afirma tener la puntuacion mas baja.\n- Si otra persona consigue una puntuacion igual o menor, el retador duplica sus puntos.\n- Los jugadores quedan eliminados al superar 100 puntos.\n\n\nMas informacion [Wikipedia](https://en.wikipedia.org/wiki/Golf_(card_game))",
   "instructionsSkyjo": "- Intenta conseguir la puntuacion mas baja.\n- Elige una carta del mazo o del descarte.\n- Intercambia la carta elegida con una carta de tu cuadrícula de 4x3, o descartala y da la vuelta a una de tus cartas boca abajo.\n- Cuando 3 cartas del mismo valor se alinean en una columna, se mueven a la pila de descarte.\n- El primer jugador que revele todas sus cartas desafia al resto y afirma tener la puntuacion mas baja.\n- Si otra persona consigue una puntuacion igual o menor, el retador duplica sus puntos.\n\n\nMas informacion [Skyjo](https://www.geekyhobbies.com/how-to-play-skyjo-card-game-rules-and-instructions/)",
+  "instructionsThirtyOne": "- Cada uno tiene 3 cartas. Solo cuenta tu mejor palo: el as vale 11, las figuras 10 y las demás su número.\n- En tu turno, roba una carta de cualquier pila y descarta una. Una carta tomada del descarte no puede volver enseguida.\n- En lugar de robar, puedes tocar. Los demás tienen entonces un turno más.\n- La mano más baja pierde una vida; si varias empatan, cada una la pierde.\n- Si quien tocó tiene sola la mano más baja, pierde 2 vidas. Si empata, se salva.\n- Exactamente 31 termina la ronda al instante y los demás pierden una vida.\n- Empiezas con 3 vidas. Sin vidas te queda una última oportunidad. Gana el último que quede.\n\n\nMás información [31](https://www.pagat.com/draw/scat.html)",
   "invitePlayerWithQr": "Invitar a un jugador con QR",
   "itsPlayersTurn": "Es el turno de {player}",
   "@itsPlayersTurn": {
@@ -177,6 +321,7 @@
     "description": "DO NOT TRANSLATE. Language selector badge with representative flag and locale code."
   },
   "last": "ULTIMO",
+  "lastChance": "Última",
   "leaderboard": "Clasificación",
   "leaderboardAverage": "Prom. {score}",
   "leaderboardBest": "Mejor {score}",
@@ -192,11 +337,21 @@
   "leaderboardTables": "Mis mesas",
   "leaderboardWinRate": "{percent} % ganadas",
   "leaderboardWins": "Victorias",
+  "livesCount": "{count, plural, one{{count} vida} other{{count} vidas}}",
+  "@livesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "livesLeft": "Vidas",
   "lobbyAddPlayer": "Añadir un jugador",
   "lobbyInviteHint": "Tus amigos también pueden unirse con el nombre de la mesa o un enlace compartido.",
   "newGame": "Nueva partida",
   "newTable": "Mesa nueva",
   "newTableForThisGroup": "Mesa nueva para este grupo. Puedes cambiarle el nombre.",
+  "nextRound": "Siguiente ronda",
   "noCardsAvailableToDraw": "No hay cartas disponibles para robar.",
   "noOne": "Nadie",
   "noOpenTables": "No hay mesas abiertas ahora mismo.",
@@ -289,6 +444,15 @@
     }
   },
   "retry": "Reintentar",
+  "roundOver": "Fin de la ronda",
+  "roundPoints": "Esta ronda: {points}",
+  "@roundPoints": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
   "rounds": "{count} Rondas",
   "@rounds": {
     "placeholders": {
@@ -346,9 +510,14 @@
   "startScoreSheetHint": "Anota solo o comparte un codigo QR",
   "startTable": "Crear mesa",
   "statusBrb": "Ahora vuelvo",
+  "statusBusted": "Pasado",
   "statusFeelingGood": "Todo bien!",
+  "statusFrozen": "Congelado",
+  "statusKnocked": "Tocó",
   "statusLabel": "Estado",
   "statusOhNo": "Ay no!",
+  "statusOut": "Fuera",
+  "statusStayed": "Plantado",
   "statusThinking": "Pensando...",
   "statusVoila": "Listo!",
   "table": "Mesa",
@@ -364,6 +533,8 @@
   "tableNameTaken": "Otra mesa ya usa ese nombre.",
   "tableNotFound": "No hay ninguna mesa con ese nombre.",
   "tableRename": "Renombrar mesa",
+  "thirtyOne": "31",
+  "thirtyOneHint": "3 cartas, lo más cerca de 31 en un palo",
   "thisGame": "Esta partida",
   "typeOfOAuthUsed": "Tipo de OAuth usado",
   "waitForYourTurnSmiley": "Espera tu turno :)",

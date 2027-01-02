@@ -1,6 +1,8 @@
 import 'package:cards/gen/l10n/app_localizations.dart';
 import 'package:cards/models/app/auth_service.dart';
 import 'package:cards/models/app/constants_layout.dart';
+import 'package:cards/models/game/finished_game.dart';
+import 'package:cards/models/game/game_history.dart';
 import 'package:cards/models/game/game_model.dart';
 import 'package:cards/models/game/game_result.dart';
 import 'package:cards/models/game/leaderboard_service.dart';
@@ -10,17 +12,46 @@ import 'package:cards/widgets/helpers/dialog.dart';
 import 'package:cards/widgets/text/app_text.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Displays a game over dialog with the final game results and options to play again or exit.
-/// The function sorts the players from lowest to highest score, records the win, and updates the game history. It then creates a dialog with the player stats and buttons to play again or exit the game.
-void showGameOverDialog(BuildContext context, GameModel gameModel) async {
+/// Ends a game with a grid of cards: sorts the players from the lowest to the
+/// highest score, then records and shows the results.
+Future<void> showGameOverDialog(BuildContext context, GameModel gameModel) {
   gameModel.sortPlayersByScore();
-
-  await _recordLeaderboardResult(gameModel);
-
-  gameModel.roomHistory.clear();
-  gameModel.roomHistory.addAll(
-    await LeaderboardService.roomWinHistory(gameModel.tableId),
+  return showGameResults(
+    context,
+    FinishedGame(
+      tableId: gameModel.tableId,
+      tableName: gameModel.tableName,
+      style: gameModel.gameStyle,
+      startedAt: gameModel.gameStartDate,
+      endedAt: gameModel.endedOn.millisecondsSinceEpoch == 0
+          ? DateTime.now()
+          : gameModel.endedOn,
+      loginUserName: gameModel.loginUserName,
+      names: gameModel.getPlayersNames(),
+      scores: gameModel.players.map(gameModel.scoreOf).toList(),
+    ),
+    history: gameModel.roomHistory,
+    onPlayAgain: gameModel.initializeGame,
   );
+}
+
+/// Records [game] for the leaderboards and shows its results, with buttons to
+/// play again or to leave the dialog. [history] is replaced with the wins at
+/// this table, this game included.
+Future<void> showGameResults(
+  BuildContext context,
+  FinishedGame game, {
+  required List<GameHistory> history,
+  required VoidCallback onPlayAgain,
+}) async {
+  await _recordLeaderboardResult(game);
+
+  final List<GameHistory> wins = await LeaderboardService.roomWinHistory(
+    game.tableId,
+  );
+  history
+    ..clear()
+    ..addAll(wins);
 
   // Each column has its own cell so long labels wrap instead of overflowing.
   Widget resultsRow(Widget name, Widget gamesWon, Widget score) {
@@ -40,18 +71,24 @@ void showGameOverDialog(BuildContext context, GameModel gameModel) async {
     return resultsRow(
       TextBody(localizations.players),
       TextBody(localizations.gamesWon, align: TextAlign.center),
-      TextBody(localizations.thisGame, align: TextAlign.end),
+      TextBody(
+        game.style == GameStyles.thirtyOne
+            ? localizations.livesLeft
+            : localizations.thisGame,
+        align: TextAlign.end,
+      ),
     );
   }
 
-  Widget playerStats(player) {
+  Widget playerStats(int index) {
+    final String name = game.names[index];
+    final int gamesWon = history
+        .where((GameHistory won) => won.playersNames.first == name)
+        .length;
     return resultsRow(
-      TextSubtitle(player.name),
-      TextBody(
-        gameModel.getWinsForPlayerName(player.name).length.toString(),
-        align: TextAlign.center,
-      ),
-      TextTitle(gameModel.scoreOf(player).toString(), align: TextAlign.end),
+      TextSubtitle(name),
+      TextBody('$gamesWon', align: TextAlign.center),
+      TextTitle('${game.scores[index]}', align: TextAlign.end),
     );
   }
 
@@ -65,7 +102,7 @@ void showGameOverDialog(BuildContext context, GameModel gameModel) async {
         children: [
           columnHeaders(localizations),
           const AppDivider(),
-          ...gameModel.players.map((player) => playerStats(player)),
+          for (int i = 0; i < game.names.length; i++) playerStats(i),
         ],
       ),
       buttons: <Widget>[
@@ -74,7 +111,7 @@ void showGameOverDialog(BuildContext context, GameModel gameModel) async {
           height: ConstLayout.dialogButtonHeight,
           onTap: () {
             Navigator.of(context).pop();
-            gameModel.initializeGame();
+            onPlayAgain();
           },
           child: TextLabel(localizations.playAgain),
         ),
@@ -96,26 +133,23 @@ void showGameOverDialog(BuildContext context, GameModel gameModel) async {
 /// Every device in the room calls this; each one links only its own signed-in
 /// player to their account, and the service merges the reports. Guests stay a
 /// name in the table's history, without stats.
-Future<void> _recordLeaderboardResult(GameModel gameModel) async {
+Future<void> _recordLeaderboardResult(FinishedGame game) async {
   final String? uid = AuthService.isSignedInWithAccount
       ? AuthService.currentUser?.uid
       : null;
-  final List<String> names = gameModel.getPlayersNames();
   final GameResult result = GameResult.fromScores(
-    id: '${gameModel.tableId}_${gameModel.gameStartDate.millisecondsSinceEpoch}',
-    tableKey: gameModel.tableId,
-    tableName: gameModel.tableName,
-    style: gameModel.gameStyle,
+    id: '${game.tableId}_${game.startedAt.millisecondsSinceEpoch}',
+    tableKey: game.tableId,
+    tableName: game.tableName,
+    style: game.style,
     cards: CardMedium.virtual,
-    endedAt: gameModel.endedOn.millisecondsSinceEpoch == 0
-        ? DateTime.now()
-        : gameModel.endedOn,
-    names: names,
-    scores: gameModel.players.map(gameModel.scoreOf).toList(),
-    userIds: names
+    endedAt: game.endedAt,
+    names: game.names,
+    scores: game.scores,
+    winnerIndex: game.winnerIndex,
+    userIds: game.names
         .map(
-          (String name) =>
-              uid != null && name == gameModel.loginUserName ? uid : '',
+          (String name) => uid != null && name == game.loginUserName ? uid : '',
         )
         .toList(),
   );

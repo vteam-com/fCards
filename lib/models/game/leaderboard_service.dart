@@ -100,6 +100,7 @@ class LeaderboardService {
           (MapEntry<dynamic, dynamic> entry) =>
               LeaderboardEntry.fromValue(entry.key.toString(), entry.value),
         ),
+        isHighBest: !gameType.isGridGame,
       );
     } catch (error) {
       logger.w('globalLeaderboard failed: $error');
@@ -215,7 +216,12 @@ class LeaderboardService {
             );
             return Transaction.success(
               current
-                  .withResult(player, result.endedAt, avatarUrl: avatarUrl)
+                  .withResult(
+                    player,
+                    result.endedAt,
+                    avatarUrl: avatarUrl,
+                    isHighBest: !result.style.isGridGame,
+                  )
                   .toValue(),
             );
           }),

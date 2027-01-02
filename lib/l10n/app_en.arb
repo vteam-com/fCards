@@ -1,5 +1,8 @@
 {
   "account": "Account",
+  "actionFlip": "Flip",
+  "actionKnock": "Knock",
+  "actionStay": "Stay",
   "addAnotherPlayer": "Add another player",
   "appleSignInFailed": "Apple sign-in failed.",
   "appTitle": "VTeam Cards",
@@ -19,6 +22,9 @@
       }
     }
   },
+  "cardFlipThree": "Flip Three",
+  "cardFreeze": "Freeze",
+  "cardSecondChance": "Second Chance",
   "cardsTitle": "Cards",
   "@cardsTitle": {
     "description": "DO NOT TRANSLATE."
@@ -88,6 +94,117 @@
       }
     }
   },
+  "eventBusted": "{player} busted",
+  "@eventBusted": {
+    "placeholders": {
+      "player": {
+        "type": "String"
+      }
+    }
+  },
+  "eventDrew": "{player} drew a card",
+  "@eventDrew": {
+    "placeholders": {
+      "player": {
+        "type": "String"
+      }
+    }
+  },
+  "eventFlipped": "{player} flipped {cards}",
+  "@eventFlipped": {
+    "placeholders": {
+      "player": {
+        "type": "String"
+      },
+      "cards": {
+        "type": "String"
+      }
+    }
+  },
+  "eventFlippedSeven": "{player} flipped 7 numbers!",
+  "@eventFlippedSeven": {
+    "placeholders": {
+      "player": {
+        "type": "String"
+      }
+    }
+  },
+  "eventFroze": "{player} played Freeze on {target}",
+  "@eventFroze": {
+    "placeholders": {
+      "player": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "eventGaveSecondChance": "{player} gave {target} a second chance",
+  "@eventGaveSecondChance": {
+    "placeholders": {
+      "player": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "eventHas31": "{player} has 31!",
+  "@eventHas31": {
+    "placeholders": {
+      "player": {
+        "type": "String"
+      }
+    }
+  },
+  "eventKnocked": "{player} knocked",
+  "@eventKnocked": {
+    "placeholders": {
+      "player": {
+        "type": "String"
+      }
+    }
+  },
+  "eventMadeFlipThree": "{player} played Flip Three on {target}",
+  "@eventMadeFlipThree": {
+    "placeholders": {
+      "player": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "eventSaved": "A second chance saved {player}",
+  "@eventSaved": {
+    "placeholders": {
+      "player": {
+        "type": "String"
+      }
+    }
+  },
+  "eventStayed": "{player} stayed",
+  "@eventStayed": {
+    "placeholders": {
+      "player": {
+        "type": "String"
+      }
+    }
+  },
+  "eventTookDiscard": "{player} took the {cards}",
+  "@eventTookDiscard": {
+    "placeholders": {
+      "player": {
+        "type": "String"
+      },
+      "cards": {
+        "type": "String"
+      }
+    }
+  },
   "exit": "Exit",
   "finalRound": "Final round",
   "finalRoundBeat": "Final round: beat {player}",
@@ -110,6 +227,11 @@
     }
   },
   "findTableByName": "Find a table by name",
+  "flip7": "Flip 7",
+  "@flip7": {
+    "description": "DO NOT TRANSLATE. This is the official brand name."
+  },
+  "flip7Hint": "7 different numbers, no repeats",
   "fullName": "Full Name",
   "gameClosed": "Game Closed",
   "gameClosedWinner": "{name} wins!",
@@ -132,10 +254,33 @@
   "guestNameTitle": "What's your name?",
   "guestStatsNote": "Guests get no stats or leaderboard spot, and nothing moves to an account later. Your name can stay in the history of tables you play at. This device remembers it for next time.",
   "guestTablesNote": "Guests have no list of tables. Sign in to keep yours.",
+  "guideDiscard": "Tap the card to throw away.",
   "guideDraw": "Draw a card from either pile",
+  "guideDrawOrKnock": "Draw a card from either pile, or knock.",
   "guideFlip": "Flip one of your hidden cards",
+  "guideFlipFirst": "Flip your first card.",
+  "guideFlipOrStay": "Flip another card, or stay and keep your points.",
+  "guideFlipThree": "Who has to flip three cards?",
+  "guideFreeze": "Who has to stop now?",
+  "guideLastTurn": "{player} knocked. This is your last turn.",
+  "@guideLastTurn": {
+    "placeholders": {
+      "player": {
+        "type": "String"
+      }
+    }
+  },
+  "guideSecondChance": "You already have one. Who gets this second chance?",
   "guideSwap": "Swap it with one of your cards",
   "guideSwapOrDiscard": "Swap it with one of your cards, or discard it",
+  "handPoints": "Your hand: {points}",
+  "@handPoints": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
   "identityChangeableLater": "You can change this later",
   "identityFirstSubtitle": "Others see this name at the table.",
   "identityFirstTitle": "Who are you?",
@@ -143,8 +288,10 @@
   "identityJoinHint": "You have a link or table name.",
   "identitySignInWithApple": "Sign in with Apple",
   "identitySignInWithGoogle": "Sign in with Google",
+  "instructionsFlip7": "- Aim for the most points. The first round that ends with someone at 200 decides the game.\n- On your turn, flip a card or stay. Staying keeps the points in front of you.\n- Flip a number you already have and you bust: no points this round.\n- Seven different numbers end the round at once and earn 15 extra points.\n- There is one 1, two 2s, and so on up to twelve 12s, and a single 0.\n- **x2** doubles your numbers. **+2** to **+10** are added after that.\n- **Freeze**: the player you pick stops and keeps their points.\n- **Flip Three**: the player you pick flips three cards.\n- **Second Chance**: saves you once from a repeated number.\n\n\nLearn more [Flip 7](https://www.geekyhobbies.com/flip-7-rules/)",
   "instructionsFrenchCards9": "- Aim for the lowest score.\n- Choose a card from either the Deck or Discard pile.\n- Swap the chosen card with a card in your 3x3 grid, or discard it and flip over one of your face-down cards.\n- Three cards of the same rank in a row or column score zero.\n- The first player to reveal all nine cards challenges others, claiming the lowest score.\n- If someone else has an equal or lower score, the challenger doubles their points!\n- Players are eliminated after busting 100 points.\n\n\nLearn more [Wikipedia](https://en.wikipedia.org/wiki/Golf_(card_game))",
   "instructionsSkyjo": "- Aim for the lowest score.\n- Choose a card from either the Deck or Discard pile.\n- Swap the chosen card with a card in your 4x3 grid, or discard it and flip over one of your face-down cards.\n- When 3 cards of the same rank are lined up in a column they are moved to the discard pile.\n- The first player to reveal all their cards challenges others, claiming the lowest score.\n- If someone else has an equal or lower score, the challenger doubles their points!\n\n\nLearn more [Skyjo](https://www.geekyhobbies.com/how-to-play-skyjo-card-game-rules-and-instructions/)",
+  "instructionsThirtyOne": "- Everyone holds 3 cards. Only your best suit counts: an ace is 11, a face card 10, the others their number.\n- On your turn, draw a card from either pile, then throw one away. A card taken from the discard pile can't go straight back.\n- Instead of drawing, you can knock. Everyone else then has one more turn.\n- The lowest hand loses a life; if several tie for lowest, each of them does.\n- If the player who knocked is lowest alone, they lose 2 lives. If they tie for lowest, they are safe.\n- Exactly 31 ends the round at once, and everyone else loses a life.\n- You start with 3 lives. With none left you get one last chance. The last player left wins.\n\n\nLearn more [31](https://www.pagat.com/draw/scat.html)",
   "invitePlayerWithQr": "Invite a player with QR",
   "itsPlayersTurn": "It's {player}'s turn",
   "@itsPlayersTurn": {
@@ -186,6 +333,7 @@
     "description": "DO NOT TRANSLATE. Language selector badge with representative flag and locale code."
   },
   "last": "LAST",
+  "lastChance": "Last chance",
   "leaderboard": "Leaderboard",
   "leaderboardAverage": "Avg {score}",
   "@leaderboardAverage": {
@@ -236,11 +384,21 @@
     }
   },
   "leaderboardWins": "Wins",
+  "livesCount": "{count, plural, one{{count} life} other{{count} lives}}",
+  "@livesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "livesLeft": "Lives Left",
   "lobbyAddPlayer": "Add a player",
   "lobbyInviteHint": "Friends can also join with the table name or a shared link.",
   "newGame": "New Game",
   "newTable": "New Table",
   "newTableForThisGroup": "New table for this group. Its name is yours to change.",
+  "nextRound": "Next Round",
   "noCardsAvailableToDraw": "No cards available to draw!",
   "noOne": "No one",
   "noOpenTables": "No open tables right now.",
@@ -342,6 +500,15 @@
   "@retry": {
     "description": "Button on the backend banner that sends requests again."
   },
+  "roundOver": "Round over",
+  "roundPoints": "This round: {points}",
+  "@roundPoints": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
   "rounds": "{count} Rounds",
   "@rounds": {
     "placeholders": {
@@ -399,9 +566,14 @@
   "startScoreSheetHint": "Keep score alone or share a QR code",
   "startTable": "Start a Table",
   "statusBrb": "BRB",
+  "statusBusted": "Bust",
   "statusFeelingGood": "Feeling Good!",
+  "statusFrozen": "Frozen",
+  "statusKnocked": "Knocked",
   "statusLabel": "Status",
   "statusOhNo": "Oh NO!",
+  "statusOut": "Out",
+  "statusStayed": "Stayed",
   "statusThinking": "Thinking...",
   "statusVoila": "Voila!",
   "table": "Table",
@@ -417,6 +589,11 @@
   "tableNameTaken": "Another table already uses that name.",
   "tableNotFound": "No table found with that name.",
   "tableRename": "Rename Table",
+  "thirtyOne": "31",
+  "@thirtyOne": {
+    "description": "DO NOT TRANSLATE. This is the official brand name."
+  },
+  "thirtyOneHint": "3 cards, closest to 31 in one suit",
   "thisGame": "This Game",
   "typeOfOAuthUsed": "Type of OAuth used",
   "waitForYourTurnSmiley": "Wait for your turn :)",

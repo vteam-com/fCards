@@ -63,13 +63,13 @@ class LeaderboardEntry {
   /// Number of games finished.
   final int gamesPlayed;
 
-  /// Number of games finished with the lowest score.
+  /// Number of games won.
   final int wins;
 
   /// Sum of every final score.
   final int totalScore;
 
-  /// Lowest final score, or null before the first game.
+  /// Best final score, or null before the first game.
   final int? bestScore;
 
   /// When the player last finished a game.
@@ -82,11 +82,13 @@ class LeaderboardEntry {
   double? get averageScore =>
       gamesPlayed == 0 ? null : totalScore / gamesPlayed;
 
-  /// Returns this entry updated with one more finished game.
+  /// Returns this entry updated with one more finished game. The best score
+  /// is the lowest one, or the highest when [isHighBest].
   LeaderboardEntry withResult(
     GameResultPlayer player,
     DateTime endedAt, {
     String? avatarUrl,
+    bool isHighBest = false,
   }) {
     final int? best = bestScore;
     final DateTime? last = lastPlayed;
@@ -100,7 +102,11 @@ class LeaderboardEntry {
       gamesPlayed: gamesPlayed + 1,
       wins: wins + (player.isWinner ? 1 : 0),
       totalScore: totalScore + player.score,
-      bestScore: best == null || player.score < best ? player.score : best,
+      bestScore:
+          best == null ||
+              (isHighBest ? player.score > best : player.score < best)
+          ? player.score
+          : best,
       lastPlayed: isLatest ? endedAt : last,
     );
   }
@@ -117,8 +123,11 @@ class LeaderboardEntry {
   };
 
   /// Sorts [entries] best first: most wins, then win rate, games played,
-  /// lowest average, and name.
-  static List<LeaderboardEntry> rank(Iterable<LeaderboardEntry> entries) {
+  /// best average (the lowest, or the highest when [isHighBest]), and name.
+  static List<LeaderboardEntry> rank(
+    Iterable<LeaderboardEntry> entries, {
+    bool isHighBest = false,
+  }) {
     return entries
         .where((LeaderboardEntry entry) => entry.gamesPlayed > 0)
         .toList()
@@ -130,7 +139,7 @@ class LeaderboardEntry {
         order = b.gamesPlayed.compareTo(a.gamesPlayed);
         if (order != 0) return order;
         order = (a.averageScore ?? 0).compareTo(b.averageScore ?? 0);
-        if (order != 0) return order;
+        if (order != 0) return isHighBest ? -order : order;
         return a.name.compareTo(b.name);
       });
   }
@@ -148,10 +157,18 @@ class LeaderboardEntry {
             : '$_namePlayerKeyPrefix${player.name.trim().toUpperCase()}';
         final LeaderboardEntry current =
             entries[key] ?? LeaderboardEntry(playerKey: key, name: player.name);
-        entries[key] = current.withResult(player, result.endedAt);
+        entries[key] = current.withResult(
+          player,
+          result.endedAt,
+          isHighBest: !result.style.isGridGame,
+        );
       }
     }
-    return rank(entries.values);
+    return rank(
+      entries.values,
+      // A table plays one game type only.
+      isHighBest: results.any((GameResult result) => !result.style.isGridGame),
+    );
   }
 
   static int _intValue(Object? value) => value is num ? value.toInt() : 0;

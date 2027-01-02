@@ -147,7 +147,9 @@ class _StartTableScreenState extends State<StartTableScreen> {
             label: localizations.continueSheet,
             onTap: () => Navigator.pushReplacementNamed(context, '/score'),
           ),
-        for (final GameStyles gameType in GameStyles.values)
+        // Only the games with a grid of cards have a score sheet.
+        for (final GameStyles gameType
+            in _isPhysical ? GameStyles.gridGames : GameStyles.values)
           GameTypeOption(
             gameType: gameType,
             onTap: () => _pickGameType(gameType),

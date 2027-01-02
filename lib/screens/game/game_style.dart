@@ -6,7 +6,10 @@ import 'package:cards/models/card/card_model_french.dart';
 import 'package:cards/models/game/game_constants.dart';
 import 'package:cards/models/game/game_model.dart';
 import 'package:cards/models/game/game_styles.dart';
+import 'package:cards/models/table_game/flip7_card.dart';
+import 'package:cards/models/table_game/thirty_one_card.dart';
 import 'package:cards/widgets/cards/card_widget.dart';
+import 'package:cards/widgets/cards/round_card.dart';
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher_string.dart';
@@ -25,10 +28,11 @@ class GameStyle extends StatelessWidget {
   ///
   /// The [style] parameter determines which game variant to display.
   const GameStyle({super.key, required this.style});
+  static const double _cardHeight =
+      CardDimensions.height / GameConstants.cardDisplayDivisor;
 
   /// The selected game style to display.
   final GameStyles style;
-
   @override
   Widget build(BuildContext context) {
     final AppLocalizations localizations =
@@ -125,27 +129,35 @@ class GameStyle extends StatelessWidget {
   /// Returns a [Widget] containing a wrapped layout of all available cards
   /// for the current game style.
   Widget showAllCards() {
-    List<CardModel> cards = [];
-    switch (style) {
-      case GameStyles.frenchCards9:
-        cards = getAllFrenchCards();
-      case GameStyles.skyjo:
-        cards = getAllSkyjoCards();
-    }
     return Wrap(
       spacing: ConstLayout.sizeM,
       runSpacing: ConstLayout.sizeM,
-      children: cards
-          .map(
-            (card) => SizedBox(
-              width: CardDimensions.width / GameConstants.cardDisplayDivisor,
-              height: CardDimensions.height / GameConstants.cardDisplayDivisor,
-              child: CardWidget(card: card),
-            ),
-          )
-          .toList(),
+      children: switch (style) {
+        GameStyles.frenchCards9 => _gridCards(getAllFrenchCards()),
+        GameStyles.skyjo => _gridCards(getAllSkyjoCards()),
+        GameStyles.flip7 => _roundCards(Flip7Card.deck().toSet()),
+        GameStyles.thirtyOne => _roundCards(<String>[
+          for (final (int index, String rank) in ThirtyOneCard.ranks.indexed)
+            '$rank${ThirtyOneCard.suits[index % ThirtyOneCard.suits.length]}',
+        ]),
+      },
     );
   }
+
+  /// Small views of the cards of a game with a grid of cards.
+  static List<Widget> _gridCards(List<CardModel> cards) => <Widget>[
+    for (final CardModel card in cards)
+      SizedBox(
+        width: RoundCard.widthFor(_cardHeight),
+        height: _cardHeight,
+        child: CardWidget(card: card),
+      ),
+  ];
+
+  /// Small views of the cards of Flip 7 or 31.
+  static List<Widget> _roundCards(Iterable<String> cards) => <Widget>[
+    for (final String card in cards) RoundCard(card: card, height: _cardHeight),
+  ];
 }
 
 /// Returns the instructions for a given game style.
@@ -158,5 +170,9 @@ String gameInstructions(GameStyles style, AppLocalizations localizations) {
       return localizations.instructionsFrenchCards9;
     case GameStyles.skyjo:
       return localizations.instructionsSkyjo;
+    case GameStyles.flip7:
+      return localizations.instructionsFlip7;
+    case GameStyles.thirtyOne:
+      return localizations.instructionsThirtyOne;
   }
 }

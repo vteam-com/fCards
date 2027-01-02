@@ -40,6 +40,19 @@ void main() {
       );
     });
 
+    test('the highest score is the best one at Flip 7', () {
+      final LeaderboardEntry sue = LeaderboardEntry.aggregate(<GameResult>[
+        for (final (int index, int score) in <int>[210, 150].indexed)
+          _result(
+            id: 'g$index',
+            names: <String>['SUE'],
+            scores: <int>[score],
+            style: GameStyles.flip7,
+          ),
+      ]).single;
+      expect(sue.bestScore, 210);
+    });
+
     test('links uids by seat and leaves missing ones name-only', () {
       final GameResult result = _result(
         id: 'g1',

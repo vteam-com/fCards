@@ -18,6 +18,16 @@ A Flutter-based multiplayer card game application featuring multiple game modes 
   - Custom card deck with unique scoring
   - 3-of-a-kind sets are discarded during play
 
+- **Flip 7**
+  - Flip number cards without getting a repeat, or stay and keep your points
+  - Freeze, Flip Three and Second Chance action cards
+  - First player to 200 points wins
+
+- **31**
+  - 3 cards in hand, closest to 31 in one suit
+  - Draw, discard or knock
+  - 3 lives each, last player left wins
+
 ### 📝 Score Keeper
 
 - Dedicated score tracking system for 9 Card Golf games

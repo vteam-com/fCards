@@ -9,9 +9,12 @@ import 'package:cards/models/game/game_model.dart';
 import 'package:cards/models/game/game_styles.dart';
 import 'package:cards/models/game/leaderboard_service.dart';
 import 'package:cards/models/game/table_service.dart';
+import 'package:cards/models/table_game/flip7_game.dart';
+import 'package:cards/models/table_game/thirty_one_game.dart';
 import 'package:cards/models/version.dart';
 import 'package:cards/screens/game/game_rules_sheet.dart';
 import 'package:cards/screens/game/game_screen.dart';
+import 'package:cards/screens/table_game/table_game_screen.dart';
 import 'package:cards/screens/tables/players_section.dart';
 import 'package:cards/widgets/buttons/my_button_rectangle.dart';
 import 'package:cards/widgets/buttons/my_button_round.dart';
@@ -277,6 +280,31 @@ class _LobbyScreenState extends State<LobbyScreen> {
     await _findGroupTable();
   }
 
+  /// Opens a game of Flip 7 or 31 at [table].
+  void _openTableGame(GameLobby lobby, GameTable table) {
+    final TableGame game = lobby.gameType == GameStyles.flip7
+        ? Flip7Game(
+            roomName: lobby.id,
+            tableId: table.id,
+            tableName: table.name,
+            loginUserName: _me,
+            names: _players.toList(),
+          )
+        : ThirtyOneGame(
+            roomName: lobby.id,
+            tableId: table.id,
+            tableName: table.name,
+            loginUserName: _me,
+            names: _players.toList(),
+          );
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute<void>(
+        builder: (BuildContext _) => TableGameScreen(game: game),
+      ),
+    );
+  }
+
   void _removePlayer(String name) {
     setState(() => _players.remove(name));
     setPlayersInRoom(widget.lobbyId, _players);
@@ -308,6 +336,12 @@ class _LobbyScreenState extends State<LobbyScreen> {
       players: _players,
       proposedName: lobby.name,
     );
+    if (!lobby.gameType.isGridGame) {
+      if (mounted) {
+        _openTableGame(lobby, table);
+      }
+      return;
+    }
     final List<GameHistory> history = await LeaderboardService.roomWinHistory(
       table.id,
     );

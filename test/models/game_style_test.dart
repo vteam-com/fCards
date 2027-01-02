@@ -9,7 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   group('GameStyles', () {
     test('has correct number of values', () {
-      expect(GameStyles.values.length, equals(2));
+      expect(GameStyles.values.length, equals(4));
     });
 
     test('contains expected values', () {

@@ -13,6 +13,15 @@ class AppLocalizationsPt extends AppLocalizations {
   String get account => 'Conta';
 
   @override
+  String get actionFlip => 'Virar';
+
+  @override
+  String get actionKnock => 'Bater';
+
+  @override
+  String get actionStay => 'Parar';
+
+  @override
   String get addAnotherPlayer => 'Adicionar outro jogador';
 
   @override
@@ -32,6 +41,15 @@ class AppLocalizationsPt extends AppLocalizations {
   String cardCountTooltip(int count) {
     return '$count\\ncartas';
   }
+
+  @override
+  String get cardFlipThree => 'Vire três';
+
+  @override
+  String get cardFreeze => 'Congelar';
+
+  @override
+  String get cardSecondChance => 'Segunda chance';
 
   @override
   String get cardsTitle => 'Cards';
@@ -176,6 +194,66 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
+  String eventBusted(String player) {
+    return '$player estourou';
+  }
+
+  @override
+  String eventDrew(String player) {
+    return '$player comprou uma carta';
+  }
+
+  @override
+  String eventFlipped(String player, String cards) {
+    return '$player virou $cards';
+  }
+
+  @override
+  String eventFlippedSeven(String player) {
+    return '$player virou 7 números!';
+  }
+
+  @override
+  String eventFroze(String player, String target) {
+    return '$player jogou Congelar em $target';
+  }
+
+  @override
+  String eventGaveSecondChance(String player, String target) {
+    return '$player deu uma segunda chance a $target';
+  }
+
+  @override
+  String eventHas31(String player) {
+    return '$player tem 31!';
+  }
+
+  @override
+  String eventKnocked(String player) {
+    return '$player bateu';
+  }
+
+  @override
+  String eventMadeFlipThree(String player, String target) {
+    return '$player jogou Vire três em $target';
+  }
+
+  @override
+  String eventSaved(String player) {
+    return 'Uma segunda chance salvou $player';
+  }
+
+  @override
+  String eventStayed(String player) {
+    return '$player parou';
+  }
+
+  @override
+  String eventTookDiscard(String player, String cards) {
+    return '$player pegou $cards';
+  }
+
+  @override
   String get exit => 'Sair';
 
   @override
@@ -193,6 +271,12 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get findTableByName => 'Procurar uma mesa pelo nome';
+
+  @override
+  String get flip7 => 'Flip 7';
+
+  @override
+  String get flip7Hint => '7 números diferentes, sem repetir';
 
   @override
   String get fullName => 'Nome completo';
@@ -245,10 +329,38 @@ class AppLocalizationsPt extends AppLocalizations {
       'Os convidados não têm lista de mesas. Inicia sessão para guardares as tuas.';
 
   @override
+  String get guideDiscard => 'Toque na carta para descartar.';
+
+  @override
   String get guideDraw => 'Tire uma carta de uma das pilhas';
 
   @override
+  String get guideDrawOrKnock => 'Compre uma carta de uma das pilhas, ou bata.';
+
+  @override
   String get guideFlip => 'Vire uma das suas cartas escondidas';
+
+  @override
+  String get guideFlipFirst => 'Vire sua primeira carta.';
+
+  @override
+  String get guideFlipOrStay =>
+      'Vire outra carta, ou pare e guarde seus pontos.';
+
+  @override
+  String get guideFlipThree => 'Quem tem que virar três cartas?';
+
+  @override
+  String get guideFreeze => 'Quem tem que parar agora?';
+
+  @override
+  String guideLastTurn(String player) {
+    return '$player bateu. Esta é sua última vez.';
+  }
+
+  @override
+  String get guideSecondChance =>
+      'Você já tem uma. Quem recebe esta segunda chance?';
 
   @override
   String get guideSwap => 'Troque-a por uma das suas cartas';
@@ -256,6 +368,11 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get guideSwapOrDiscard =>
       'Troque-a por uma das suas cartas ou descarte-a';
+
+  @override
+  String handPoints(int points) {
+    return 'Sua mão: $points';
+  }
 
   @override
   String get identityChangeableLater => 'Podes alterar isto mais tarde';
@@ -279,12 +396,20 @@ class AppLocalizationsPt extends AppLocalizations {
   String get identitySignInWithGoogle => 'Iniciar sessao com Google';
 
   @override
+  String get instructionsFlip7 =>
+      '- Faça o máximo de pontos. A primeira rodada que terminar com alguém em 200 decide o jogo.\n- Na sua vez, vire uma carta ou pare. Parar guarda os pontos à sua frente.\n- Se virar um número que já tem, você estoura: zero pontos nesta rodada.\n- Sete números diferentes terminam a rodada na hora e valem mais 15 pontos.\n- Há um 1, dois 2, e assim por diante até doze 12, e um único 0.\n- **x2** dobra seus números. **+2** a **+10** são somados depois.\n- **Congelar**: o jogador escolhido para e guarda os pontos.\n- **Vire três**: o jogador escolhido vira três cartas.\n- **Segunda chance**: salva você uma vez de um número repetido.\n\n\nSaiba mais [Flip 7](https://www.geekyhobbies.com/flip-7-rules/)';
+
+  @override
   String get instructionsFrenchCards9 =>
       '- Tenta obter a pontuacao mais baixa.\n- Escolhe uma carta do baralho ou do descarte.\n- Troca a carta escolhida por uma carta da tua grelha 3x3, ou descarta-a e vira uma das tuas cartas viradas para baixo.\n- Tres cartas do mesmo valor numa linha ou coluna valem zero.\n- O primeiro jogador a revelar as suas nove cartas desafia os outros e afirma ter a pontuacao mais baixa.\n- Se outra pessoa obtiver uma pontuacao igual ou inferior, o desafiante duplica os seus pontos.\n- Os jogadores sao eliminados ao ultrapassar 100 pontos.\n\n\nSaber mais [Wikipedia](https://en.wikipedia.org/wiki/Golf_(card_game))';
 
   @override
   String get instructionsSkyjo =>
       '- Tenta obter a pontuacao mais baixa.\n- Escolhe uma carta do baralho ou do descarte.\n- Troca a carta escolhida por uma carta da tua grelha 4x3, ou descarta-a e vira uma das tuas cartas viradas para baixo.\n- Quando 3 cartas do mesmo valor se alinham numa coluna, sao movidas para a pilha de descarte.\n- O primeiro jogador a revelar todas as suas cartas desafia os outros e afirma ter a pontuacao mais baixa.\n- Se outra pessoa obtiver uma pontuacao igual ou inferior, o desafiante duplica os seus pontos.\n\n\nSaber mais [Skyjo](https://www.geekyhobbies.com/how-to-play-skyjo-card-game-rules-and-instructions/)';
+
+  @override
+  String get instructionsThirtyOne =>
+      '- Cada um tem 3 cartas. Só conta seu melhor naipe: o ás vale 11, as figuras 10 e as outras seu número.\n- Na sua vez, compre uma carta de uma das pilhas e descarte uma. Uma carta tirada do descarte não pode voltar logo.\n- Em vez de comprar, você pode bater. Os outros têm então mais uma vez.\n- A mão mais baixa perde uma vida; se várias empatarem, cada uma perde.\n- Se quem bateu tiver sozinho a mão mais baixa, perde 2 vidas. Se empatar, se salva.\n- Exatamente 31 termina a rodada na hora e todos os outros perdem uma vida.\n- Você começa com 3 vidas. Sem vidas, tem uma última chance. Ganha quem ficar por último.\n\n\nSaiba mais [31](https://www.pagat.com/draw/scat.html)';
 
   @override
   String get invitePlayerWithQr => 'Convidar jogador com QR';
@@ -335,6 +460,9 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get last => 'ULTIMO';
+
+  @override
+  String get lastChance => 'Última';
 
   @override
   String get leaderboard => 'Classificação';
@@ -395,6 +523,20 @@ class AppLocalizationsPt extends AppLocalizations {
   String get leaderboardWins => 'Vitórias';
 
   @override
+  String livesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count vidas',
+      one: '$count vida',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get livesLeft => 'Vidas';
+
+  @override
   String get lobbyAddPlayer => 'Adicionar um jogador';
 
   @override
@@ -410,6 +552,9 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get newTableForThisGroup =>
       'Mesa nova para este grupo. Você pode mudar o nome dela.';
+
+  @override
+  String get nextRound => 'Próxima rodada';
 
   @override
   String get noCardsAvailableToDraw => 'Nao ha cartas disponiveis para tirar.';
@@ -475,6 +620,21 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
+  String get playForConfirm => 'Jogar';
+
+  @override
+  String get playForHint =>
+      'Faça isso só em caso de ausência ou se precisar de ajuda. As cartas aparecem aqui até o fim desta vez.';
+
+  @override
+  String get playForStop => 'Parar';
+
+  @override
+  String playForTitle(String player) {
+    return 'Jogar por $player?';
+  }
+
+  @override
   String playingAs(String name) {
     return 'A jogar como $name';
   }
@@ -482,6 +642,11 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get playingAsGuestHint =>
       'Sem estatísticas. Vê porquê iniciar sessão.';
+
+  @override
+  String playingFor(String player) {
+    return 'Jogando por $player';
+  }
 
   @override
   String get playInPerson => 'Jogar presencialmente';
@@ -524,6 +689,14 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get retry => 'Tentar novamente';
+
+  @override
+  String get roundOver => 'Fim da rodada';
+
+  @override
+  String roundPoints(int points) {
+    return 'Esta rodada: $points';
+  }
 
   @override
   String rounds(int count) {
@@ -667,13 +840,28 @@ class AppLocalizationsPt extends AppLocalizations {
   String get statusBrb => 'Ja volto';
 
   @override
+  String get statusBusted => 'Estourou';
+
+  @override
   String get statusFeelingGood => 'A sentir-me bem!';
+
+  @override
+  String get statusFrozen => 'Congelado';
+
+  @override
+  String get statusKnocked => 'Bateu';
 
   @override
   String get statusLabel => 'Estado';
 
   @override
   String get statusOhNo => 'Oh nao!';
+
+  @override
+  String get statusOut => 'Fora';
+
+  @override
+  String get statusStayed => 'Parou';
 
   @override
   String get statusThinking => 'A pensar...';
@@ -700,6 +888,12 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get tableRename => 'Renomear mesa';
+
+  @override
+  String get thirtyOne => '31';
+
+  @override
+  String get thirtyOneHint => '3 cartas, o mais perto de 31 em um naipe';
 
   @override
   String get thisGame => 'Este jogo';
@@ -738,26 +932,6 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get yourTurn => 'Sua vez';
-
-  @override
-  String playForTitle(String player) {
-    return 'Jogar por $player?';
-  }
-
-  @override
-  String get playForHint =>
-      'Faça isso só em caso de ausência ou se precisar de ajuda. As cartas aparecem aqui até o fim desta vez.';
-
-  @override
-  String playingFor(String player) {
-    return 'Jogando por $player';
-  }
-
-  @override
-  String get playForConfirm => 'Jogar';
-
-  @override
-  String get playForStop => 'Parar';
 }
 
 /// The translations for Portuguese, as used in Portugal (`pt_PT`).
@@ -766,6 +940,15 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get account => 'Conta';
+
+  @override
+  String get actionFlip => 'Virar';
+
+  @override
+  String get actionKnock => 'Bater';
+
+  @override
+  String get actionStay => 'Parar';
 
   @override
   String get addAnotherPlayer => 'Adicionar outro jogador';
@@ -787,6 +970,15 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   String cardCountTooltip(int count) {
     return '$count\\ncartas';
   }
+
+  @override
+  String get cardFlipThree => 'Vira três';
+
+  @override
+  String get cardFreeze => 'Congelar';
+
+  @override
+  String get cardSecondChance => 'Segunda oportunidade';
 
   @override
   String get cardsTitle => 'Cards';
@@ -931,6 +1123,66 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   }
 
   @override
+  String eventBusted(String player) {
+    return '$player rebentou';
+  }
+
+  @override
+  String eventDrew(String player) {
+    return '$player tirou uma carta';
+  }
+
+  @override
+  String eventFlipped(String player, String cards) {
+    return '$player virou $cards';
+  }
+
+  @override
+  String eventFlippedSeven(String player) {
+    return '$player virou 7 números!';
+  }
+
+  @override
+  String eventFroze(String player, String target) {
+    return '$player jogou Congelar em $target';
+  }
+
+  @override
+  String eventGaveSecondChance(String player, String target) {
+    return '$player deu uma segunda oportunidade a $target';
+  }
+
+  @override
+  String eventHas31(String player) {
+    return '$player tem 31!';
+  }
+
+  @override
+  String eventKnocked(String player) {
+    return '$player bateu';
+  }
+
+  @override
+  String eventMadeFlipThree(String player, String target) {
+    return '$player jogou Vira três em $target';
+  }
+
+  @override
+  String eventSaved(String player) {
+    return 'Uma segunda oportunidade salvou $player';
+  }
+
+  @override
+  String eventStayed(String player) {
+    return '$player parou';
+  }
+
+  @override
+  String eventTookDiscard(String player, String cards) {
+    return '$player levou $cards';
+  }
+
+  @override
   String get exit => 'Sair';
 
   @override
@@ -948,6 +1200,12 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get findTableByName => 'Procurar uma mesa pelo nome';
+
+  @override
+  String get flip7 => 'Flip 7';
+
+  @override
+  String get flip7Hint => '7 números diferentes, sem repetir';
 
   @override
   String get fullName => 'Nome completo';
@@ -1000,10 +1258,38 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
       'Os convidados não têm lista de mesas. Inicia sessão para guardares as tuas.';
 
   @override
+  String get guideDiscard => 'Toca na carta para descartar.';
+
+  @override
   String get guideDraw => 'Tira uma carta de um dos montes';
 
   @override
+  String get guideDrawOrKnock => 'Tira uma carta de uma das pilhas, ou bate.';
+
+  @override
   String get guideFlip => 'Vira uma das tuas cartas escondidas';
+
+  @override
+  String get guideFlipFirst => 'Vira a tua primeira carta.';
+
+  @override
+  String get guideFlipOrStay =>
+      'Vira outra carta, ou para e guarda os teus pontos.';
+
+  @override
+  String get guideFlipThree => 'Quem tem de virar três cartas?';
+
+  @override
+  String get guideFreeze => 'Quem tem de parar agora?';
+
+  @override
+  String guideLastTurn(String player) {
+    return '$player bateu. Esta é a tua última vez.';
+  }
+
+  @override
+  String get guideSecondChance =>
+      'Já tens uma. Quem recebe esta segunda oportunidade?';
 
   @override
   String get guideSwap => 'Troca-a por uma das tuas cartas';
@@ -1011,6 +1297,11 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   @override
   String get guideSwapOrDiscard =>
       'Troca-a por uma das tuas cartas ou descarta-a';
+
+  @override
+  String handPoints(int points) {
+    return 'A tua mão: $points';
+  }
 
   @override
   String get identityChangeableLater => 'Podes alterar isto mais tarde';
@@ -1034,12 +1325,20 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   String get identitySignInWithGoogle => 'Iniciar sessao com Google';
 
   @override
+  String get instructionsFlip7 =>
+      '- Faz o máximo de pontos. A primeira ronda que terminar com alguém em 200 decide o jogo.\n- Na tua vez, vira uma carta ou para. Parar guarda os pontos à tua frente.\n- Se virares um número que já tens, rebentas: zero pontos nesta ronda.\n- Sete números diferentes terminam logo a ronda e valem mais 15 pontos.\n- Há um 1, dois 2, e assim por diante até doze 12, e um único 0.\n- **x2** duplica os teus números. **+2** a **+10** somam-se depois.\n- **Congelar**: o jogador escolhido para e guarda os pontos.\n- **Vira três**: o jogador escolhido vira três cartas.\n- **Segunda oportunidade**: salva-te uma vez de um número repetido.\n\n\nSaber mais [Flip 7](https://www.geekyhobbies.com/flip-7-rules/)';
+
+  @override
   String get instructionsFrenchCards9 =>
       '- Tenta obter a pontuacao mais baixa.\n- Escolhe uma carta do baralho ou do descarte.\n- Troca a carta escolhida por uma carta da tua grelha 3x3, ou descarta-a e vira uma das tuas cartas viradas para baixo.\n- Tres cartas do mesmo valor numa linha ou coluna valem zero.\n- O primeiro jogador a revelar as suas nove cartas desafia os outros e afirma ter a pontuacao mais baixa.\n- Se outra pessoa obtiver uma pontuacao igual ou inferior, o desafiante duplica os seus pontos.\n- Os jogadores sao eliminados ao ultrapassar 100 pontos.\n\n\nSaber mais [Wikipedia](https://en.wikipedia.org/wiki/Golf_(card_game))';
 
   @override
   String get instructionsSkyjo =>
       '- Tenta obter a pontuacao mais baixa.\n- Escolhe uma carta do baralho ou do descarte.\n- Troca a carta escolhida por uma carta da tua grelha 4x3, ou descarta-a e vira uma das tuas cartas viradas para baixo.\n- Quando 3 cartas do mesmo valor se alinham numa coluna, sao movidas para a pilha de descarte.\n- O primeiro jogador a revelar todas as suas cartas desafia os outros e afirma ter a pontuacao mais baixa.\n- Se outra pessoa obtiver uma pontuacao igual ou inferior, o desafiante duplica os seus pontos.\n\n\nSaber mais [Skyjo](https://www.geekyhobbies.com/how-to-play-skyjo-card-game-rules-and-instructions/)';
+
+  @override
+  String get instructionsThirtyOne =>
+      '- Cada um tem 3 cartas. Só conta o teu melhor naipe: o ás vale 11, as figuras 10 e as outras o seu número.\n- Na tua vez, tira uma carta de uma das pilhas e descarta uma. Uma carta tirada do descarte não pode voltar logo.\n- Em vez de tirar, podes bater. Os outros têm então mais uma vez.\n- A mão mais baixa perde uma vida; se várias empatarem, cada uma perde.\n- Se quem bateu tiver sozinho a mão mais baixa, perde 2 vidas. Se empatar, salva-se.\n- Exatamente 31 termina logo a ronda e todos os outros perdem uma vida.\n- Começas com 3 vidas. Sem vidas, tens uma última oportunidade. Ganha quem ficar por último.\n\n\nSaber mais [31](https://www.pagat.com/draw/scat.html)';
 
   @override
   String get invitePlayerWithQr => 'Convidar jogador com QR';
@@ -1090,6 +1389,9 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get last => 'ULTIMO';
+
+  @override
+  String get lastChance => 'Última';
 
   @override
   String get leaderboard => 'Classificação';
@@ -1150,6 +1452,20 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   String get leaderboardWins => 'Vitórias';
 
   @override
+  String livesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count vidas',
+      one: '$count vida',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get livesLeft => 'Vidas';
+
+  @override
   String get lobbyAddPlayer => 'Adicionar um jogador';
 
   @override
@@ -1165,6 +1481,9 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   @override
   String get newTableForThisGroup =>
       'Mesa nova para este grupo. Pode mudar-lhe o nome.';
+
+  @override
+  String get nextRound => 'Próxima ronda';
 
   @override
   String get noCardsAvailableToDraw => 'Nao ha cartas disponiveis para tirar.';
@@ -1230,6 +1549,21 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   }
 
   @override
+  String get playForConfirm => 'Jogar';
+
+  @override
+  String get playForHint =>
+      'Faz isto só em caso de ausência ou se precisar de ajuda. As cartas aparecem aqui até ao fim desta vez.';
+
+  @override
+  String get playForStop => 'Parar';
+
+  @override
+  String playForTitle(String player) {
+    return 'Jogar por $player?';
+  }
+
+  @override
   String playingAs(String name) {
     return 'A jogar como $name';
   }
@@ -1237,6 +1571,11 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   @override
   String get playingAsGuestHint =>
       'Sem estatísticas. Vê porquê iniciar sessão.';
+
+  @override
+  String playingFor(String player) {
+    return 'A jogar por $player';
+  }
 
   @override
   String get playInPerson => 'Jogar presencialmente';
@@ -1279,6 +1618,14 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get retry => 'Tentar novamente';
+
+  @override
+  String get roundOver => 'Fim da ronda';
+
+  @override
+  String roundPoints(int points) {
+    return 'Esta ronda: $points';
+  }
 
   @override
   String rounds(int count) {
@@ -1422,13 +1769,28 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   String get statusBrb => 'Ja volto';
 
   @override
+  String get statusBusted => 'Rebentou';
+
+  @override
   String get statusFeelingGood => 'A sentir-me bem!';
+
+  @override
+  String get statusFrozen => 'Congelado';
+
+  @override
+  String get statusKnocked => 'Bateu';
 
   @override
   String get statusLabel => 'Estado';
 
   @override
   String get statusOhNo => 'Oh nao!';
+
+  @override
+  String get statusOut => 'Fora';
+
+  @override
+  String get statusStayed => 'Parou';
 
   @override
   String get statusThinking => 'A pensar...';
@@ -1455,6 +1817,12 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get tableRename => 'Mudar o nome da mesa';
+
+  @override
+  String get thirtyOne => '31';
+
+  @override
+  String get thirtyOneHint => '3 cartas, o mais perto de 31 num naipe';
 
   @override
   String get thisGame => 'Este jogo';
@@ -1493,24 +1861,4 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get yourTurn => 'A tua vez';
-
-  @override
-  String playForTitle(String player) {
-    return 'Jogar por $player?';
-  }
-
-  @override
-  String get playForHint =>
-      'Faz isto só em caso de ausência ou se precisar de ajuda. As cartas aparecem aqui até ao fim desta vez.';
-
-  @override
-  String playingFor(String player) {
-    return 'A jogar por $player';
-  }
-
-  @override
-  String get playForConfirm => 'Jogar';
-
-  @override
-  String get playForStop => 'Parar';
 }

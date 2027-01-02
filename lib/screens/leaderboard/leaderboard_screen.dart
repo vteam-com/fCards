@@ -402,6 +402,14 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
     }
   }
 
+  /// Game type of the board on screen, or null while its table is unknown.
+  GameStyles? get _shownGameType => _scope == _LeaderboardScope.global
+      ? _gameType
+      : _tables
+            .where((GameTable table) => table.id == _tableKey)
+            .firstOrNull
+            ?.gameType;
+
   /// Played, win rate, best and average; every board is a single game type,
   /// so scores are comparable.
   String _statsLine(LeaderboardEntry entry, AppLocalizations localizations) {
@@ -413,7 +421,10 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
     ];
     final int? best = entry.bestScore;
     final double? average = entry.averageScore;
-    if (best != null && average != null) {
+    // The lives left after a game of 31 say little about how well it went.
+    if (best != null &&
+        average != null &&
+        _shownGameType != GameStyles.thirtyOne) {
       parts
         ..add(localizations.leaderboardBest(best))
         ..add(

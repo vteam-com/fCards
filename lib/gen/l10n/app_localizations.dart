@@ -106,6 +106,24 @@ abstract class AppLocalizations {
   /// **'Account'**
   String get account;
 
+  /// No description provided for @actionFlip.
+  ///
+  /// In en, this message translates to:
+  /// **'Flip'**
+  String get actionFlip;
+
+  /// No description provided for @actionKnock.
+  ///
+  /// In en, this message translates to:
+  /// **'Knock'**
+  String get actionKnock;
+
+  /// No description provided for @actionStay.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay'**
+  String get actionStay;
+
   /// No description provided for @addAnotherPlayer.
   ///
   /// In en, this message translates to:
@@ -141,6 +159,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count}\\ncards'**
   String cardCountTooltip(int count);
+
+  /// No description provided for @cardFlipThree.
+  ///
+  /// In en, this message translates to:
+  /// **'Flip Three'**
+  String get cardFlipThree;
+
+  /// No description provided for @cardFreeze.
+  ///
+  /// In en, this message translates to:
+  /// **'Freeze'**
+  String get cardFreeze;
+
+  /// No description provided for @cardSecondChance.
+  ///
+  /// In en, this message translates to:
+  /// **'Second Chance'**
+  String get cardSecondChance;
 
   /// DO NOT TRANSLATE.
   ///
@@ -394,6 +430,78 @@ abstract class AppLocalizations {
   /// **'Error loading scores: {error}'**
   String errorLoadingScores(String error);
 
+  /// No description provided for @eventBusted.
+  ///
+  /// In en, this message translates to:
+  /// **'{player} busted'**
+  String eventBusted(String player);
+
+  /// No description provided for @eventDrew.
+  ///
+  /// In en, this message translates to:
+  /// **'{player} drew a card'**
+  String eventDrew(String player);
+
+  /// No description provided for @eventFlipped.
+  ///
+  /// In en, this message translates to:
+  /// **'{player} flipped {cards}'**
+  String eventFlipped(String player, String cards);
+
+  /// No description provided for @eventFlippedSeven.
+  ///
+  /// In en, this message translates to:
+  /// **'{player} flipped 7 numbers!'**
+  String eventFlippedSeven(String player);
+
+  /// No description provided for @eventFroze.
+  ///
+  /// In en, this message translates to:
+  /// **'{player} played Freeze on {target}'**
+  String eventFroze(String player, String target);
+
+  /// No description provided for @eventGaveSecondChance.
+  ///
+  /// In en, this message translates to:
+  /// **'{player} gave {target} a second chance'**
+  String eventGaveSecondChance(String player, String target);
+
+  /// No description provided for @eventHas31.
+  ///
+  /// In en, this message translates to:
+  /// **'{player} has 31!'**
+  String eventHas31(String player);
+
+  /// No description provided for @eventKnocked.
+  ///
+  /// In en, this message translates to:
+  /// **'{player} knocked'**
+  String eventKnocked(String player);
+
+  /// No description provided for @eventMadeFlipThree.
+  ///
+  /// In en, this message translates to:
+  /// **'{player} played Flip Three on {target}'**
+  String eventMadeFlipThree(String player, String target);
+
+  /// No description provided for @eventSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'A second chance saved {player}'**
+  String eventSaved(String player);
+
+  /// No description provided for @eventStayed.
+  ///
+  /// In en, this message translates to:
+  /// **'{player} stayed'**
+  String eventStayed(String player);
+
+  /// No description provided for @eventTookDiscard.
+  ///
+  /// In en, this message translates to:
+  /// **'{player} took the {cards}'**
+  String eventTookDiscard(String player, String cards);
+
   /// No description provided for @exit.
   ///
   /// In en, this message translates to:
@@ -423,6 +531,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Find a table by name'**
   String get findTableByName;
+
+  /// DO NOT TRANSLATE. This is the official brand name.
+  ///
+  /// In en, this message translates to:
+  /// **'Flip 7'**
+  String get flip7;
+
+  /// No description provided for @flip7Hint.
+  ///
+  /// In en, this message translates to:
+  /// **'7 different numbers, no repeats'**
+  String get flip7Hint;
 
   /// No description provided for @fullName.
   ///
@@ -514,17 +634,65 @@ abstract class AppLocalizations {
   /// **'Guests have no list of tables. Sign in to keep yours.'**
   String get guestTablesNote;
 
+  /// No description provided for @guideDiscard.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the card to throw away.'**
+  String get guideDiscard;
+
   /// No description provided for @guideDraw.
   ///
   /// In en, this message translates to:
   /// **'Draw a card from either pile'**
   String get guideDraw;
 
+  /// No description provided for @guideDrawOrKnock.
+  ///
+  /// In en, this message translates to:
+  /// **'Draw a card from either pile, or knock.'**
+  String get guideDrawOrKnock;
+
   /// No description provided for @guideFlip.
   ///
   /// In en, this message translates to:
   /// **'Flip one of your hidden cards'**
   String get guideFlip;
+
+  /// No description provided for @guideFlipFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Flip your first card.'**
+  String get guideFlipFirst;
+
+  /// No description provided for @guideFlipOrStay.
+  ///
+  /// In en, this message translates to:
+  /// **'Flip another card, or stay and keep your points.'**
+  String get guideFlipOrStay;
+
+  /// No description provided for @guideFlipThree.
+  ///
+  /// In en, this message translates to:
+  /// **'Who has to flip three cards?'**
+  String get guideFlipThree;
+
+  /// No description provided for @guideFreeze.
+  ///
+  /// In en, this message translates to:
+  /// **'Who has to stop now?'**
+  String get guideFreeze;
+
+  /// No description provided for @guideLastTurn.
+  ///
+  /// In en, this message translates to:
+  /// **'{player} knocked. This is your last turn.'**
+  String guideLastTurn(String player);
+
+  /// No description provided for @guideSecondChance.
+  ///
+  /// In en, this message translates to:
+  /// **'You already have one. Who gets this second chance?'**
+  String get guideSecondChance;
 
   /// No description provided for @guideSwap.
   ///
@@ -537,6 +705,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Swap it with one of your cards, or discard it'**
   String get guideSwapOrDiscard;
+
+  /// No description provided for @handPoints.
+  ///
+  /// In en, this message translates to:
+  /// **'Your hand: {points}'**
+  String handPoints(int points);
 
   /// No description provided for @identityChangeableLater.
   ///
@@ -580,6 +754,12 @@ abstract class AppLocalizations {
   /// **'Sign in with Google'**
   String get identitySignInWithGoogle;
 
+  /// No description provided for @instructionsFlip7.
+  ///
+  /// In en, this message translates to:
+  /// **'- Aim for the most points. The first round that ends with someone at 200 decides the game.\n- On your turn, flip a card or stay. Staying keeps the points in front of you.\n- Flip a number you already have and you bust: no points this round.\n- Seven different numbers end the round at once and earn 15 extra points.\n- There is one 1, two 2s, and so on up to twelve 12s, and a single 0.\n- **x2** doubles your numbers. **+2** to **+10** are added after that.\n- **Freeze**: the player you pick stops and keeps their points.\n- **Flip Three**: the player you pick flips three cards.\n- **Second Chance**: saves you once from a repeated number.\n\n\nLearn more [Flip 7](https://www.geekyhobbies.com/flip-7-rules/)'**
+  String get instructionsFlip7;
+
   /// No description provided for @instructionsFrenchCards9.
   ///
   /// In en, this message translates to:
@@ -591,6 +771,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'- Aim for the lowest score.\n- Choose a card from either the Deck or Discard pile.\n- Swap the chosen card with a card in your 4x3 grid, or discard it and flip over one of your face-down cards.\n- When 3 cards of the same rank are lined up in a column they are moved to the discard pile.\n- The first player to reveal all their cards challenges others, claiming the lowest score.\n- If someone else has an equal or lower score, the challenger doubles their points!\n\n\nLearn more [Skyjo](https://www.geekyhobbies.com/how-to-play-skyjo-card-game-rules-and-instructions/)'**
   String get instructionsSkyjo;
+
+  /// No description provided for @instructionsThirtyOne.
+  ///
+  /// In en, this message translates to:
+  /// **'- Everyone holds 3 cards. Only your best suit counts: an ace is 11, a face card 10, the others their number.\n- On your turn, draw a card from either pile, then throw one away. A card taken from the discard pile can\'t go straight back.\n- Instead of drawing, you can knock. Everyone else then has one more turn.\n- The lowest hand loses a life; if several tie for lowest, each of them does.\n- If the player who knocked is lowest alone, they lose 2 lives. If they tie for lowest, they are safe.\n- Exactly 31 ends the round at once, and everyone else loses a life.\n- You start with 3 lives. With none left you get one last chance. The last player left wins.\n\n\nLearn more [31](https://www.pagat.com/draw/scat.html)'**
+  String get instructionsThirtyOne;
 
   /// No description provided for @invitePlayerWithQr.
   ///
@@ -682,6 +868,12 @@ abstract class AppLocalizations {
   /// **'LAST'**
   String get last;
 
+  /// No description provided for @lastChance.
+  ///
+  /// In en, this message translates to:
+  /// **'Last chance'**
+  String get lastChance;
+
   /// No description provided for @leaderboard.
   ///
   /// In en, this message translates to:
@@ -772,6 +964,18 @@ abstract class AppLocalizations {
   /// **'Wins'**
   String get leaderboardWins;
 
+  /// No description provided for @livesCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} life} other{{count} lives}}'**
+  String livesCount(int count);
+
+  /// No description provided for @livesLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Lives Left'**
+  String get livesLeft;
+
   /// No description provided for @lobbyAddPlayer.
   ///
   /// In en, this message translates to:
@@ -801,6 +1005,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'New table for this group. Its name is yours to change.'**
   String get newTableForThisGroup;
+
+  /// No description provided for @nextRound.
+  ///
+  /// In en, this message translates to:
+  /// **'Next Round'**
+  String get nextRound;
 
   /// No description provided for @noCardsAvailableToDraw.
   ///
@@ -904,6 +1114,30 @@ abstract class AppLocalizations {
   /// **'{player} won {count} times at table {table}'**
   String playerWonTimesAtTable(String player, int count, String table);
 
+  /// No description provided for @playForConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Play'**
+  String get playForConfirm;
+
+  /// No description provided for @playForHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Do it only when they are away or need help. Their cards show here until this turn ends.'**
+  String get playForHint;
+
+  /// No description provided for @playForStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get playForStop;
+
+  /// No description provided for @playForTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Play for {player}?'**
+  String playForTitle(String player);
+
   /// No description provided for @playingAs.
   ///
   /// In en, this message translates to:
@@ -915,6 +1149,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No stats saved. See why to sign in.'**
   String get playingAsGuestHint;
+
+  /// No description provided for @playingFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Playing for {player}'**
+  String playingFor(String player);
 
   /// No description provided for @playInPerson.
   ///
@@ -987,6 +1227,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Retry'**
   String get retry;
+
+  /// No description provided for @roundOver.
+  ///
+  /// In en, this message translates to:
+  /// **'Round over'**
+  String get roundOver;
+
+  /// No description provided for @roundPoints.
+  ///
+  /// In en, this message translates to:
+  /// **'This round: {points}'**
+  String roundPoints(int points);
 
   /// No description provided for @rounds.
   ///
@@ -1252,11 +1504,29 @@ abstract class AppLocalizations {
   /// **'BRB'**
   String get statusBrb;
 
+  /// No description provided for @statusBusted.
+  ///
+  /// In en, this message translates to:
+  /// **'Bust'**
+  String get statusBusted;
+
   /// No description provided for @statusFeelingGood.
   ///
   /// In en, this message translates to:
   /// **'Feeling Good!'**
   String get statusFeelingGood;
+
+  /// No description provided for @statusFrozen.
+  ///
+  /// In en, this message translates to:
+  /// **'Frozen'**
+  String get statusFrozen;
+
+  /// No description provided for @statusKnocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Knocked'**
+  String get statusKnocked;
 
   /// No description provided for @statusLabel.
   ///
@@ -1269,6 +1539,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Oh NO!'**
   String get statusOhNo;
+
+  /// No description provided for @statusOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Out'**
+  String get statusOut;
+
+  /// No description provided for @statusStayed.
+  ///
+  /// In en, this message translates to:
+  /// **'Stayed'**
+  String get statusStayed;
 
   /// No description provided for @statusThinking.
   ///
@@ -1317,6 +1599,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Rename Table'**
   String get tableRename;
+
+  /// DO NOT TRANSLATE. This is the official brand name.
+  ///
+  /// In en, this message translates to:
+  /// **'31'**
+  String get thirtyOne;
+
+  /// No description provided for @thirtyOneHint.
+  ///
+  /// In en, this message translates to:
+  /// **'3 cards, closest to 31 in one suit'**
+  String get thirtyOneHint;
 
   /// No description provided for @thisGame.
   ///
@@ -1389,36 +1683,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your turn'**
   String get yourTurn;
-
-  /// No description provided for @playForTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Play for {player}?'**
-  String playForTitle(String player);
-
-  /// No description provided for @playForHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Do it only when they are away or need help. Their cards show here until this turn ends.'**
-  String get playForHint;
-
-  /// No description provided for @playingFor.
-  ///
-  /// In en, this message translates to:
-  /// **'Playing for {player}'**
-  String playingFor(String player);
-
-  /// No description provided for @playForConfirm.
-  ///
-  /// In en, this message translates to:
-  /// **'Play'**
-  String get playForConfirm;
-
-  /// No description provided for @playForStop.
-  ///
-  /// In en, this message translates to:
-  /// **'Stop'**
-  String get playForStop;
 }
 
 class _AppLocalizationsDelegate

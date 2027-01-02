@@ -4,7 +4,9 @@ import 'package:cards/models/game/game_styles.dart';
 import 'package:cards/models/game/memory_table_store.dart';
 import 'package:cards/models/game/score_sheet_setup.dart';
 import 'package:cards/models/game/table_service.dart';
+import 'package:cards/models/table_game/table_game.dart';
 import 'package:cards/screens/leaderboard/leaderboard_screen.dart';
+import 'package:cards/screens/table_game/table_game_screen.dart';
 import 'package:cards/screens/tables/join_table_screen.dart';
 import 'package:cards/screens/tables/lobby_screen.dart';
 import 'package:cards/screens/tables/start_table_screen.dart';
@@ -188,6 +190,50 @@ void main() {
     expect(find.text('All Games'), findsNothing);
   });
 
+  testWidgets('only games with a grid of cards have a score sheet', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      _app(const StartTableScreen(cards: CardMedium.physical)),
+    );
+    await settle(tester);
+    expect(find.byKey(const Key('gameType.skyjo')), findsOneWidget);
+    expect(find.byKey(const Key('gameType.flip7')), findsNothing);
+    expect(find.byKey(const Key('gameType.thirtyOne')), findsNothing);
+  });
+
+  for (final GameStyles gameType in const <GameStyles>[
+    GameStyles.flip7,
+    GameStyles.thirtyOne,
+  ]) {
+    testWidgets('a ${gameType.name} table starts from its lobby', (
+      WidgetTester tester,
+    ) async {
+      await tester.pumpWidget(
+        _app(const StartTableScreen(cards: CardMedium.virtual)),
+      );
+      await settle(tester);
+      final Finder option = find.byKey(Key('gameType.${gameType.name}'));
+      await tester.ensureVisible(option);
+      await tester.pump();
+      await tester.tap(option);
+      await settle(tester);
+      await tester.tap(find.byKey(const Key('startTable.newTable')));
+      await settle(tester);
+      await tester.tap(find.byKey(const Key('lobby.startGame')));
+      await settle(tester);
+      expect(
+        tester.widget<TableGameScreen>(find.byType(TableGameScreen)).game,
+        isA<TableGame>().having(
+          (TableGame game) => game.gameStyle,
+          'gameStyle',
+          gameType,
+        ),
+      );
+      expect(tester.takeException(), isNull);
+    });
+  }
+
   testWidgets(
     'who is playing: typed players show as pills and can be removed',
     (WidgetTester tester) async {
@@ -219,7 +265,10 @@ void main() {
     );
     await settle(tester);
     expect(find.byIcon(Icons.radio_button_unchecked), findsNothing);
-    expect(find.byIcon(Icons.chevron_right), findsNWidgets(2));
+    expect(
+      find.byIcon(Icons.chevron_right),
+      findsNWidgets(GameStyles.values.length),
+    );
 
     await tester.tap(find.byKey(const Key('gameType.skyjo')));
     await settle(tester);

@@ -5,14 +5,13 @@ const String _summarySeparator = ' · ';
 const String _playerSeparator = ', ';
 
 /// Localized name of a game type.
-String gameTypeLabel(GameStyles gameType, AppLocalizations localizations) {
-  switch (gameType) {
-    case GameStyles.frenchCards9:
-      return localizations.golf9Cards;
-    case GameStyles.skyjo:
-      return localizations.skyjo;
-  }
-}
+String gameTypeLabel(GameStyles gameType, AppLocalizations localizations) =>
+    switch (gameType) {
+      GameStyles.frenchCards9 => localizations.golf9Cards,
+      GameStyles.skyjo => localizations.skyjo,
+      GameStyles.flip7 => localizations.flip7,
+      GameStyles.thirtyOne => localizations.thirtyOne,
+    };
 
 /// One-line description of a table, such as `Skyjo · BOB, SUE`.
 String tableSummary(

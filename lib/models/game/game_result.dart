@@ -137,7 +137,7 @@ class GameResult {
   /// Every player's outcome, in seat order.
   final List<GameResultPlayer> players;
 
-  /// Players who finished with the lowest score.
+  /// Players who won.
   Iterable<GameResultPlayer> get winners =>
       players.where((GameResultPlayer player) => player.isWinner);
 

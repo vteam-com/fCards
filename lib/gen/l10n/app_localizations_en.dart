@@ -13,6 +13,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get account => 'Account';
 
   @override
+  String get actionFlip => 'Flip';
+
+  @override
+  String get actionKnock => 'Knock';
+
+  @override
+  String get actionStay => 'Stay';
+
+  @override
   String get addAnotherPlayer => 'Add another player';
 
   @override
@@ -32,6 +41,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String cardCountTooltip(int count) {
     return '$count\\ncards';
   }
+
+  @override
+  String get cardFlipThree => 'Flip Three';
+
+  @override
+  String get cardFreeze => 'Freeze';
+
+  @override
+  String get cardSecondChance => 'Second Chance';
 
   @override
   String get cardsTitle => 'Cards';
@@ -174,6 +192,66 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String eventBusted(String player) {
+    return '$player busted';
+  }
+
+  @override
+  String eventDrew(String player) {
+    return '$player drew a card';
+  }
+
+  @override
+  String eventFlipped(String player, String cards) {
+    return '$player flipped $cards';
+  }
+
+  @override
+  String eventFlippedSeven(String player) {
+    return '$player flipped 7 numbers!';
+  }
+
+  @override
+  String eventFroze(String player, String target) {
+    return '$player played Freeze on $target';
+  }
+
+  @override
+  String eventGaveSecondChance(String player, String target) {
+    return '$player gave $target a second chance';
+  }
+
+  @override
+  String eventHas31(String player) {
+    return '$player has 31!';
+  }
+
+  @override
+  String eventKnocked(String player) {
+    return '$player knocked';
+  }
+
+  @override
+  String eventMadeFlipThree(String player, String target) {
+    return '$player played Flip Three on $target';
+  }
+
+  @override
+  String eventSaved(String player) {
+    return 'A second chance saved $player';
+  }
+
+  @override
+  String eventStayed(String player) {
+    return '$player stayed';
+  }
+
+  @override
+  String eventTookDiscard(String player, String cards) {
+    return '$player took the $cards';
+  }
+
+  @override
   String get exit => 'Exit';
 
   @override
@@ -191,6 +269,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get findTableByName => 'Find a table by name';
+
+  @override
+  String get flip7 => 'Flip 7';
+
+  @override
+  String get flip7Hint => '7 different numbers, no repeats';
 
   @override
   String get fullName => 'Full Name';
@@ -243,10 +327,38 @@ class AppLocalizationsEn extends AppLocalizations {
       'Guests have no list of tables. Sign in to keep yours.';
 
   @override
+  String get guideDiscard => 'Tap the card to throw away.';
+
+  @override
   String get guideDraw => 'Draw a card from either pile';
 
   @override
+  String get guideDrawOrKnock => 'Draw a card from either pile, or knock.';
+
+  @override
   String get guideFlip => 'Flip one of your hidden cards';
+
+  @override
+  String get guideFlipFirst => 'Flip your first card.';
+
+  @override
+  String get guideFlipOrStay =>
+      'Flip another card, or stay and keep your points.';
+
+  @override
+  String get guideFlipThree => 'Who has to flip three cards?';
+
+  @override
+  String get guideFreeze => 'Who has to stop now?';
+
+  @override
+  String guideLastTurn(String player) {
+    return '$player knocked. This is your last turn.';
+  }
+
+  @override
+  String get guideSecondChance =>
+      'You already have one. Who gets this second chance?';
 
   @override
   String get guideSwap => 'Swap it with one of your cards';
@@ -254,6 +366,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get guideSwapOrDiscard =>
       'Swap it with one of your cards, or discard it';
+
+  @override
+  String handPoints(int points) {
+    return 'Your hand: $points';
+  }
 
   @override
   String get identityChangeableLater => 'You can change this later';
@@ -277,12 +394,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get identitySignInWithGoogle => 'Sign in with Google';
 
   @override
+  String get instructionsFlip7 =>
+      '- Aim for the most points. The first round that ends with someone at 200 decides the game.\n- On your turn, flip a card or stay. Staying keeps the points in front of you.\n- Flip a number you already have and you bust: no points this round.\n- Seven different numbers end the round at once and earn 15 extra points.\n- There is one 1, two 2s, and so on up to twelve 12s, and a single 0.\n- **x2** doubles your numbers. **+2** to **+10** are added after that.\n- **Freeze**: the player you pick stops and keeps their points.\n- **Flip Three**: the player you pick flips three cards.\n- **Second Chance**: saves you once from a repeated number.\n\n\nLearn more [Flip 7](https://www.geekyhobbies.com/flip-7-rules/)';
+
+  @override
   String get instructionsFrenchCards9 =>
       '- Aim for the lowest score.\n- Choose a card from either the Deck or Discard pile.\n- Swap the chosen card with a card in your 3x3 grid, or discard it and flip over one of your face-down cards.\n- Three cards of the same rank in a row or column score zero.\n- The first player to reveal all nine cards challenges others, claiming the lowest score.\n- If someone else has an equal or lower score, the challenger doubles their points!\n- Players are eliminated after busting 100 points.\n\n\nLearn more [Wikipedia](https://en.wikipedia.org/wiki/Golf_(card_game))';
 
   @override
   String get instructionsSkyjo =>
       '- Aim for the lowest score.\n- Choose a card from either the Deck or Discard pile.\n- Swap the chosen card with a card in your 4x3 grid, or discard it and flip over one of your face-down cards.\n- When 3 cards of the same rank are lined up in a column they are moved to the discard pile.\n- The first player to reveal all their cards challenges others, claiming the lowest score.\n- If someone else has an equal or lower score, the challenger doubles their points!\n\n\nLearn more [Skyjo](https://www.geekyhobbies.com/how-to-play-skyjo-card-game-rules-and-instructions/)';
+
+  @override
+  String get instructionsThirtyOne =>
+      '- Everyone holds 3 cards. Only your best suit counts: an ace is 11, a face card 10, the others their number.\n- On your turn, draw a card from either pile, then throw one away. A card taken from the discard pile can\'t go straight back.\n- Instead of drawing, you can knock. Everyone else then has one more turn.\n- The lowest hand loses a life; if several tie for lowest, each of them does.\n- If the player who knocked is lowest alone, they lose 2 lives. If they tie for lowest, they are safe.\n- Exactly 31 ends the round at once, and everyone else loses a life.\n- You start with 3 lives. With none left you get one last chance. The last player left wins.\n\n\nLearn more [31](https://www.pagat.com/draw/scat.html)';
 
   @override
   String get invitePlayerWithQr => 'Invite a player with QR';
@@ -333,6 +458,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get last => 'LAST';
+
+  @override
+  String get lastChance => 'Last chance';
 
   @override
   String get leaderboard => 'Leaderboard';
@@ -392,6 +520,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get leaderboardWins => 'Wins';
 
   @override
+  String livesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lives',
+      one: '$count life',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get livesLeft => 'Lives Left';
+
+  @override
   String get lobbyAddPlayer => 'Add a player';
 
   @override
@@ -407,6 +549,9 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get newTableForThisGroup =>
       'New table for this group. Its name is yours to change.';
+
+  @override
+  String get nextRound => 'Next Round';
 
   @override
   String get noCardsAvailableToDraw => 'No cards available to draw!';
@@ -472,12 +617,32 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get playForConfirm => 'Play';
+
+  @override
+  String get playForHint =>
+      'Do it only when they are away or need help. Their cards show here until this turn ends.';
+
+  @override
+  String get playForStop => 'Stop';
+
+  @override
+  String playForTitle(String player) {
+    return 'Play for $player?';
+  }
+
+  @override
   String playingAs(String name) {
     return 'Playing as $name';
   }
 
   @override
   String get playingAsGuestHint => 'No stats saved. See why to sign in.';
+
+  @override
+  String playingFor(String player) {
+    return 'Playing for $player';
+  }
 
   @override
   String get playInPerson => 'Play in Person';
@@ -520,6 +685,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get retry => 'Retry';
+
+  @override
+  String get roundOver => 'Round over';
+
+  @override
+  String roundPoints(int points) {
+    return 'This round: $points';
+  }
 
   @override
   String rounds(int count) {
@@ -659,13 +832,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get statusBrb => 'BRB';
 
   @override
+  String get statusBusted => 'Bust';
+
+  @override
   String get statusFeelingGood => 'Feeling Good!';
+
+  @override
+  String get statusFrozen => 'Frozen';
+
+  @override
+  String get statusKnocked => 'Knocked';
 
   @override
   String get statusLabel => 'Status';
 
   @override
   String get statusOhNo => 'Oh NO!';
+
+  @override
+  String get statusOut => 'Out';
+
+  @override
+  String get statusStayed => 'Stayed';
 
   @override
   String get statusThinking => 'Thinking...';
@@ -692,6 +880,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tableRename => 'Rename Table';
+
+  @override
+  String get thirtyOne => '31';
+
+  @override
+  String get thirtyOneHint => '3 cards, closest to 31 in one suit';
 
   @override
   String get thisGame => 'This Game';
@@ -730,24 +924,4 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get yourTurn => 'Your turn';
-
-  @override
-  String playForTitle(String player) {
-    return 'Play for $player?';
-  }
-
-  @override
-  String get playForHint =>
-      'Do it only when they are away or need help. Their cards show here until this turn ends.';
-
-  @override
-  String playingFor(String player) {
-    return 'Playing for $player';
-  }
-
-  @override
-  String get playForConfirm => 'Play';
-
-  @override
-  String get playForStop => 'Stop';
 }
