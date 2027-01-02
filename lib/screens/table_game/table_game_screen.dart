@@ -16,7 +16,7 @@ import 'package:material_ui/material_ui.dart';
 /// Plays a [TableGame] with the other devices in its room.
 ///
 /// Everyone sees their own cards large. To help someone who is away, a player
-/// can tap the one whose turn it is and, once confirmed, play that turn.
+/// can choose the one whose turn it is and, once confirmed, play that turn.
 class TableGameScreen extends StatefulWidget {
   /// Creates the screen of [game].
   const TableGameScreen({super.key, required this.game});
@@ -107,10 +107,12 @@ class _TableGameScreenState extends State<TableGameScreen> {
   }
 
   /// Plays for the tapped player once confirmed, unless their turn ended in
-  /// the meantime, or returns to this person's own cards.
+  /// the meantime. Otherwise, or when they already do, stops playing for them.
   Future<void> _onSeatTap(int index) async {
     final TableGame game = widget.game;
-    if (index != game.actingIndex || game.names[index] == game.loginUserName) {
+    if (index == _standIn ||
+        index != game.actingIndex ||
+        game.names[index] == game.loginUserName) {
       setState(() => _standIn = null);
       return;
     }

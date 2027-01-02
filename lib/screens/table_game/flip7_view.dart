@@ -36,7 +36,7 @@ class Flip7View extends TableGameView {
       guide: Row(
         spacing: ConstLayout.sizeM,
         children: [
-          if (_isChoosing)
+          if (_isCardPending)
             RoundCard(card: game.pendingCard, height: _largeCardHeight),
           Expanded(
             child: TableGameGuide(
@@ -50,48 +50,30 @@ class Flip7View extends TableGameView {
       hand: _isChoosing
           ? _buildTargets(localizations)
           : _buildHand(localizations),
-      actions: _buildActions(localizations),
-    );
-  }
-
-  /// Whether this person picks who gets an action card.
-  bool get _isChoosing => canAct && game.phase == Flip7Phase.chooseTarget;
-
-  /// Builds the buttons of the turn, or the one that deals the next round.
-  Widget _buildActions(AppLocalizations localizations) {
-    if (game.isRoundOver) {
-      return TableGameButton(
-        key: const Key('tableGame.nextRound'),
-        label: localizations.nextRound,
-        isMain: true,
-        onTap: game.isGameOver ? null : game.startNextRound,
-      );
-    }
-    if (_isChoosing) {
-      return const SizedBox.shrink();
-    }
-    return Row(
-      spacing: ConstLayout.sizeM,
-      children: [
-        Expanded(
-          child: TableGameButton(
+      actions: buildActions(localizations, [
+        if (!_isCardPending) ...[
+          TableGameButton(
             key: const Key('flip7.stay'),
             label: localizations.actionStay,
             isMain: false,
-            onTap: canAct && game.canStay ? game.stay : null,
+            onTap: game.canStay ? game.stay : null,
           ),
-        ),
-        Expanded(
-          child: TableGameButton(
+          TableGameButton(
             key: const Key('flip7.flip'),
             label: localizations.actionFlip,
             isMain: true,
-            onTap: canAct ? game.flip : null,
+            onTap: game.flip,
           ),
-        ),
-      ],
+        ],
+      ]),
     );
   }
+
+  /// Whether an action card waits for somebody to pick who gets it.
+  bool get _isCardPending => game.phase == Flip7Phase.chooseTarget;
+
+  /// Whether this person picks who gets an action card.
+  bool get _isChoosing => canAct && _isCardPending;
 
   /// Builds the cards of the viewed player, wrapping at a readable size.
   Widget _buildHand(AppLocalizations localizations) {
@@ -180,12 +162,20 @@ class Flip7View extends TableGameView {
     );
   }
 
-  /// What to do next, for the person who plays this turn.
+  /// What to do next, or what the others wait for.
   String _instruction(AppLocalizations localizations) {
-    if (!canAct) {
+    if (game.isRoundOver) {
       return '';
     }
-    if (game.phase == Flip7Phase.chooseTarget) {
+    if (!canAct) {
+      return _isCardPending
+          ? localizations.waitingTarget(
+              actingName,
+              RoundCard.cardName(game.pendingCard, localizations),
+            )
+          : localizations.waitingFlipOrStay(actingName);
+    }
+    if (_isCardPending) {
       switch (game.pendingCard) {
         case Flip7Card.freeze:
           return localizations.guideFreeze;

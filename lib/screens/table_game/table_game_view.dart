@@ -1,5 +1,7 @@
 import 'package:cards/gen/l10n/app_localizations.dart';
+import 'package:cards/models/app/constants_layout.dart';
 import 'package:cards/models/table_game/table_game.dart';
+import 'package:cards/widgets/table_game/table_game_button.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// What the table of every round game shows: one game, seen by one person.
@@ -20,6 +22,54 @@ abstract class TableGameView extends StatelessWidget {
 
   /// Seat whose cards are shown large, or null when there is none.
   final int? viewedIndex;
+
+  /// Name of the player everyone waits for.
+  String get actingName => game.names[game.actingIndex];
+
+  /// Builds the buttons under the table, so that every step has a way on:
+  /// [moves] on one's turn, the next deal after a round, and otherwise a
+  /// button to play for the one everyone waits for.
+  Widget buildActions(AppLocalizations localizations, List<Widget> moves) {
+    if (game.isGameOver) {
+      return TableGameButton(
+        key: const Key('tableGame.playAgain'),
+        label: localizations.playAgain,
+        isMain: true,
+        onTap: game.startGame,
+      );
+    }
+    if (game.isRoundOver) {
+      return TableGameButton(
+        key: const Key('tableGame.nextRound'),
+        label: localizations.nextRound,
+        isMain: true,
+        onTap: game.startNextRound,
+      );
+    }
+    if (!canAct) {
+      return TableGameButton(
+        key: const Key('tableGame.playFor'),
+        label: localizations.playForAction(actingName),
+        isMain: false,
+        onTap: () => onSeatTap(game.actingIndex),
+      );
+    }
+    return Row(
+      spacing: ConstLayout.sizeM,
+      children: [
+        if (isStandIn)
+          Expanded(
+            child: TableGameButton(
+              key: const Key('tableGame.stopPlayFor'),
+              label: localizations.cancel,
+              isMain: false,
+              onTap: () => onSeatTap(game.actingIndex),
+            ),
+          ),
+        for (final Widget move in moves) Expanded(child: move),
+      ],
+    );
+  }
 
   /// Whether this person makes the next move.
   bool get canAct => viewedIndex == game.actingIndex && !game.isRoundOver;

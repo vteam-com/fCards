@@ -622,6 +622,11 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String playForAction(String player) {
+    return 'Jugar por $player';
+  }
+
+  @override
   String get playForConfirm => 'Jugar';
 
   @override
@@ -906,6 +911,31 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get waitForYourTurnSmiley => 'Espera tu turno :)';
+
+  @override
+  String waitingDiscard(String player) {
+    return 'Esperando a que $player descarte una carta.';
+  }
+
+  @override
+  String waitingDrawOrKnock(String player) {
+    return 'Esperando a que $player robe o toque.';
+  }
+
+  @override
+  String waitingFlipOrStay(String player) {
+    return 'Esperando a que $player voltee o se plante.';
+  }
+
+  @override
+  String waitingLastTurn(String player) {
+    return 'Esperando a que $player juegue su último turno.';
+  }
+
+  @override
+  String waitingTarget(String player, String card) {
+    return 'Esperando a que $player elija quién recibe $card.';
+  }
 
   @override
   String get waitingForMorePlayers =>

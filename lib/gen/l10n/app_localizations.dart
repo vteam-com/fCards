@@ -1114,6 +1114,12 @@ abstract class AppLocalizations {
   /// **'{player} won {count} times at table {table}'**
   String playerWonTimesAtTable(String player, int count, String table);
 
+  /// No description provided for @playForAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Play for {player}'**
+  String playForAction(String player);
+
   /// No description provided for @playForConfirm.
   ///
   /// In en, this message translates to:
@@ -1629,6 +1635,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Wait for your turn :)'**
   String get waitForYourTurnSmiley;
+
+  /// No description provided for @waitingDiscard.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for {player} to throw away a card.'**
+  String waitingDiscard(String player);
+
+  /// No description provided for @waitingDrawOrKnock.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for {player} to draw or knock.'**
+  String waitingDrawOrKnock(String player);
+
+  /// No description provided for @waitingFlipOrStay.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for {player} to flip or stay.'**
+  String waitingFlipOrStay(String player);
+
+  /// No description provided for @waitingLastTurn.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for {player} to take their last turn.'**
+  String waitingLastTurn(String player);
+
+  /// No description provided for @waitingTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for {player} to choose who gets {card}.'**
+  String waitingTarget(String player, String card);
 
   /// No description provided for @waitingForMorePlayers.
   ///

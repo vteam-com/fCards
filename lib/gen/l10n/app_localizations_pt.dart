@@ -620,6 +620,11 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
+  String playForAction(String player) {
+    return 'Jogar por $player';
+  }
+
+  @override
   String get playForConfirm => 'Jogar';
 
   @override
@@ -903,6 +908,31 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get waitForYourTurnSmiley => 'Espera pela tua vez :)';
+
+  @override
+  String waitingDiscard(String player) {
+    return 'Esperando $player descartar uma carta.';
+  }
+
+  @override
+  String waitingDrawOrKnock(String player) {
+    return 'Esperando $player comprar ou bater.';
+  }
+
+  @override
+  String waitingFlipOrStay(String player) {
+    return 'Esperando $player virar ou parar.';
+  }
+
+  @override
+  String waitingLastTurn(String player) {
+    return 'Esperando $player jogar a última vez.';
+  }
+
+  @override
+  String waitingTarget(String player, String card) {
+    return 'Esperando $player escolher quem recebe $card.';
+  }
 
   @override
   String get waitingForMorePlayers => 'A espera de mais jogadores...';
@@ -1549,6 +1579,11 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   }
 
   @override
+  String playForAction(String player) {
+    return 'Jogar por $player';
+  }
+
+  @override
   String get playForConfirm => 'Jogar';
 
   @override
@@ -1832,6 +1867,31 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get waitForYourTurnSmiley => 'Espera pela tua vez :)';
+
+  @override
+  String waitingDiscard(String player) {
+    return 'À espera que $player descarte uma carta.';
+  }
+
+  @override
+  String waitingDrawOrKnock(String player) {
+    return 'À espera que $player tire uma carta ou bata.';
+  }
+
+  @override
+  String waitingFlipOrStay(String player) {
+    return 'À espera que $player vire ou pare.';
+  }
+
+  @override
+  String waitingLastTurn(String player) {
+    return 'À espera que $player jogue a última vez.';
+  }
+
+  @override
+  String waitingTarget(String player, String card) {
+    return 'À espera que $player escolha quem recebe $card.';
+  }
 
   @override
   String get waitingForMorePlayers => 'A espera de mais jogadores...';

@@ -443,6 +443,14 @@
       }
     }
   },
+  "playForAction": "Play for {player}",
+  "@playForAction": {
+    "placeholders": {
+      "player": {
+        "type": "String"
+      }
+    }
+  },
   "playForConfirm": "Play",
   "playForHint": "Do it only when they are away or need help. Their cards show here until this turn ends.",
   "playForStop": "Stop",
@@ -597,7 +605,50 @@
   "thisGame": "This Game",
   "typeOfOAuthUsed": "Type of OAuth used",
   "waitForYourTurnSmiley": "Wait for your turn :)",
+  "waitingDiscard": "Waiting for {player} to throw away a card.",
+  "@waitingDiscard": {
+    "placeholders": {
+      "player": {
+        "type": "String"
+      }
+    }
+  },
+  "waitingDrawOrKnock": "Waiting for {player} to draw or knock.",
+  "@waitingDrawOrKnock": {
+    "placeholders": {
+      "player": {
+        "type": "String"
+      }
+    }
+  },
+  "waitingFlipOrStay": "Waiting for {player} to flip or stay.",
+  "@waitingFlipOrStay": {
+    "placeholders": {
+      "player": {
+        "type": "String"
+      }
+    }
+  },
   "waitingForMorePlayers": "Waiting for more players to join...",
+  "waitingLastTurn": "Waiting for {player} to take their last turn.",
+  "@waitingLastTurn": {
+    "placeholders": {
+      "player": {
+        "type": "String"
+      }
+    }
+  },
+  "waitingTarget": "Waiting for {player} to choose who gets {card}.",
+  "@waitingTarget": {
+    "placeholders": {
+      "player": {
+        "type": "String"
+      },
+      "card": {
+        "type": "String"
+      }
+    }
+  },
   "waitYourTurn": "Wait your turn!",
   "whatTypeOfGame": "What type of game?",
   "whoIsPlayingHint": "Add everyone at the table. We'll find your table for this game, or start a new one.",

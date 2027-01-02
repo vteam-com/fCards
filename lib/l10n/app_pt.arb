@@ -389,6 +389,14 @@
       }
     }
   },
+  "playForAction": "Jogar por {player}",
+  "@playForAction": {
+    "placeholders": {
+      "player": {
+        "type": "String"
+      }
+    }
+  },
   "playForConfirm": "Jogar",
   "playForHint": "Faça isso só em caso de ausência ou se precisar de ajuda. As cartas aparecem aqui até o fim desta vez.",
   "playForStop": "Parar",
@@ -538,7 +546,50 @@
   "thisGame": "Este jogo",
   "typeOfOAuthUsed": "Tipo de OAuth utilizado",
   "waitForYourTurnSmiley": "Espera pela tua vez :)",
+  "waitingDiscard": "Esperando {player} descartar uma carta.",
+  "@waitingDiscard": {
+    "placeholders": {
+      "player": {
+        "type": "String"
+      }
+    }
+  },
+  "waitingDrawOrKnock": "Esperando {player} comprar ou bater.",
+  "@waitingDrawOrKnock": {
+    "placeholders": {
+      "player": {
+        "type": "String"
+      }
+    }
+  },
+  "waitingFlipOrStay": "Esperando {player} virar ou parar.",
+  "@waitingFlipOrStay": {
+    "placeholders": {
+      "player": {
+        "type": "String"
+      }
+    }
+  },
   "waitingForMorePlayers": "A espera de mais jogadores...",
+  "waitingLastTurn": "Esperando {player} jogar a última vez.",
+  "@waitingLastTurn": {
+    "placeholders": {
+      "player": {
+        "type": "String"
+      }
+    }
+  },
+  "waitingTarget": "Esperando {player} escolher quem recebe {card}.",
+  "@waitingTarget": {
+    "placeholders": {
+      "player": {
+        "type": "String"
+      },
+      "card": {
+        "type": "String"
+      }
+    }
+  },
   "waitYourTurn": "Espera pela tua vez!",
   "whatTypeOfGame": "Que tipo de jogo?",
   "whoIsPlayingHint": "Adicione todos os jogadores. Vamos encontrar a mesa de vocês para este jogo ou criar uma nova.",

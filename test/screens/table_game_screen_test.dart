@@ -77,6 +77,30 @@ Iterable<String> _openCards(WidgetTester tester) => tester
     .map((RoundCard card) => card.card)
     .nonNulls;
 
+/// The button a person who sees only the screen would tap next.
+Finder _nextMove(TableGame game) {
+  for (final String key in <String>[
+    'playFor.confirm',
+    'tableGame.nextRound',
+    'tableGame.playFor',
+    if (game is Flip7Game && game.targets.isNotEmpty)
+      'flip7.target${game.targets.last}',
+    if (game is Flip7Game && game.pointsOf(game.actingIndex) > 20) 'flip7.stay',
+    'flip7.flip',
+    if (game is ThirtyOneGame && game.phase == ThirtyOnePhase.discard)
+      'thirtyOne.card0',
+    if (game is ThirtyOneGame && game.canKnock && game.revision.isEven)
+      'thirtyOne.knock',
+    'thirtyOne.stock',
+  ]) {
+    final Finder button = find.byKey(Key(key));
+    if (button.evaluate().isNotEmpty) {
+      return button;
+    }
+  }
+  return find.byKey(const Key('none'));
+}
+
 void main() {
   setUpAll(loadAppFonts);
   setUp(() {
@@ -177,6 +201,13 @@ void main() {
 
     await _tap(tester, 'thirtyOne.stock');
     expect(game.hands[1], hasLength(3), reason: 'it is not their turn');
+    expect(find.text('Waiting for MAYA to draw or knock.'), findsOneWidget);
+
+    await _tap(tester, 'tableGame.playFor');
+    await _tap(tester, 'playFor.confirm');
+    await _tap(tester, 'tableGame.stopPlayFor');
+    await _tap(tester, 'thirtyOne.stock');
+    expect(game.hands[1], hasLength(3), reason: 'playing for MAYA stopped');
 
     await _tap(tester, 'tableGame.seat1');
     await _tap(tester, 'playFor.confirm');
@@ -211,6 +242,60 @@ void main() {
     expect(find.text('Round over'), findsOneWidget);
   });
 
+  for (final String card in <String>[
+    Flip7Card.freeze,
+    Flip7Card.flipThree,
+    Flip7Card.secondChance,
+  ]) {
+    testWidgets('a $card can be given for somebody who is away', (
+      WidgetTester tester,
+    ) async {
+      // A game everybody left right after MAYA turned the card over.
+      final Flip7Game saved = _flip7(players: 3, seed: 1)
+        ..startGame()
+        ..hands = <List<String>>[
+          <String>['5'],
+          <String>['6', if (card == Flip7Card.secondChance) card],
+          <String>['7'],
+        ]
+        ..stock = <String>['0', '1', '2', '3', '4', card, '8']
+        ..flip()
+        ..flip();
+      expect(saved.phase, Flip7Phase.chooseTarget);
+      expect(saved.actingIndex, 1);
+      await TableService.store.write('rooms/room', saved.toJson());
+
+      final Flip7Game game = _flip7(players: 3);
+      await _pump(tester, game);
+      expect(find.textContaining('Waiting for MAYA to choose'), findsOneWidget);
+      await _tap(tester, 'tableGame.playFor');
+      await _tap(tester, 'playFor.confirm');
+      await _tap(tester, 'flip7.target2');
+      expect(game.phase, Flip7Phase.play);
+      expect(game.actingIndex, isNot(1));
+    });
+  }
+
+  testWidgets('one person can play a whole game for everyone', (
+    WidgetTester tester,
+  ) async {
+    for (final TableGame game in <TableGame>[
+      _flip7(players: 5),
+      _thirtyOne(players: 5),
+    ]) {
+      TableService.store = MemoryTableStore();
+      await tester.pumpWidget(const SizedBox.shrink());
+      await _pump(tester, game);
+      for (int i = 0; i < 2000 && !game.isGameOver; i++) {
+        final Finder move = _nextMove(game);
+        expect(move, findsOneWidget, reason: 'step $i has a way on');
+        await tester.tap(move);
+        await tester.pumpAndSettle();
+      }
+      expect(game.isGameOver, isTrue);
+    }
+  });
+
   testWidgets('the winner is shown first, and everyone can play again', (
     WidgetTester tester,
   ) async {
@@ -234,8 +319,10 @@ void main() {
       tester.getTopLeft(find.text('MAYA').last).dy,
       lessThan(tester.getTopLeft(find.text('SAM').last).dy),
     );
-    await tester.tap(find.text('Play Again'));
+    // Leaving the results must not leave the table without a way on.
+    await tester.tap(find.text('Exit'));
     await settle(tester);
+    await _tap(tester, 'tableGame.playAgain');
     expect(game.isGameOver, isFalse);
     expect(game.lives, <int>[3, 3]);
   });

@@ -7,8 +7,8 @@ import 'package:material_ui/material_ui.dart';
 
 /// Says whose turn it is, what to do next and what just happened.
 class TableGameGuide extends StatelessWidget {
-  /// Creates the guide of [game]. [instruction] is shown to the person who
-  /// plays the turn; [isStandIn] tells they play it for somebody else.
+  /// Creates the guide of [game]. [instruction] says what comes next;
+  /// [isStandIn] tells this person plays the turn for somebody else.
   const TableGameGuide({
     super.key,
     required this.game,
@@ -22,7 +22,7 @@ class TableGameGuide extends StatelessWidget {
   /// The game being played.
   final TableGame game;
 
-  /// The next step of the turn, or empty for those who wait.
+  /// The next step of the turn or what to wait for; empty after a round.
   final String instruction;
 
   /// Whether this person plays the turn for somebody else.

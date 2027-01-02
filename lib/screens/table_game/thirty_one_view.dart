@@ -63,19 +63,14 @@ class ThirtyOneView extends TableGameView {
         ],
       ),
       hand: _buildHand(localizations),
-      actions: game.isRoundOver
-          ? TableGameButton(
-              key: const Key('tableGame.nextRound'),
-              label: localizations.nextRound,
-              isMain: true,
-              onTap: game.isGameOver ? null : game.startNextRound,
-            )
-          : TableGameButton(
-              key: const Key('thirtyOne.knock'),
-              label: localizations.actionKnock,
-              isMain: false,
-              onTap: canAct && game.canKnock ? game.knock : null,
-            ),
+      actions: buildActions(localizations, [
+        TableGameButton(
+          key: const Key('thirtyOne.knock'),
+          label: localizations.actionKnock,
+          isMain: false,
+          onTap: game.canKnock ? game.knock : null,
+        ),
+      ]),
     );
   }
 
@@ -190,10 +185,13 @@ class ThirtyOneView extends TableGameView {
     );
   }
 
-  /// What to do next, for the person who plays this turn.
+  /// What to do next, or what the others wait for.
   String _instruction(AppLocalizations localizations) {
-    if (!canAct) {
+    if (game.isRoundOver) {
       return '';
+    }
+    if (!canAct) {
+      return _waitingFor(localizations);
     }
     if (game.phase == ThirtyOnePhase.discard) {
       return localizations.guideDiscard;
@@ -201,6 +199,16 @@ class ThirtyOneView extends TableGameView {
     return game.canKnock
         ? localizations.guideDrawOrKnock
         : localizations.guideLastTurn(game.names[game.knockerIndex]);
+  }
+
+  /// What the others wait for the acting player to do.
+  String _waitingFor(AppLocalizations localizations) {
+    if (game.phase == ThirtyOnePhase.discard) {
+      return localizations.waitingDiscard(actingName);
+    }
+    return game.canKnock
+        ? localizations.waitingDrawOrKnock(actingName)
+        : localizations.waitingLastTurn(actingName);
   }
 
   /// Points and lost lives after a round, or who knocked during it.

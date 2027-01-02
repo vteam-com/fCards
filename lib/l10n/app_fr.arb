@@ -383,6 +383,14 @@
       }
     }
   },
+  "playForAction": "Jouer pour {player}",
+  "@playForAction": {
+    "placeholders": {
+      "player": {
+        "type": "String"
+      }
+    }
+  },
   "playForConfirm": "Jouer",
   "playForHint": "À faire seulement en cas d'absence ou de besoin d'aide. Ses cartes s'affichent ici jusqu'à la fin de ce tour.",
   "playForStop": "Arrêter",
@@ -529,7 +537,50 @@
   "thisGame": "Cette partie",
   "typeOfOAuthUsed": "Type d'OAuth utilise",
   "waitForYourTurnSmiley": "Attendez votre tour :)",
+  "waitingDiscard": "{player} doit défausser une carte.",
+  "@waitingDiscard": {
+    "placeholders": {
+      "player": {
+        "type": "String"
+      }
+    }
+  },
+  "waitingDrawOrKnock": "{player} doit piocher ou frapper.",
+  "@waitingDrawOrKnock": {
+    "placeholders": {
+      "player": {
+        "type": "String"
+      }
+    }
+  },
+  "waitingFlipOrStay": "{player} doit retourner une carte ou rester.",
+  "@waitingFlipOrStay": {
+    "placeholders": {
+      "player": {
+        "type": "String"
+      }
+    }
+  },
   "waitingForMorePlayers": "En attente d'autres joueurs...",
+  "waitingLastTurn": "{player} doit jouer son dernier tour.",
+  "@waitingLastTurn": {
+    "placeholders": {
+      "player": {
+        "type": "String"
+      }
+    }
+  },
+  "waitingTarget": "{player} doit choisir qui reçoit {card}.",
+  "@waitingTarget": {
+    "placeholders": {
+      "player": {
+        "type": "String"
+      },
+      "card": {
+        "type": "String"
+      }
+    }
+  },
   "waitYourTurn": "Attendez votre tour !",
   "whatTypeOfGame": "Quel type de jeu ?",
   "whoIsPlayingHint": "Ajoutez tous les joueurs. Nous retrouverons votre table pour ce jeu, ou en créerons une nouvelle.",
