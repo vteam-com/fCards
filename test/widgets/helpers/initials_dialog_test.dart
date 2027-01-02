@@ -45,7 +45,7 @@ void main() {
       );
       final BoxDecoration decoration = slot.decoration! as BoxDecoration;
       final Border border = decoration.border! as Border;
-      return border.top.width == ConstLayout.strokeS;
+      return border.top.width == ConstLayout.strokeL;
     }
 
     String readSlotValue(WidgetTester tester, Key slotKey) {

@@ -10,8 +10,9 @@ The app looks like a card table: green felt with lettering and lines painted on 
 
 - **Colors**: `lib/models/app/app_theme.dart` is the only source. `AppTheme.paint` is the yellow, `paintFaded` its worn version for secondary lines, `cream` the normal text, `feltDark`/`feltShade` the darker felt inside boxes, `railGradient` the wood.
 - **Paint, not glass**: flat fills and painted outlines. No blur, white borders, glow or drop-shadowed panels.
+- **Three line widths, never doubled**: `ConstLayout.strokeS` (1) for quiet lines around information, `strokeM` (2) for every regular line (buttons, dialogs, dividers, grids), `strokeL` (3) for what counts right now (player on turn, focused field, last card changed). One line per box: do not draw a second line inside or around it.
 - **Solid paint means "now"**: fill an area with `AppTheme.paint` only for the main action, the chosen option, the player whose turn it is or the leader. Wrap its content in `OnPaint` so text and icons turn dark.
-- **Shared pieces** in `lib/widgets/table/`: `FeltBackground`, `TableTitle` (arched lettering), `TableLine` (the curved double line), `SuitIcon`, `OnPaint`.
+- **Shared pieces** in `lib/widgets/table/`: `FeltBackground`, `TableTitle` (arched lettering), `TableLine` (the curved line), `SuitIcon`, `OnPaint`.
 - **Implementation**:
   - Use `MyButtonRectangle` (in `lib/widgets/buttons/my_button_rectangle.dart`) as the foundation for most UI actions.
   - Do **NOT** use standard Material buttons (`ElevatedButton`, `OutlinedButton`, `TextButton`) for primary UI actions unless specifically requested or inside standard dialogs where they fit better.
@@ -19,7 +20,7 @@ The app looks like a card table: green felt with lettering and lines painted on 
     - `MyButtonRectangle`: Standard button for most actions.
     - `MyButtonRound`: Circular buttons (e.g., for icons).
     - `AppSelectorButtons`: Segmented control for picking one of a few options (e.g., Global | My Tables, game type, language).
-    - `MyButtonRectangle.menu`: double-lined box for the main choices of a screen; `MenuRow`: plain painted row for the secondary ones.
+    - `MyButtonRectangle.menu`: painted box for the main choices of a screen; `MenuRow`: plain painted row for the secondary ones.
 
 ### Text: 5 Shapes × 4 Colors
 

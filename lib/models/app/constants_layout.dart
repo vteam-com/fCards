@@ -42,13 +42,16 @@ class ConstLayout {
   static const double iconL = 55.0; // Large
   static const double iconXL = 89.0; // Extra Large
 
-  // Stroke widths (S/M/L approach)
-  static const double strokeXXS = 0.5; // Thin stroke
-  static const double strokeXS = 1.0; // Extra Small
-  static const double strokeS = 2.0; // Small
-  static const double strokeM = 3.0; // Medium
-  static const double strokeL = 5.0; // Large
-  static const double strokeXL = 8.0; // Extra Large
+  // Line widths: the only three in the app.
+  /// Quiet lines around information and small details (1.0).
+  static const double strokeS = 1.0;
+
+  /// Every regular line: buttons, dialogs, dividers and grids (2.0).
+  static const double strokeM = 2.0;
+
+  /// What counts right now: the player on turn, the focused field, the last
+  /// card changed (3.0).
+  static const double strokeL = 3.0;
 
   // Elevation (S/M/L approach)
   static const double elevationXS = 1.0; // Extra Small

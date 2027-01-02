@@ -20,7 +20,7 @@ class AppPanel extends StatelessWidget {
         borderRadius: BorderRadius.circular(ConstLayout.radiusM),
         border: Border.all(
           color: AppTheme.paintFaded,
-          width: ConstLayout.strokeXS,
+          width: ConstLayout.strokeS,
         ),
       ),
       child: child,

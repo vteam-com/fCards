@@ -44,7 +44,7 @@ class PlayerHeader extends StatelessWidget {
       behavior: HitTestBehavior.opaque,
       onLongPress: onLongPress,
       child: Container(
-        margin: const EdgeInsets.symmetric(horizontal: ConstLayout.strokeXS),
+        margin: const EdgeInsets.symmetric(horizontal: ConstLayout.strokeS),
         padding: const EdgeInsets.all(ConstLayout.paddingS),
         decoration: BoxDecoration(
           color: isLeading ? AppTheme.paint : null,

@@ -9,6 +9,9 @@ import 'package:material_ui/material_ui.dart';
 
 const String _skyjoCardFontFamily = 'Comic Sans MS';
 
+/// Width of the white outline around the number, part of the card's artwork.
+const double _numberOutlineWidth = 5.0;
+
 /// A widget that displays a playing card's face or back.
 ///
 /// The [CardFaceSkyjoWidget] is responsible for rendering a playing card based on the provided [CardModel].
@@ -93,7 +96,7 @@ class CardFaceSkyjoWidget extends CardFaceFrenchWidget {
               ).copyWith(
                 foreground: Paint()
                   ..style = PaintingStyle.stroke
-                  ..strokeWidth = ConstLayout.strokeL
+                  ..strokeWidth = _numberOutlineWidth
                   ..color = Colors.white,
               ),
         ),

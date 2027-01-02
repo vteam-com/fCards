@@ -37,7 +37,7 @@ class MiniPlayerTile extends StatelessWidget {
       ConstLayout.paddingS +
       ConstLayout.paddingS +
       ConstLayout.sizeXS * CardModel.standardRows +
-      ConstLayout.strokeM * ConstLayout.strokeS;
+      ConstLayout.strokeL * 2;
 
   /// The game being played.
   final GameModel gameModel;
@@ -89,8 +89,8 @@ class MiniPlayerTile extends StatelessWidget {
             border: Border.all(
               color: borderColor,
               width: isWaiting && !_isPlaying
-                  ? ConstLayout.strokeS
-                  : ConstLayout.strokeM,
+                  ? ConstLayout.strokeM
+                  : ConstLayout.strokeL,
             ),
             borderRadius: BorderRadius.circular(ConstLayout.radiusM),
           ),

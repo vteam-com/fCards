@@ -206,7 +206,7 @@ class _ScreenState extends State<Screen> {
               border: Border(
                 bottom: BorderSide(
                   color: Colors.black54,
-                  width: ConstLayout.strokeS,
+                  width: ConstLayout.strokeM,
                 ),
               ),
               boxShadow: [
@@ -387,7 +387,7 @@ class _ScreenState extends State<Screen> {
               borderRadius: BorderRadius.circular(ConstLayout.radiusM),
               border: Border.all(
                 color: AppTheme.paintFaded,
-                width: ConstLayout.strokeXS,
+                width: ConstLayout.strokeS,
               ),
             ),
             child: Padding(

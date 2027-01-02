@@ -81,8 +81,7 @@ class MyButtonRectangle extends MyButton {
     super.fillColor = AppTheme.buttonDanger,
   }) : super();
 
-  /// Creates a full-width menu button, a double-lined box like a betting
-  /// area, with a leading [icon] (or a custom [leading] widget, such as a
+  /// Creates a full-width menu button: a painted box with a leading [icon] (or a custom [leading] widget, such as a
   /// preview), a [label], and an optional [subLabel] under the label.
   ///
   /// A trailing chevron shows that it opens another screen; set
@@ -101,17 +100,8 @@ class MyButtonRectangle extends MyButton {
       onTap: onTap,
       width: double.infinity,
       height: ConstLayout.mainMenuButtonHeight,
-      child: Container(
-        height: double.infinity,
-        margin: const EdgeInsets.all(ConstLayout.paddingXS),
+      child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: ConstLayout.paddingL),
-        decoration: BoxDecoration(
-          border: Border.all(
-            color: AppTheme.paint,
-            width: ConstLayout.strokeXS,
-          ),
-          borderRadius: BorderRadius.circular(ConstLayout.radiusM),
-        ),
         child: MenuButtonContent(
           icon: icon,
           leading: leading,

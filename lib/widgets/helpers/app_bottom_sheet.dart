@@ -41,7 +41,7 @@ Future<T?> showAppBottomSheet<T>({
               decoration: BoxDecoration(
                 border: Border.all(
                   color: AppTheme.paint,
-                  width: ConstLayout.strokeS,
+                  width: ConstLayout.strokeM,
                 ),
                 borderRadius: borderRadius,
               ),

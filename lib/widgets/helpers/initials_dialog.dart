@@ -241,7 +241,7 @@ class _InitialsDialogState extends State<InitialsDialog> {
           borderRadius: BorderRadius.circular(ConstLayout.radiusM),
           border: Border.all(
             color: isActive ? colorScheme.primary : colorScheme.outline,
-            width: isActive ? ConstLayout.strokeS : ConstLayout.strokeXS,
+            width: isActive ? ConstLayout.strokeL : ConstLayout.strokeM,
           ),
         ),
         child: Padding(
@@ -252,10 +252,7 @@ class _InitialsDialogState extends State<InitialsDialog> {
               value,
               textAlign: TextAlign.center,
               // A line height of one keeps the letter box tight to the glyph.
-              style: appTextStyle(
-                context,
-                TextShape.hero,
-              ).copyWith(height: ConstLayout.strokeXS),
+              style: appTextStyle(context, TextShape.hero).copyWith(height: 1),
             ),
           ),
         ),

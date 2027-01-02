@@ -43,7 +43,7 @@ class AppSelectorButtons<T> extends StatelessWidget {
         borderRadius: BorderRadius.circular(ConstLayout.radiusM),
       ),
       foregroundDecoration: BoxDecoration(
-        border: Border.all(color: AppTheme.paint, width: ConstLayout.strokeS),
+        border: Border.all(color: AppTheme.paint, width: ConstLayout.strokeM),
         borderRadius: BorderRadius.circular(ConstLayout.radiusM),
       ),
       child: Row(

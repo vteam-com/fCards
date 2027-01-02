@@ -78,7 +78,10 @@ class PlayerEditTile extends StatelessWidget {
             child: Container(
               decoration: BoxDecoration(
                 color: AppTheme.panelInputZone,
-                border: Border.all(color: colorScheme.outline),
+                border: Border.all(
+                  color: AppTheme.paintFaded,
+                  width: ConstLayout.strokeS,
+                ),
                 borderRadius: BorderRadius.circular(ConstLayout.radiusS),
               ),
               child: Stack(
@@ -155,7 +158,7 @@ class PlayerEditTile extends StatelessWidget {
                   shape: BoxShape.circle,
                   border: Border.all(
                     color: AppTheme.paint,
-                    width: ConstLayout.strokeXXS,
+                    width: ConstLayout.strokeS,
                   ),
                 ),
                 child: const Icon(

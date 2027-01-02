@@ -95,6 +95,10 @@ class _EditBoxState extends State<EditBox> {
           padding: const EdgeInsets.all(ConstLayout.paddingM),
           decoration: BoxDecoration(
             color: AppTheme.panelInputZone,
+            border: Border.all(
+              color: AppTheme.paintFaded,
+              width: ConstLayout.strokeS,
+            ),
             borderRadius: BorderRadius.circular(ConstLayout.radiusM),
           ),
           child: Row(

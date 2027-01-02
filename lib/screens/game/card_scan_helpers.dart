@@ -177,9 +177,7 @@ Widget _buildCorrectionCard({
             ),
             border: Border.all(
               color: borderColor,
-              width: isCurrentValue
-                  ? ConstLayout.strokeS
-                  : ConstLayout.strokeXS,
+              width: isCurrentValue ? ConstLayout.strokeM : ConstLayout.strokeS,
             ),
             boxShadow: [
               BoxShadow(
@@ -275,7 +273,7 @@ Widget _buildCorrectionDialogSurface({
           ),
           border: Border.all(
             color: Colors.white.withAlpha(ConstLayout.alphaM),
-            width: ConstLayout.strokeXS,
+            width: ConstLayout.strokeS,
           ),
         ),
         child: child,
@@ -413,13 +411,13 @@ Widget _buildSelectedCardPreview({
         shape: BoxShape.circle,
         border: Border.all(
           color: Colors.redAccent.withAlpha(ConstLayout.alphaL),
-          width: ConstLayout.strokeM,
+          width: ConstLayout.strokeL,
         ),
         boxShadow: [
           BoxShadow(
             color: Colors.black,
             blurRadius: ConstLayout.sizeM,
-            offset: const Offset(ConstLayout.strokeXS, ConstLayout.strokeS),
+            offset: const Offset(ConstLayout.strokeS, ConstLayout.strokeM),
           ),
         ],
       ),
@@ -534,13 +532,13 @@ TextStyle scoreNumberStyle(BuildContext context, TextShape shape) {
     shadows: const <Shadow>[
       Shadow(
         color: Colors.white54,
-        offset: Offset(-ConstLayout.strokeXS, -ConstLayout.strokeXS),
-        blurRadius: ConstLayout.strokeS,
+        offset: Offset(-ConstLayout.strokeS, -ConstLayout.strokeS),
+        blurRadius: ConstLayout.strokeM,
       ),
       Shadow(
         color: Colors.black54,
-        offset: Offset(ConstLayout.strokeXS, ConstLayout.strokeXS),
-        blurRadius: ConstLayout.strokeS,
+        offset: Offset(ConstLayout.strokeS, ConstLayout.strokeS),
+        blurRadius: ConstLayout.strokeM,
       ),
     ],
   );

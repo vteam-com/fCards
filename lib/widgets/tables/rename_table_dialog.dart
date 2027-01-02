@@ -1,5 +1,4 @@
 import 'package:cards/gen/l10n/app_localizations.dart';
-import 'package:cards/models/app/app_theme.dart';
 import 'package:cards/models/app/constants_layout.dart';
 import 'package:cards/models/game/table_rename_result.dart';
 import 'package:cards/widgets/buttons/my_button_rectangle.dart';
@@ -62,25 +61,15 @@ class _RenameTableDialogState extends State<RenameTableDialog> {
     final AppLocalizations localizations = AppLocalizations.of(context);
     return AlertDialog(
       title: Text(localizations.tableRename, textAlign: TextAlign.center),
-      content: Container(
-        padding: const EdgeInsets.symmetric(horizontal: ConstLayout.paddingM),
-        decoration: BoxDecoration(
-          color: AppTheme.panelInputZone,
-          borderRadius: BorderRadius.circular(ConstLayout.radiusM),
-        ),
-        child: TextField(
-          key: const Key('table.rename.field'),
-          controller: _controller,
-          autofocus: true,
-          textCapitalization: TextCapitalization.characters,
-          textAlign: TextAlign.center,
-          onSubmitted: (_) => _submit(),
-          style: appTextStyle(context, TextShape.title),
-          decoration: InputDecoration(
-            border: InputBorder.none,
-            hintText: localizations.table,
-          ),
-        ),
+      content: TextField(
+        key: const Key('table.rename.field'),
+        controller: _controller,
+        autofocus: true,
+        textCapitalization: TextCapitalization.characters,
+        textAlign: TextAlign.center,
+        onSubmitted: (_) => _submit(),
+        style: appTextStyle(context, TextShape.title),
+        decoration: InputDecoration(hintText: localizations.table),
       ),
       actionsAlignment: MainAxisAlignment.center,
       actions: [

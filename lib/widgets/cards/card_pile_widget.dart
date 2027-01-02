@@ -84,7 +84,7 @@ class CardPileWidget extends StatelessWidget {
     // A single card lies in the middle; a full pile fills the whole box.
     final double firstOffset = max(
       0,
-      (_stackSpread - cards.length * cardStackOffset) / ConstLayout.strokeS,
+      (_stackSpread - cards.length * cardStackOffset) / 2,
     );
     return Tooltip(
       message: localizations.cardCountTooltip(cards.length),

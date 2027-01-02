@@ -15,7 +15,7 @@ void main() {
     );
     final Divider divider = tester.widget<Divider>(find.byType(Divider));
     expect(divider.color, AppTheme.paintFaded);
-    expect(divider.thickness, ConstLayout.strokeS);
+    expect(divider.thickness, ConstLayout.strokeM);
   });
 
   test('stays visible on the tinted table (WCAG 3:1 for graphics)', () {

@@ -102,6 +102,9 @@ class _GameScreenState extends State<GameScreen> {
   bool _isGameOverShown = false;
   int _lastHandledSwapAnimationEventId = 0;
 
+  /// Opacity of a card at the end of its flip.
+  static const double _minFlipOpacity = 0.5;
+
   /// List of GlobalKeys for each player widget, used for scrolling.
   List<GlobalKey> _playerKeys = [];
   late StreamSubscription _streamSubscription;
@@ -232,10 +235,7 @@ class _GameScreenState extends State<GameScreen> {
       alignment: Alignment.center,
       transform: Matrix4.identity()..rotateY(rotationY),
       child: Opacity(
-        opacity: max(
-          ConstLayout.strokeXXS,
-          1.0 - (animationValue / ConstLayout.strokeS),
-        ),
+        opacity: max(_minFlipOpacity, 1.0 - animationValue * _minFlipOpacity),
         child: CardWidget(card: displayCard),
       ),
     );
@@ -268,10 +268,10 @@ class _GameScreenState extends State<GameScreen> {
                   final double endTop = ConstLayout.sizeL;
                   final double startTop =
                       (origin?.dy ?? (viewportHeight - ConstLayout.sizeXXL)) -
-                      (CardDimensions.height / ConstLayout.strokeS);
+                      (CardDimensions.height / 2);
                   final double left =
-                      ((origin?.dx ?? (viewportWidth / ConstLayout.strokeS)) -
-                              (CardDimensions.width / ConstLayout.strokeS))
+                      ((origin?.dx ?? (viewportWidth / 2)) -
+                              (CardDimensions.width / 2))
                           .clamp(
                             0.0,
                             max(0.0, viewportWidth - CardDimensions.width),

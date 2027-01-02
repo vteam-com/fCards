@@ -21,6 +21,13 @@ Color playerBorderColor(GameModel gameModel, PlayerModel player) {
   return player.isActivePlayer ? AppTheme.paint : AppTheme.paintFaded;
 }
 
+/// Width of the line around a player's place: heavy for everyone but a
+/// player who waits.
+double playerBorderWidth(GameModel gameModel, PlayerModel player) =>
+    playerBorderColor(gameModel, player) == AppTheme.paintFaded
+    ? ConstLayout.strokeM
+    : ConstLayout.strokeL;
+
 /// Renders a complete player area with header, actions, and hand cards.
 class PlayerZoneWidget extends StatelessWidget {
   /// Constructs a [PlayerZoneWidget] with the provided parameters.
@@ -89,7 +96,7 @@ class PlayerZoneWidget extends StatelessWidget {
                   color: AppTheme.feltShade,
                   border: Border.all(
                     color: playerBorderColor(gameModel, player),
-                    width: ConstLayout.strokeM,
+                    width: playerBorderWidth(gameModel, player),
                   ),
                   borderRadius: BorderRadius.circular(ConstLayout.radiusM),
                 )

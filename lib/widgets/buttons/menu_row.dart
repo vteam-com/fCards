@@ -34,7 +34,7 @@ class MenuRow extends StatelessWidget {
         border: Border(
           top: BorderSide(
             color: AppTheme.paintFaded,
-            width: ConstLayout.strokeS,
+            width: ConstLayout.strokeM,
           ),
         ),
       ),

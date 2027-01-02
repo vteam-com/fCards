@@ -71,7 +71,7 @@ class GameTypeOption extends StatelessWidget {
                       borderRadius: BorderRadius.circular(ConstLayout.radiusXS),
                       border: Border.all(
                         color: border,
-                        width: ConstLayout.strokeXS,
+                        width: ConstLayout.strokeS,
                       ),
                     ),
                   ),

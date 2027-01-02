@@ -48,7 +48,7 @@ class MiniCardWidget extends StatelessWidget {
           ? BoxDecoration(
               border: Border.all(
                 color: AppTheme.paint,
-                width: ConstLayout.strokeM,
+                width: ConstLayout.strokeL,
               ),
               borderRadius: BorderRadius.circular(ConstLayout.radiusXS),
             )

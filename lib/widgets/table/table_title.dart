@@ -91,20 +91,12 @@ class _TableTitlePainter extends CustomPainter {
     );
 
     final double halfWidth = size.width / _half;
-    _paintArc(
-      canvas,
-      center,
-      outerRadius + ConstLayout.paddingM,
-      halfWidth,
-      ConstLayout.strokeM,
-    );
-    _paintArc(canvas, center, outerRadius, halfWidth, ConstLayout.strokeXS);
+    _paintArc(canvas, center, outerRadius, halfWidth);
     _paintArc(
       canvas,
       center,
       radius - ConstLayout.sizeS,
       halfWidth * _innerLineFraction,
-      ConstLayout.strokeS,
     );
 
     final double textWidth = letters.fold(
@@ -139,7 +131,6 @@ class _TableTitlePainter extends CustomPainter {
     Offset center,
     double radius,
     double halfWidth,
-    double strokeWidth,
   ) {
     final double halfAngle = math.asin(math.min(1, halfWidth / radius));
     canvas.drawArc(
@@ -151,7 +142,7 @@ class _TableTitlePainter extends CustomPainter {
         ..color = AppTheme.paint
         ..style = PaintingStyle.stroke
         ..strokeCap = StrokeCap.round
-        ..strokeWidth = strokeWidth,
+        ..strokeWidth = ConstLayout.strokeM,
     );
   }
 }

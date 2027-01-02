@@ -131,7 +131,7 @@ class AppTheme {
         backgroundColor: surfaceBackground,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(ConstLayout.radiusM),
-          side: const BorderSide(color: paint, width: ConstLayout.strokeS),
+          side: const BorderSide(color: paint, width: ConstLayout.strokeM),
         ),
       ),
       snackBarTheme: SnackBarThemeData(
@@ -143,7 +143,7 @@ class AppTheme {
       // Dividers Material draws itself match AppDivider.
       dividerTheme: DividerThemeData(
         color: paintFaded,
-        thickness: ConstLayout.strokeS,
+        thickness: ConstLayout.strokeM,
         space: ConstLayout.sizeL,
       ),
       textSelectionTheme: TextSelectionThemeData(
@@ -157,15 +157,14 @@ class AppTheme {
         hintStyle: TextShape.body.styleWith(onSurfaceHint),
         labelStyle: body,
         enabledBorder: OutlineInputBorder(
-          borderSide: BorderSide(
-            color: paintFaded,
-            width: ConstLayout.strokeXS,
-          ),
+          borderRadius: BorderRadius.circular(ConstLayout.radiusM),
+          borderSide: BorderSide(color: paintFaded, width: ConstLayout.strokeS),
         ),
         focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(ConstLayout.radiusM),
           borderSide: BorderSide(
             color: colorScheme.secondary,
-            width: ConstLayout.strokeM,
+            width: ConstLayout.strokeL,
           ),
         ),
         contentPadding: const EdgeInsets.symmetric(
@@ -183,7 +182,7 @@ class AppTheme {
           ),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(ConstLayout.radiusM),
-            side: BorderSide(color: paintFaded, width: ConstLayout.strokeXS),
+            side: BorderSide(color: paintFaded, width: ConstLayout.strokeS),
           ),
         ),
       ),

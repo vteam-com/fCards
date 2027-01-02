@@ -26,7 +26,7 @@ class _DetectionOverlayPainter extends CustomPainter {
     final drawRect = contentRect ?? Offset.zero & size;
     final boxPaint = Paint()
       ..style = PaintingStyle.stroke
-      ..strokeWidth = ConstLayout.strokeM
+      ..strokeWidth = ConstLayout.strokeL
       ..color = Colors.greenAccent;
 
     for (final d in detections) {
@@ -99,8 +99,8 @@ class _DetectionOverlayPainter extends CustomPainter {
           backTextPainter.paint(
             canvas,
             Offset(
-              textLeft + ConstLayout.strokeXS,
-              textTop + ConstLayout.strokeXS,
+              textLeft + ConstLayout.strokeS,
+              textTop + ConstLayout.strokeS,
             ),
           );
 
@@ -109,7 +109,7 @@ class _DetectionOverlayPainter extends CustomPainter {
           if (grid.zeroScoredCells[index]) {
             final slashPaint = Paint()
               ..style = PaintingStyle.stroke
-              ..strokeWidth = ConstLayout.strokeM
+              ..strokeWidth = ConstLayout.strokeL
               ..color = Colors.redAccent;
             canvas.drawLine(
               Offset(cellCenterX - circleRadius, cellCenterY + circleRadius),

@@ -12,7 +12,7 @@ class AppDivider extends StatelessWidget {
   Widget build(BuildContext context) {
     return Divider(
       height: ConstLayout.sizeL,
-      thickness: ConstLayout.strokeS,
+      thickness: ConstLayout.strokeM,
       color: AppTheme.paintFaded,
     );
   }

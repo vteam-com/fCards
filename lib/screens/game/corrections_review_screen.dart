@@ -274,7 +274,7 @@ class _CorrectionsReviewScreenState extends State<CorrectionsReviewScreen> {
         borderRadius: BorderRadius.circular(ConstLayout.radiusM),
         border: Border.all(
           color: AppTheme.paintFaded,
-          width: ConstLayout.strokeXS,
+          width: ConstLayout.strokeS,
         ),
       ),
       child: Column(
@@ -336,7 +336,7 @@ class _CorrectionsReviewScreenState extends State<CorrectionsReviewScreen> {
                           width: ConstLayout.iconXS,
                           height: ConstLayout.iconXS,
                           child: CircularProgressIndicator(
-                            strokeWidth: ConstLayout.strokeS,
+                            strokeWidth: ConstLayout.strokeM,
                             color: AppTheme.cream,
                           ),
                         )

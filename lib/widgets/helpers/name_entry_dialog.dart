@@ -1,5 +1,4 @@
 import 'package:cards/gen/l10n/app_localizations.dart';
-import 'package:cards/models/app/app_theme.dart';
 import 'package:cards/models/app/constants_layout.dart';
 import 'package:cards/widgets/buttons/my_button_rectangle.dart';
 import 'package:cards/widgets/text/app_text.dart';
@@ -74,32 +73,22 @@ class _NameEntryDialogState extends State<NameEntryDialog> {
               const SizedBox(height: ConstLayout.sizeM),
               TextBody(widget.prompt, align: TextAlign.center),
               const SizedBox(height: ConstLayout.sizeM),
-              Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: ConstLayout.paddingM,
+              TextField(
+                key: widget.fieldKey,
+                controller: _controller,
+                autofocus: true,
+                maxLength: widget.maxLength,
+                textCapitalization: TextCapitalization.characters,
+                textAlign: TextAlign.center,
+                onSubmitted: (_) => _submit(),
+                style: appTextStyle(
+                  context,
+                  TextShape.title,
+                  color: TextColor.accent,
                 ),
-                decoration: BoxDecoration(
-                  color: AppTheme.panelInputZone,
-                  borderRadius: BorderRadius.circular(ConstLayout.radiusM),
-                ),
-                child: TextField(
-                  key: widget.fieldKey,
-                  controller: _controller,
-                  autofocus: true,
-                  maxLength: widget.maxLength,
-                  textCapitalization: TextCapitalization.characters,
-                  textAlign: TextAlign.center,
-                  onSubmitted: (_) => _submit(),
-                  style: appTextStyle(
-                    context,
-                    TextShape.title,
-                    color: TextColor.accent,
-                  ),
-                  decoration: InputDecoration(
-                    border: InputBorder.none,
-                    counterText: '',
-                    hintText: widget.hint,
-                  ),
+                decoration: InputDecoration(
+                  counterText: '',
+                  hintText: widget.hint,
                 ),
               ),
               const SizedBox(height: ConstLayout.sizeL),

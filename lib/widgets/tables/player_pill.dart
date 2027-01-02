@@ -29,7 +29,7 @@ class PlayerPill extends StatelessWidget {
         borderRadius: BorderRadius.circular(ConstLayout.radiusL),
         border: Border.all(
           color: highlighted ? AppTheme.paint : AppTheme.paintFaded,
-          width: highlighted ? ConstLayout.strokeS : ConstLayout.strokeXS,
+          width: highlighted ? ConstLayout.strokeM : ConstLayout.strokeS,
         ),
       ),
       child: Padding(

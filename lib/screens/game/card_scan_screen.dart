@@ -328,7 +328,7 @@ class _CardScanScreenState extends State<CardScanScreen> {
               height: ConstLayout.iconXS,
               child: CircularProgressIndicator(
                 color: Colors.white,
-                strokeWidth: ConstLayout.strokeS,
+                strokeWidth: ConstLayout.strokeM,
               ),
             )
           : canScan

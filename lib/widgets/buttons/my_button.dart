@@ -54,7 +54,7 @@ class MyButton extends StatelessWidget {
     final Color fill = _fill(isEnabled);
     final BorderSide line = BorderSide(
       color: isEnabled && !isOutlined ? AppTheme.paint : AppTheme.paintFaded,
-      width: ConstLayout.strokeS,
+      width: ConstLayout.strokeM,
     );
     final OutlinedBorder shape = isRound
         ? CircleBorder(side: line)

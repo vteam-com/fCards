@@ -126,6 +126,36 @@ void main() {
     expect(colorOf('Felt'), AppTheme.cream);
   });
 
+  testWidgets('a menu button has one line around it', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: MyButtonRectangle.menu(
+            icon: Icons.info,
+            label: 'Label',
+            onTap: () {},
+          ),
+        ),
+      ),
+    );
+
+    final Iterable<DecoratedBox> bordered = tester
+        .widgetList<DecoratedBox>(
+          find.descendant(
+            of: find.byType(MyButtonRectangle),
+            matching: find.byType(DecoratedBox),
+          ),
+        )
+        .where(
+          (DecoratedBox box) =>
+              box.decoration is BoxDecoration &&
+              (box.decoration as BoxDecoration).border != null,
+        );
+    expect(bordered, isEmpty, reason: 'the button shape draws the only line');
+  });
+
   testWidgets('menu buttons show a chevron unless they perform an action', (
     WidgetTester tester,
   ) async {

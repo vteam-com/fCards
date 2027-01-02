@@ -161,7 +161,7 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
       decoration: BoxDecoration(
         color: isFirst ? AppTheme.paint : null,
         shape: BoxShape.circle,
-        border: Border.all(color: AppTheme.paint, width: ConstLayout.strokeS),
+        border: Border.all(color: AppTheme.paint, width: ConstLayout.strokeM),
       ),
       child: OnPaint(
         isPainted: isFirst,
@@ -192,7 +192,7 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
         border: const Border(
           top: BorderSide(
             color: AppTheme.paintFaded,
-            width: ConstLayout.strokeS,
+            width: ConstLayout.strokeM,
           ),
         ),
       ),

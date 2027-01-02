@@ -65,7 +65,7 @@ class _GolfScoreScreenState extends State<GolfScoreScreen>
   /// The painted lines between the scores.
   static const BorderSide _gridLine = BorderSide(
     color: AppTheme.paintFaded,
-    width: ConstLayout.strokeS,
+    width: ConstLayout.strokeM,
   );
   final FocusNode _keyboardFocusNode = FocusNode();
   final Set<LogicalKeyboardKey> _keysPressed = {};
