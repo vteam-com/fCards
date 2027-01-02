@@ -56,7 +56,7 @@
         ".read": "auth != null",
         "$gameId": {
           ".write": "auth != null",
-          ".validate": "newData.hasChildren(['table_name', 'style', 'cards', 'ended_at', 'players']) && (newData.child('style').val() === 'frenchCards9' || newData.child('style').val() === 'skyjo') && (newData.child('cards').val() === 'physical' || newData.child('cards').val() === 'virtual')"
+          ".validate": "newData.hasChildren(['table_name', 'style', 'cards', 'ended_at', 'players']) && (newData.child('style').val() === 'frenchCards9' || newData.child('style').val() === 'skyjo' || newData.child('style').val() === 'flip7' || newData.child('style').val() === 'thirtyOne') && (newData.child('cards').val() === 'physical' || newData.child('cards').val() === 'virtual')"
         }
       }
     },
@@ -88,7 +88,7 @@
       ],
       "$tableId": {
         ".write": "auth != null",
-        ".validate": "newData.hasChildren(['name', 'game_type', 'players', 'created_at']) && newData.child('name').isString() && newData.child('name').val().length > 0 && (newData.child('game_type').val() === 'frenchCards9' || newData.child('game_type').val() === 'skyjo') && (!data.exists() || newData.child('game_type').val() === data.child('game_type').val())"
+        ".validate": "newData.hasChildren(['name', 'game_type', 'players', 'created_at']) && newData.child('name').isString() && newData.child('name').val().length > 0 && (newData.child('game_type').val() === 'frenchCards9' || newData.child('game_type').val() === 'skyjo' || newData.child('game_type').val() === 'flip7' || newData.child('game_type').val() === 'thirtyOne') && (!data.exists() || newData.child('game_type').val() === data.child('game_type').val())"
       }
     },
     "lobbies": {
@@ -99,7 +99,7 @@
       ],
       "$lobbyId": {
         ".write": "auth != null",
-        ".validate": "newData.hasChildren(['name', 'game_type', 'cards', 'created_at']) && newData.child('name').isString() && newData.child('name').val().length > 0 && (newData.child('game_type').val() === 'frenchCards9' || newData.child('game_type').val() === 'skyjo') && (newData.child('cards').val() === 'physical' || newData.child('cards').val() === 'virtual')"
+        ".validate": "newData.hasChildren(['name', 'game_type', 'cards', 'created_at']) && newData.child('name').isString() && newData.child('name').val().length > 0 && (newData.child('game_type').val() === 'frenchCards9' || newData.child('game_type').val() === 'skyjo' || newData.child('game_type').val() === 'flip7' || newData.child('game_type').val() === 'thirtyOne') && (newData.child('cards').val() === 'physical' || newData.child('cards').val() === 'virtual')"
       }
     },
     "player_tables": {
