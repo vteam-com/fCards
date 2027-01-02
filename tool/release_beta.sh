@@ -24,10 +24,11 @@ fi
 case "${1:-}" in
   ios)
     flutter build ipa --release --build-number="$BUILD_NUMBER"
-    # This framework ships without its minimum iOS version, which Apple can
-    # reject. The export below signs it again.
-    plutil -replace MinimumOSVersion -string 26.0 \
-      build/ios/archive/Runner.xcarchive/Products/Applications/Runner.app/Frameworks/TensorFlowLiteC.framework/Info.plist
+    # This framework ships without two entries Apple requires (error 90057).
+    # The export below signs it again.
+    PLIST=build/ios/archive/Runner.xcarchive/Products/Applications/Runner.app/Frameworks/TensorFlowLiteC.framework/Info.plist
+    plutil -replace MinimumOSVersion -string 26.0 "$PLIST"
+    plutil -replace CFBundleShortVersionString -string 0.0.20240626 "$PLIST"
     xcodebuild -exportArchive \
       -archivePath build/ios/archive/Runner.xcarchive \
       -exportOptionsPlist ios/ExportOptions.plist \
