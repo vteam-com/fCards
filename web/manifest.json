@@ -4,7 +4,7 @@
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0B5531",
-    "theme_color": "#4A2A1A",
+    "theme_color": "#3D2D1E",
     "description": "9 Cards Golf.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,

@@ -38,9 +38,9 @@ class AppTheme {
   /// A player who turned over all their cards and waits for the others.
   static const finished = Color.fromARGB(255, 156, 201, 255);
 
-  // The wooden rail around the table, from its lit top edge down.
-  static const railTop = Color.fromARGB(255, 74, 42, 26);
-  static const railBottom = Color.fromARGB(255, 29, 15, 9);
+  // The walnut rail around the table: its average color and its shadows.
+  static const rail = Color.fromARGB(255, 61, 45, 30);
+  static const railDark = Color.fromARGB(255, 28, 21, 14);
 
   static const panelInputZone = Color.fromARGB(144, 0, 40, 20);
 
@@ -74,11 +74,11 @@ class AppTheme {
     ConstAnimation.mutedTextAlpha,
   );
 
-  /// The wood of the rail, as shown behind the app bar.
-  static const LinearGradient railGradient = LinearGradient(
+  /// The shade toward the lower edge of the rail, which makes it look round.
+  static const LinearGradient railShade = LinearGradient(
     begin: Alignment.topCenter,
     end: Alignment.bottomCenter,
-    colors: [railTop, railBottom],
+    colors: [Colors.transparent, Colors.black26],
   );
 
   /// Returns [theme] with the text and icon colors that read on [paint].
@@ -135,7 +135,7 @@ class AppTheme {
         ),
       ),
       snackBarTheme: SnackBarThemeData(
-        backgroundColor: railBottom,
+        backgroundColor: railDark,
         contentTextStyle: body,
       ),
       textTheme: sizedTextTheme,

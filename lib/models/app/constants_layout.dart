@@ -208,6 +208,9 @@ class ConstLayout {
   /// Size at which the felt image tiles: half its pixels, for sharp screens.
   static const double feltTileScale = 2.0;
 
+  /// Size at which the wood image tiles: half its pixels, for sharp screens.
+  static const double woodTileScale = 2.0;
+
   static const int alphaL = 144;
   static const int alphaM = 89;
   static const int alphaH = 55;

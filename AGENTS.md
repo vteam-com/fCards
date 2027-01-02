@@ -6,13 +6,14 @@ Welcome, Agent! This document outlines the rules, guidelines, and philosophical 
 
 ### Green Felt Poker Table
 
-The app looks like a card table: green felt with lettering and lines painted on it in yellow, and a dark wood rail along the top.
+The app looks like a card table: green felt with lettering and lines painted on it in yellow, and a dark walnut rail along the top.
 
-- **Colors**: `lib/models/app/app_theme.dart` is the only source. `AppTheme.paint` is the yellow, `paintFaded` its worn version for secondary lines, `cream` the normal text, `feltDark`/`feltShade` the darker felt inside boxes, `railGradient` the wood.
+- **Colors**: `lib/models/app/app_theme.dart` is the only source. `AppTheme.paint` is the yellow, `paintFaded` its worn version for secondary lines, `cream` the normal text, `feltDark`/`feltShade` the darker felt inside boxes, `rail`/`railDark` the walnut.
 - **Paint, not glass**: flat fills and painted outlines. No blur, white borders, glow or drop-shadowed panels.
 - **Three line widths, never doubled**: `ConstLayout.strokeS` (1) for quiet lines around information, `strokeM` (2) for every regular line (buttons, dialogs, dividers, grids), `strokeL` (3) for what counts right now (player on turn, focused field, last card changed). One line per box: do not draw a second line inside or around it.
 - **Solid paint means "now"**: fill an area with `AppTheme.paint` only for the main action, the chosen option, the player whose turn it is or the leader. Wrap its content in `OnPaint` so text and icons turn dark.
-- **Shared pieces** in `lib/widgets/table/`: `FeltBackground`, `TableTitle` (arched lettering), `TableLine` (the curved line), `SuitIcon`, `OnPaint`.
+- **Shared pieces** in `lib/widgets/table/`: `FeltBackground`, `WoodRail` (the top toolbar), `TableTitle` (arched lettering), `TableLine` (the curved line), `SuitIcon`, `OnPaint`.
+- **Wood**: `assets/images/wood.webp` is a strip of "Wood Table 001" from Poly Haven (CC0, free to ship without credit), toned to walnut. Keep it dark: yellow and cream text must stay at 4.5:1 or more on its lightest grain.
 - **Implementation**:
   - Use `MyButtonRectangle` (in `lib/widgets/buttons/my_button_rectangle.dart`) as the foundation for most UI actions.
   - Do **NOT** use standard Material buttons (`ElevatedButton`, `OutlinedButton`, `TextButton`) for primary UI actions unless specifically requested or inside standard dialogs where they fit better.

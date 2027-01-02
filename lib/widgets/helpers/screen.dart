@@ -11,6 +11,7 @@ import 'package:cards/widgets/buttons/my_button_rectangle.dart';
 import 'package:cards/widgets/helpers/player_avatar.dart';
 import 'package:cards/widgets/helpers/responsive_layout.dart';
 import 'package:cards/widgets/table/felt_background.dart';
+import 'package:cards/widgets/table/wood_rail.dart';
 import 'package:cards/widgets/text/app_text.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -200,26 +201,7 @@ class _ScreenState extends State<Screen> {
               ResponsiveLayout.of(context).posture == DevicePosture.book
               ? false
               : null,
-          flexibleSpace: const DecoratedBox(
-            decoration: BoxDecoration(
-              gradient: AppTheme.railGradient,
-              border: Border(
-                bottom: BorderSide(
-                  color: Colors.black54,
-                  width: ConstLayout.strokeM,
-                ),
-              ),
-              boxShadow: [
-                // The rail stands above the felt and shades it.
-                BoxShadow(
-                  color: Colors.black54,
-                  blurRadius: ConstLayout.sizeM,
-                  offset: Offset(0, ConstLayout.sizeS),
-                ),
-              ],
-            ),
-            child: SizedBox.expand(),
-          ),
+          flexibleSpace: const WoodRail(),
           title: Row(
             mainAxisSize: MainAxisSize.min,
             children: [

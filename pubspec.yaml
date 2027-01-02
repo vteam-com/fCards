@@ -78,6 +78,7 @@ flutter:
     - assets/app_icon.png
     - assets/images/background.png
     - assets/images/felt.webp
+    - assets/images/wood.webp
     - assets/fonts/Rokkitt/OFL.txt
     - assets/images/back_of_card.webp
     - assets/images/google.svg
